@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="title-en" content="Catalog — Partklo (dev preview)">
+<meta name="title-ar" content="الكتالوج — Partklo (نسخة تطوير)">
+<title>الكتالوج — Partklo (نسخة تطوير)</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js"></script>
+</head>
+<body data-page="catalog">
+<main id="main">
+
+<section class="page-head" style="padding-bottom:16px"><div class="wrap"><span class="eyebrow"><span class="t-en" lang="en">Sample data</span><span class="t-ar" lang="ar">بيانات تجريبية</span></span><h1 id="page-title"><span class="t-en" lang="en">Catalog</span><span class="t-ar" lang="ar">الكتالوج</span></h1><p><span class="t-en" lang="en">All listings below are SAMPLE / example data to preview the design. They are not real stock.</span><span class="t-ar" lang="ar">كل القطع المعروضة هنا بيانات تجريبية (عيّنة) لمعاينة التصميم، وليست مخزوناً حقيقياً.</span></p></div></section>
+<div class="wrap cat-layout" style="padding-bottom:64px">
+<form class="filters" id="filters" role="search" aria-label="Filters">
+<div class="field"><label for="f-q"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></label><input id="f-q" type="text" data-ph-en="e.g. SA-BP-1001" data-ph-ar="مثال: SA-BP-1001" placeholder="مثال: SA-BP-1001"></div>
+<div class="field"><label for="f-vin"><span class="t-en" lang="en">Chassis No. (VIN)</span><span class="t-ar" lang="ar">رقم الشاصي / Chassis No. (VIN)</span></label><input id="f-vin" type="text" class="mono" maxlength="20" autocomplete="off" spellcheck="false" data-ph-en="17 characters" data-ph-ar="17 خانة" placeholder="17 خانة"><div id="vin-msg" style="font-size:12.5px"></div></div>
+<div class="field"><label for="f-make"><span class="t-en" lang="en">Make</span><span class="t-ar" lang="ar">الماركة</span></label><select id="f-make"></select></div>
+<div class="field"><label for="f-model"><span class="t-en" lang="en">Model</span><span class="t-ar" lang="ar">الموديل</span></label><select id="f-model"></select></div>
+<div class="field"><label for="f-year"><span class="t-en" lang="en">Year</span><span class="t-ar" lang="ar">السنة</span></label><input id="f-year" type="number" min="1950" max="2030" inputmode="numeric" data-ph-en="e.g. 2018" data-ph-ar="مثال: 2018" placeholder="مثال: 2018"></div>
+<div class="field"><label for="f-cond"><span class="t-en" lang="en">Condition</span><span class="t-ar" lang="ar">الحالة</span></label><select id="f-cond"><option value="">—</option><option value="new">New / جديد</option><option value="used">Used / مستعمل</option></select></div>
+<div class="field"><label for="f-grade"><span class="t-en" lang="en">Grade (used)</span><span class="t-ar" lang="ar">الدرجة (مستعمل)</span></label><select id="f-grade"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></div>
+<button type="button" class="btn btn-ghost btn-sm" id="reset" style="width:100%"><span class="t-en" lang="en">Reset filters</span><span class="t-ar" lang="ar">مسح الفلاتر</span></button>
+<p class="faint" style="font-size:12.5px;margin:14px 0 0"><span class="t-en" lang="en">Vehicle fitment lookup by chassis number (VIN decoding) is coming later — not live. The chassis field currently matches listed used parts only.</span><span class="t-ar" lang="ar">التحقق من توافق القطع برقم الشاصي قريباً — غير مفعّل. حقل الشاصي حالياً يطابق القطع المستعملة المعروضة فقط.</span></p>
+</form>
+<div><div class="chips" id="chips"></div><div class="result-bar"><span id="count"></span></div><div class="cards" id="results"></div></div>
+</div>
+</main>
+<script src="payments/stripe-adapter.js"></script>
+<script src="assets/js/pages.js"></script>
+
+</body>
+</html>

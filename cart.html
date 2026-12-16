@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="title-en" content="Cart — Partklo (dev preview)">
+<meta name="title-ar" content="السلة — Partklo (نسخة تطوير)">
+<title>السلة — Partklo (نسخة تطوير)</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js"></script>
+</head>
+<body data-page="cart">
+<main id="main">
+
+<section class="page-head" style="padding-bottom:0"><div class="wrap"><h1><span class="t-en" lang="en">Cart</span><span class="t-ar" lang="ar">السلة</span></h1></div></section>
+<div class="wrap two-col"><div class="panel"><div id="cart-lines"></div></div>
+<aside class="panel summary"><h3><span class="t-en" lang="en">Summary</span><span class="t-ar" lang="ar">الملخص</span></h3><div id="cart-sum"></div><a class="btn btn-primary" id="to-checkout" href="checkout.html" style="width:100%;margin-top:16px"><span class="t-en" lang="en">Continue to checkout</span><span class="t-ar" lang="ar">متابعة للدفع</span></a>
+<p class="faint" style="font-size:12.5px;margin:12px 0 0"><span class="t-en" lang="en">Payments are not live yet (pre-launch).</span><span class="t-ar" lang="ar">الدفع غير مفعّل بعد (قبل الإطلاق).</span></p></aside></div>
+</main>
+<script src="payments/stripe-adapter.js"></script>
+<script src="assets/js/pages.js"></script>
+
+</body>
+</html>

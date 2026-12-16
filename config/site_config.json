@@ -1,0 +1,24 @@
+{
+  "_note": "Single source of truth for dev-site flags. Read by the browser (assets/js/app.js) and by scripts/import_catalog.py when exporting public data. DEVELOPMENT ONLY.",
+  "environment": "development",
+  "commerce_enabled": false,
+  "live_gate_signoff_g0_g6": false,
+  "show_full_vin": false,
+  "vin_visible_chars": 11,
+  "show_supplier_name_public": false,
+  "same_day_delivery_enabled": false,
+  "chassis_ordering_enabled": false,
+  "contact": {
+    "email": "partners@partklo.parts",
+    "whatsapp_display": "+971 52 835 2776",
+    "whatsapp_link": "https://wa.me/971528352776"
+  },
+  "payments": {
+    "provider": "stripe",
+    "stripe_publishable_key": "",
+    "create_checkout_session_endpoint": "",
+    "success_path": "/checkout.html?status=success",
+    "cancel_path": "/checkout.html?status=cancelled",
+    "currency": "aed"
+  }
+}

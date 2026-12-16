@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="title-en" content="Checkout — Partklo (dev preview)">
+<meta name="title-ar" content="الدفع — Partklo (نسخة تطوير)">
+<title>الدفع — Partklo (نسخة تطوير)</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js"></script>
+</head>
+<body data-page="checkout">
+<main id="main">
+
+<section class="page-head" style="padding-bottom:16px"><div class="wrap"><h1><span class="t-en" lang="en">Checkout</span><span class="t-ar" lang="ar">إتمام الطلب</span></h1>
+<div class="checkout-steps"><span class="on"><span class="t-en" lang="en">1 · Details</span><span class="t-ar" lang="ar">1 · البيانات</span></span><span class="on"><span class="t-en" lang="en">2 · Delivery</span><span class="t-ar" lang="ar">2 · التوصيل</span></span><span><span class="t-en" lang="en">3 · Payment (not live)</span><span class="t-ar" lang="ar">3 · الدفع (غير مفعّل)</span></span></div>
+<div class="notice notice-warn notice-big" role="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div><strong><span class="t-en" lang="en">Payments are not live yet (pre-launch)</span><span class="t-ar" lang="ar">الدفع غير مفعّل بعد (قبل الإطلاق)</span></strong><p><span class="t-en" lang="en">No payment is taken and no order is placed. This checkout is a design preview.</span><span class="t-ar" lang="ar">لا يتم أخذ أي مبلغ ولا يُسجَّل أي طلب. صفحة الدفع هذه معاينة للتصميم فقط.</span></p></div></div></div></section>
+<div class="wrap two-col" style="padding-top:8px">
+<form class="panel" id="co-form" novalidate>
+<h2 style="font-size:22px"><span class="t-en" lang="en">Your details</span><span class="t-ar" lang="ar">بياناتك</span></h2>
+<div class="form-grid">
+<div class="field"><label for="c-name"><span class="t-en" lang="en">Full name</span><span class="t-ar" lang="ar">الاسم الكامل</span></label><input id="c-name" name="name" type="text" autocomplete="name"></div>
+<div class="field"><label for="c-phone"><span class="t-en" lang="en">Mobile</span><span class="t-ar" lang="ar">الجوال</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" class="ltr" style="display:block"></div>
+<div class="field full"><label for="c-email"><span class="t-en" lang="en">Email</span><span class="t-ar" lang="ar">الإيميل</span></label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+</div>
+<h2 style="font-size:22px;margin-top:8px"><span class="t-en" lang="en">Delivery</span><span class="t-ar" lang="ar">التوصيل</span></h2>
+<div class="form-grid">
+<div class="field"><label for="c-emirate"><span class="t-en" lang="en">Emirate</span><span class="t-ar" lang="ar">الإمارة</span></label><select id="c-emirate" name="emirate"><option value="">—</option>
+<option value="Abu Dhabi">Abu Dhabi / أبوظبي</option><option value="Dubai">Dubai / دبي</option><option value="Sharjah">Sharjah / الشارقة</option><option value="Ajman">Ajman / عجمان</option><option value="Umm Al Quwain">Umm Al Quwain / أم القيوين</option><option value="Ras Al Khaimah">Ras Al Khaimah / رأس الخيمة</option><option value="Fujairah">Fujairah / الفجيرة</option></select></div>
+<div class="field"><label for="c-area"><span class="t-en" lang="en">Area</span><span class="t-ar" lang="ar">المنطقة</span></label><input id="c-area" name="area" type="text"></div>
+<div class="field full"><label for="c-addr"><span class="t-en" lang="en">Address</span><span class="t-ar" lang="ar">العنوان</span></label><textarea id="c-addr" name="address" rows="2"></textarea></div>
+</div>
+<label class="check"><input type="checkbox" disabled> <span><span class="t-en" lang="en">Deliver to a repair workshop and order by chassis number</span><span class="t-ar" lang="ar">التوصيل لورشة تصليح والطلب برقم الشاصي</span> <span class="badge badge-soon"><span class="t-en" lang="en">Coming later — not live</span><span class="t-ar" lang="ar">قريباً — غير مفعّل</span></span></span></label>
+<label class="check"><input type="checkbox" disabled> <span><span class="t-en" lang="en">Same-day delivery</span><span class="t-ar" lang="ar">التوصيل في نفس اليوم</span> <span class="badge badge-soon"><span class="t-en" lang="en">Coming later — not live</span><span class="t-ar" lang="ar">قريباً — غير مفعّل</span></span></span></label>
+<h2 style="font-size:22px;margin-top:8px"><span class="t-en" lang="en">Payment</span><span class="t-ar" lang="ar">الدفع</span></h2>
+<div class="pay-box">
+<p id="pay-state" class="muted" style="margin:0"></p>
+<div class="pay-slot" id="stripe-slot"><span class="t-en" lang="en">Secure payment through Stripe will appear here once payments are live.</span><span class="t-ar" lang="ar">الدفع عبر Stripe بيظهر هنا عند تفعيل الدفع.</span></div>
+<p class="faint" style="font-size:13.5px"><span class="t-en" lang="en">Online payment is not active. When it is launched (only after licensing and legal approval), the platform will not hold the funds itself: the supplier's share goes to the supplier's own connected account at a regulated payment gateway (Stripe), where the supplier can see the hold status; the amount is released to that balance once delivery is confirmed, and the bank-transfer timing follows the payment gateway's schedule.</span><span class="t-ar" lang="ar">الدفع الإلكتروني غير مفعّل. عند إطلاقه (بعد الترخيص والموافقة القانونية فقط) لن تحتفظ المنصة بالأموال بنفسها: حصة المورد تذهب إلى حساب المورد المتصل لدى بوابة دفع منظَّمة (Stripe)، ويرى المورد حالة الحجز في حسابه؛ ويُحرَّر المبلغ إلى ذلك الرصيد بعد تأكيد التسليم، وتوقيت التحويل البنكي يتبع جدول بوابة الدفع.</span> <a href="payment-method.html"><span class="t-en" lang="en">How payment works</span><span class="t-ar" lang="ar">طريقة الدفع</span></a></p>
+<button class="btn btn-primary" id="place-order" type="submit" disabled style="width:100%"><span class="t-en" lang="en">Place order — not available before launch</span><span class="t-ar" lang="ar">تأكيد الطلب — غير متاح قبل الإطلاق</span></button>
+<div id="pay-result" style="margin-top:12px"></div>
+</div>
+</form>
+<aside class="panel summary"><h3><span class="t-en" lang="en">Order summary</span><span class="t-ar" lang="ar">ملخص الطلب</span></h3><div id="co-lines"></div><div id="co-sum" style="margin-top:12px"></div>
+<div class="notice notice-warn" style="margin-top:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div><p><b><span class="t-en" lang="en">Pre-launch</span><span class="t-ar" lang="ar">قبل الإطلاق</span></b> — <span class="t-en" lang="en">no payment is taken.</span><span class="t-ar" lang="ar">لا يتم أخذ أي مبلغ.</span></p></div></div></aside>
+</div>
+</main>
+<script src="payments/stripe-adapter.js"></script>
+<script src="assets/js/pages.js"></script>
+
+</body>
+</html>
