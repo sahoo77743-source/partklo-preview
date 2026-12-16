@@ -2,6 +2,21 @@
 (function () {
   "use strict";
   var P = (window.Partklo = window.Partklo || {});
+  /* Site root, derived from this script's own URL, so paths work at a domain root (local dev server)
+     and under a subpath such as GitHub Pages /partklo-preview/, including from /admin/. */
+  var BASE = (function () {
+    var list = document.querySelectorAll('script[src]');
+    for (var i = 0; i < list.length; i++) {
+      var src = list[i].getAttribute("src") || "";
+      if (/(^|\/)assets\/js\/app\.js([?#]|$)/.test(src)) return new URL(src, document.baseURI).href.replace(/assets\/js\/app\.js([?#].*)?$/, "");
+    }
+    return new URL("./", document.baseURI).href;
+  })();
+  P.url = function (p) {
+    p = String(p == null ? "" : p);
+    if (!p || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(p)) return p;
+    return BASE + p.replace(/^(?:\.?\/)+/, "");
+  };
   var LS_LANG = "partklo_dev_lang", LS_CART = "partklo_dev_cart";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -29,9 +44,9 @@
 
   /* ---------- config + data ---------- */
   var cfgP, catP;
-  P.config = function () { return cfgP || (cfgP = fetch("config/site_config.json", { cache: "no-store" }).then(function (r) { return r.json(); })); };
+  P.config = function () { return cfgP || (cfgP = fetch(P.url("config/site_config.json"), { cache: "no-store" }).then(function (r) { return r.json(); })); };
   P.catalog = function () {
-    return catP || (catP = fetch("data/catalog.public.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { items: [] }; }).then(function (d) { return d.items || []; }).catch(function () { return []; }));
+    return catP || (catP = fetch(P.url("data/catalog.public.json"), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { items: [] }; }).then(function (d) { return d.items || []; }).catch(function () { return []; }));
   };
   P.CATS = [
     ["engine", "Engine", "المحرك"], ["brakes", "Brakes", "الفرامل"], ["suspension", "Suspension", "نظام التعليق"],
@@ -59,6 +74,64 @@
     });
   };
 
+  /* ---------- chassis number (VIN) decode: public info only (WMI make + 10th-character model year). Client-side only; never stored or sent. ---------- */
+  P.WMI = {
+    "Toyota": ["JTD", "JTE", "JTF", "JTG", "JTK", "JTM", "JTN", "JTL", "JT1", "JT2", "JT3", "JT4", "JT6", "JTB", "4T1", "4T3", "4TA", "5TB", "5TD", "5TE", "5TF", "5YF", "2T1", "2T3", "3TM", "6T1", "MR0", "MR1", "SB1", "NMT", "AHT", "LTV", "MBJ", "PN1", "PN2", "RKL", "TW1", "8AJ", "9BR", "MHF", "WZ1", "3TY", "7A4", "4T4"],
+    "Lexus": ["JTH", "JTJ"],
+    "Nissan": ["JN1", "JN3", "JN6", "JN8", "JNA", "JNB", "JNC", "1N4", "1N6", "3N1", "5N1", "SJN", "VSK", "MNT", "MDH", "VWA", "3N6", "3N8", "ADN", "JPC"],
+    "Infiniti": ["JNK", "JNR", "5N3"],
+    "Honda": ["JHM", "JH4", "JHL", "JHG", "1HG", "2HG", "2HK", "5FN", "5J6", "5J8", "19X", "7FA", "SHH", "SHS", "MRH", "LVH", "MAK", "MHR", "3CZ", "JHF"],
+    "Hyundai": ["KMH", "KMJ", "5NP", "5NM", "TMA"],
+    "Kia": ["KNA", "KNC", "KND", "KNE", "U5Y", "U6Y", "5XY", "3KP"],
+    "Mitsubishi": ["JA3", "JA4", "JA7", "JMB", "JMY", "JMZ", "MMB", "MMA", "MMC", "JMA"],
+    "Ford": ["1FA", "1FB", "1FC", "1FD", "1FM", "1FT", "1ZV", "2FA", "3FA", "WF0", "MAJ", "MNB", "6FP", "AFA", "VS6", "NM0"],
+    "Chevrolet/GM": ["1G1", "1GC", "1GN", "1GB", "1GT", "2G1", "3G1", "KL1", "KL7", "6G1", "8AG", "9BG", "J8B"],
+    "Mercedes-Benz": ["WDB", "WDC", "WDD", "WDF", "WMX", "W1K", "W1N", "W1V", "4JG", "55S", "W1W"],
+    "BMW": ["WBA", "WBS", "WBX", "WBY", "4US", "5UX", "5YM", "3MW", "PM1", "WB1", "WB3", "WB5"],
+    "Mazda": ["JM1", "JM3", "JM7", "3MZ", "4F2", "JMZ"],
+    "Volkswagen": ["WVW", "WV1", "WV2", "WVG", "3VW", "1VW", "9BW", "AAV"],
+    "Audi": ["WAU", "WA1", "TRU", "WUA"],
+    "Suzuki": ["JS2", "JS3", "TSM", "MA3", "MHY"],
+    "Land Rover": ["SAL"],
+    "Jeep": ["1J4", "1J8", "1C4"],
+    "Porsche": ["WP0", "WP1"]
+  };
+  P.wmiMake = function (v) {
+    var w = P.normVin(v).slice(0, 3), hit = null;
+    Object.keys(P.WMI).forEach(function (mk) { if (!hit && P.WMI[mk].indexOf(w) >= 0) hit = mk; });
+    return hit;
+  };
+  /* 10th character -> possible model years (cycle repeats every 30 years; letters I, O, Q, U, Z and digit 0 are not used). */
+  P.vinYears = function (v) {
+    var c = P.normVin(v).charAt(9), codes = "ABCDEFGHJKLMNPRSTVWXY123456789", i = codes.indexOf(c);
+    if (i < 0) return [];
+    var y1 = 1980 + i, out = [y1], y2 = y1 + 30;
+    if (y2 <= new Date().getFullYear() + 1) out.push(y2);
+    return out;
+  };
+  P.makeMatches = function (decoded, make) {
+    if (!decoded || !make) return false;
+    var a = decoded.toLowerCase(), b = String(make).toLowerCase();
+    if (a === "chevrolet/gm") return /chevrolet|chevy|\bgm\b|gmc/.test(b);
+    return a === b;
+  };
+  P.waBase = "https://wa.me/971528352776";
+
+  /* ---------- vehicle search (make / model / year from listing data) ---------- */
+  P.vehicleOptions = function (items) {
+    var makes = Array.from(new Set(items.map(function (i) { return i.make; }).filter(Boolean))).sort();
+    function models(make) { return Array.from(new Set(items.filter(function (i) { return !make || i.make === make; }).map(function (i) { return i.model; }).filter(Boolean))).sort(); }
+    var years = {};
+    items.forEach(function (i) { if (!i.year_from) return; var a = +i.year_from, b = +(i.year_to || i.year_from); for (var y = a; y <= b && y - a < 80; y++) years[y] = 1; });
+    return { makes: makes, models: models, years: Object.keys(years).map(Number).sort(function (a, b) { return b - a; }) };
+  };
+  P.fillSelect = function (sel, values, all) {
+    if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">' + (all || "—") + "</option>" + values.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join("");
+    if (values.map(String).indexOf(String(cur)) >= 0) sel.value = cur;
+  };
+
   /* ---------- badges / cards ---------- */
   P.condBadges = function (it, big) {
     var c = big ? " badge-lg" : "";
@@ -71,14 +144,14 @@
   P.sampleBadge = function (it) { return it.is_sample ? '<span class="badge badge-sample">SAMPLE / عيّنة</span>' : ""; };
   P.money = function (n) { return "AED " + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); };
   P.years = function (it) { return it.year_from ? (it.year_from + (it.year_to && it.year_to !== it.year_from ? "–" + it.year_to : "")) : ""; };
-  P.photo = function (it, i) { return (it.photo_urls && it.photo_urls[i]) || "assets/img/photo-slot.svg"; };
+  P.photo = function (it, i) { return P.url((it.photo_urls && it.photo_urls[i]) || "assets/img/photo-slot.svg"); };
   P.vinRow = function (it) {
     if (!it.chassis_display) return "";
     return '<div class="vin-row">' + T("Chassis No. (VIN)", "رقم الشاصي") + ': <span class="mono ltr">' + esc(it.chassis_display) + "</span></div>";
   };
   P.card = function (it) {
     var name = P.pick(it.name_en, it.name_ar);
-    var href = "part.html?id=" + encodeURIComponent(it.id);
+    var href = P.url("part.html?id=" + encodeURIComponent(it.id));
     return '<article class="card' + (it.condition === "used" ? " is-used" : "") + '" data-id="' + esc(it.id) + '">' +
       '<a class="card-media" href="' + href + '" tabindex="-1" aria-hidden="true"><img loading="lazy" src="' + esc(P.photo(it, 0)) + '" alt=""><div class="badges">' + P.sampleBadge(it) + "</div></a>" +
       '<div class="card-body"><div class="badges">' + P.condBadges(it) + "</div>" +
@@ -132,31 +205,31 @@
     '<circle cx="24" cy="24" r="12"/></g><circle cx="24" cy="24" r="5.2" fill="#1E222B"/><path d="M5.5 38.5C16 42 30 40 38.5 29" fill="none" stroke="#E8A33D" stroke-width="3.6" stroke-linecap="round"/><path d="M33.2 28.6 41.6 24.4 41.4 34.2Z" fill="#E8A33D"/></svg>';
   P.LOGO = LOGO;
   var NAV = [
-    ["index.html", "Home", "الرئيسية", "home"], ["catalog.html", "Catalog", "الكتالوج", "catalog"],
-    ["catalog.html?condition=used", "Used parts", "قطع مستعملة", "used"], ["suppliers.html", "Become a supplier", "انضم كمورد", "suppliers"],
-    ["about.html", "About", "من نحن", "about"], ["contact.html", "Contact", "تواصل معنا", "contact"]
+    ["/index.html", "Home", "الرئيسية", "home"], ["/catalog.html", "Catalog", "الكتالوج", "catalog"],
+    ["/catalog.html?condition=used", "Used parts", "قطع مستعملة", "used"], ["/suppliers.html", "Become a supplier", "انضم كمورد", "suppliers"],
+    ["/about.html", "About", "من نحن", "about"], ["/contact.html", "Contact", "تواصل معنا", "contact"]
   ];
   function header(page) {
     var nav = NAV.map(function (n) {
       var cur = n[3] === page || (page === "catalog" && n[3] === "used" && /condition=used/.test(location.search) && false);
       if (page === "catalog" && /condition=used/.test(location.search)) cur = n[3] === "used"; 
-      return '<a href="' + n[0] + '"' + (cur ? ' aria-current="page"' : "") + ">" + T(n[1], n[2]) + "</a>";
+      return '<a href="' + P.url(n[0]) + '"' + (cur ? ' aria-current="page"' : "") + ">" + T(n[1], n[2]) + "</a>";
     }).join("");
     return '<a class="skip" href="#main">' + T("Skip to content", "انتقل إلى المحتوى") + "</a>" +
       '<div class="devstrip">' + T("Development preview — not public. Listings are SAMPLE data. Payments are not live.", "نسخة تطوير — غير منشورة. القطع المعروضة بيانات تجريبية (عيّنة). الدفع غير مفعّل.") + "</div>" +
       '<header class="site-head"><div class="wrap head-bar">' +
-      '<a class="brand" href="index.html" aria-label="Partklo">' + LOGO + '<span class="name">Part<b>klo</b></span></a>' +
+      '<a class="brand" href="' + P.url("index.html") + '" aria-label="Partklo">' + LOGO + '<span class="name">Part<b>klo</b></span></a>' +
       '<nav class="nav" id="nav" aria-label="Main">' + nav + "</nav>" +
       '<div class="head-tools"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>' +
-      '<a class="cart-link" href="cart.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="lbl">' + T("Cart", "السلة") + '</span><span class="cart-count">0</span></a>' +
+      '<a class="cart-link" href="' + P.url("cart.html") + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="lbl">' + T("Cart", "السلة") + '</span><span class="cart-count">0</span></a>' +
       '<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">' + T("Menu", "القائمة") + "</button></div></div></header>";
   }
   function footer(c) {
     return '<footer class="site-foot"><div class="wrap"><div class="foot-grid">' +
-      '<div><a class="brand" href="index.html" aria-label="Partklo">' + LOGO + '<span class="name">Part<b>klo</b></span></a>' +
+      '<div><a class="brand" href="' + P.url("index.html") + '" aria-label="Partklo">' + LOGO + '<span class="name">Part<b>klo</b></span></a>' +
       '<p class="muted" style="margin-top:12px;max-width:30em">' + T("An auto spare-parts marketplace from the UAE, connecting UAE suppliers with buyers. Pre-launch.", "منصة لقطع غيار السيارات من دولة الإمارات، تربط موردي القطع في الإمارات بالمشترين. قبل الإطلاق.") + "</p></div>" +
-      "<div><h4>" + T("Marketplace", "المنصة") + '</h4><ul><li><a href="catalog.html">' + T("Catalog", "الكتالوج") + '</a></li><li><a href="catalog.html?condition=used">' + T("Used parts", "قطع مستعملة") + '</a></li><li><a href="suppliers.html">' + T("Become a supplier", "انضم كمورد") + '</a></li><li><a href="about.html">' + T("About", "من نحن") + "</a></li></ul></div>" +
-      "<div><h4>" + T("Legal", "قانوني") + '</h4><ul><li><a href="terms.html">' + T("Terms", "الشروط") + '</a></li><li><a href="privacy.html">' + T("Privacy", "الخصوصية") + '</a></li><li><a href="returns.html">' + T("Returns", "الاسترجاع") + '</a></li><li><a href="payment-method.html">' + T("How payment works", "طريقة الدفع") + '</a></li><li><a href="about.html#licence">' + T("Trade licence", "الرخصة التجارية") + "</a></li></ul></div>" +
+      "<div><h4>" + T("Marketplace", "المنصة") + '</h4><ul><li><a href="' + P.url("catalog.html") + '">' + T("Catalog", "الكتالوج") + '</a></li><li><a href="' + P.url("catalog.html?condition=used") + '">' + T("Used parts", "قطع مستعملة") + '</a></li><li><a href="' + P.url("suppliers.html") + '">' + T("Become a supplier", "انضم كمورد") + '</a></li><li><a href="' + P.url("about.html") + '">' + T("About", "من نحن") + "</a></li></ul></div>" +
+      "<div><h4>" + T("Legal", "قانوني") + '</h4><ul><li><a href="' + P.url("terms.html") + '">' + T("Terms", "الشروط") + '</a></li><li><a href="' + P.url("privacy.html") + '">' + T("Privacy", "الخصوصية") + '</a></li><li><a href="' + P.url("returns.html") + '">' + T("Returns", "الاسترجاع") + '</a></li><li><a href="' + P.url("payment-method.html") + '">' + T("How payment works", "طريقة الدفع") + '</a></li><li><a href="' + P.url("about.html#licence") + '">' + T("Trade licence", "الرخصة التجارية") + "</a></li></ul></div>" +
       "<div><h4>" + T("Contact", "تواصل") + '</h4><ul><li><a class="ltr" href="mailto:' + esc(c.contact.email) + '">' + esc(c.contact.email) + '</a></li><li><a class="ltr" href="' + esc(c.contact.whatsapp_link) + '" rel="noopener" target="_blank">WhatsApp ' + esc(c.contact.whatsapp_display) + "</a></li></ul></div>" +
       '</div><div class="foot-bottom"><span>© <span class="ltr">2026</span> Partklo</span><span>' + T("Development preview · sample data · payments not live", "نسخة تطوير · بيانات تجريبية · الدفع غير مفعّل") + "</span></div></div></footer>";
   }
@@ -174,6 +247,33 @@
     document.querySelectorAll("[data-contact=whatsapp]").forEach(function (a) { a.href = c.contact.whatsapp_link; a.querySelectorAll(".v").forEach(function (v) { v.textContent = c.contact.whatsapp_display; }); });
     P.setLang(P.lang());
     P.updateCartCount();
+    if (page !== "admin") P.addWhatsAppFab(page);
     return c;
   });
+
+  /* ---------- floating WhatsApp button (public pages only) ---------- */
+  P.waPart = null;
+  P.waHref = function () {
+    var base = (P.cfg && P.cfg.contact && P.cfg.contact.whatsapp_link) || P.waBase;
+    if (!P.waPart) return base;
+    var name = P.pick(P.waPart.en, P.waPart.ar);
+    var url = location.origin + location.pathname + location.search;
+    var msg = P.lang() === "ar" ? "مرحبا، أستفسر عن: " + name + " " + url : "Hello, I'm asking about: " + name + " " + url;
+    return base + "?text=" + encodeURIComponent(msg);
+  };
+  P.updateWhatsAppFab = function () {
+    var a = document.querySelector(".wa-fab"); if (!a) return;
+    a.href = P.waHref();
+    a.setAttribute("aria-label", P.lang() === "ar" ? "تواصل معنا عبر الواتساب" : "Chat with us on WhatsApp");
+  };
+  P.addWhatsAppFab = function (page) {
+    if (document.querySelector(".wa-fab")) return;
+    var a = document.createElement("a");
+    a.className = "wa-fab" + (page === "cart" || page === "checkout" ? " wa-fab-raised" : "");
+    a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.8c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4C5.7 19.9 5.1 18 5.1 16 5.1 10 10 5.1 16 5.1S26.9 10 26.9 16 22 26.6 16 26.6zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2s-.8 1.1-1 1.3-.4.2-.7.1c-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg><span class="wa-fab-lbl">' + T("WhatsApp", "واتساب") + "</span>";
+    document.body.appendChild(a);
+    P.updateWhatsAppFab();
+    document.addEventListener("partklo:lang", P.updateWhatsAppFab);
+  };
 })();

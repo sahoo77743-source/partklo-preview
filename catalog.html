@@ -22,15 +22,17 @@
 <form class="filters" id="filters" role="search" aria-label="Filters">
 <div class="field"><label for="f-q"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></label><input id="f-q" type="text" data-ph-en="e.g. SA-BP-1001" data-ph-ar="مثال: SA-BP-1001" placeholder="مثال: SA-BP-1001"></div>
 <div class="field"><label for="f-vin"><span class="t-en" lang="en">Chassis No. (VIN)</span><span class="t-ar" lang="ar">رقم الشاصي / Chassis No. (VIN)</span></label><input id="f-vin" type="text" class="mono" maxlength="20" autocomplete="off" spellcheck="false" data-ph-en="17 characters" data-ph-ar="17 خانة" placeholder="17 خانة"><div id="vin-msg" style="font-size:12.5px"></div></div>
+<div class="field" style="margin-top:-8px"><span class="faint" style="font-size:12.5px"><span class="t-en" lang="en">Or search by vehicle:</span><span class="t-ar" lang="ar">أو ابحث بالمركبة:</span></span></div>
 <div class="field"><label for="f-make"><span class="t-en" lang="en">Make</span><span class="t-ar" lang="ar">الماركة</span></label><select id="f-make"></select></div>
 <div class="field"><label for="f-model"><span class="t-en" lang="en">Model</span><span class="t-ar" lang="ar">الموديل</span></label><select id="f-model"></select></div>
-<div class="field"><label for="f-year"><span class="t-en" lang="en">Year</span><span class="t-ar" lang="ar">السنة</span></label><input id="f-year" type="number" min="1950" max="2030" inputmode="numeric" data-ph-en="e.g. 2018" data-ph-ar="مثال: 2018" placeholder="مثال: 2018"></div>
+<div class="field"><label for="f-year"><span class="t-en" lang="en">Year</span><span class="t-ar" lang="ar">السنة</span></label><select id="f-year"><option value="">—</option></select></div>
 <div class="field"><label for="f-cond"><span class="t-en" lang="en">Condition</span><span class="t-ar" lang="ar">الحالة</span></label><select id="f-cond"><option value="">—</option><option value="new">New / جديد</option><option value="used">Used / مستعمل</option></select></div>
 <div class="field"><label for="f-grade"><span class="t-en" lang="en">Grade (used)</span><span class="t-ar" lang="ar">الدرجة (مستعمل)</span></label><select id="f-grade"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></div>
 <button type="button" class="btn btn-ghost btn-sm" id="reset" style="width:100%"><span class="t-en" lang="en">Reset filters</span><span class="t-ar" lang="ar">مسح الفلاتر</span></button>
-<p class="faint" style="font-size:12.5px;margin:14px 0 0"><span class="t-en" lang="en">Vehicle fitment lookup by chassis number (VIN decoding) is coming later — not live. The chassis field currently matches listed used parts only.</span><span class="t-ar" lang="ar">التحقق من توافق القطع برقم الشاصي قريباً — غير مفعّل. حقل الشاصي حالياً يطابق القطع المستعملة المعروضة فقط.</span></p>
+<p class="faint" style="font-size:12.5px;margin:14px 0 0"><span class="t-en" lang="en">A full chassis number is read for make and model year only, in your browser. It is not stored or sent.</span><span class="t-ar" lang="ar">يُقرأ رقم الشاصي الكامل لمعرفة الماركة وسنة الصنع فقط، داخل متصفحك. لا يتم حفظه أو إرساله.</span></p>
+<p class="faint" style="font-size:12.5px;margin:8px 0 0"><span class="t-en" lang="en">Please confirm compatibility with the seller before ordering.</span><span class="t-ar" lang="ar">يرجى التأكد من التوافق مع البائع قبل الطلب.</span></p>
 </form>
-<div><div class="chips" id="chips"></div><div class="result-bar"><span id="count"></span></div><div class="cards" id="results"></div></div>
+<div><div id="vin-decode"></div><div class="chips" id="chips"></div><div class="result-bar"><span id="count"></span></div><div class="cards" id="results"></div></div>
 </div>
 </main>
 <script src="payments/stripe-adapter.js"></script>

@@ -231,3 +231,26 @@ html[data-lang=ar] .site-foot h4{letter-spacing:0}
 html[dir=rtl] .toast{transform:translateX(50%)}
 .toast.show{opacity:1}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* vehicle search (home) */
+.vehicle-search{margin-top:var(--s4);background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:var(--s4);max-width:560px}
+.vs-title{font-weight:800;margin-bottom:var(--s3)}
+.vs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.vs-grid .field{margin-bottom:0}
+.vs-or{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:13px;margin:var(--s3) 0 var(--s2)}
+.vs-or::before,.vs-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.vs-vin{display:flex;gap:var(--s2)}
+.vs-vin input{flex:1;min-width:0}
+.vs-note{font-size:12.5px;margin:10px 0 0}
+@media (max-width:520px){.vs-grid{grid-template-columns:1fr}.vs-vin{flex-direction:column}}
+.vin-read{margin-bottom:var(--s4)}
+#vin-decode .notice{margin-bottom:var(--s4)}
+/* floating WhatsApp button (public pages) */
+.wa-fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;z-index:45;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 16px 0 12px;border-radius:999px;background:#1FAF5A;color:#fff;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+.wa-fab:hover{background:#178F49;color:#fff}
+.wa-fab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.site-foot{padding-bottom:calc(var(--s6) + 72px)}
+@media (max-width:520px){.wa-fab{padding:0;width:52px;justify-content:center}.wa-fab-lbl{display:none}}
+/* cart / checkout: keep the button away from the summary and order buttons (bottom of the side column on desktop, lower on mobile) */
+@media (min-width:901px){body[data-page=cart] .wa-fab,body[data-page=checkout] .wa-fab{inset-inline-end:auto;inset-inline-start:16px}}
+@media (max-width:900px){.wa-fab-raised{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}

@@ -1,6 +1,6 @@
 {
  "_note": "DEVELOPMENT preview data. Items from SAMPLE suppliers are example data, not real stock.",
- "generated_at_dubai": "2026-12-16T23:13:38+04:00",
+ "generated_at_dubai": "2026-12-17T00:50:25+04:00",
  "items": [
   {
    "part_number": "SA-BP-1001",
@@ -15,8 +15,8 @@
    "grade": "",
    "price_aed": 260.0,
    "photo_urls": [
-    "assets/img/sample-photo-1.svg",
-    "assets/img/sample-photo-2.svg"
+    "/assets/img/sample-photo-1.svg",
+    "/assets/img/sample-photo-2.svg"
    ],
    "notes": "SAMPLE listing - example data only",
    "is_sample": true,
@@ -40,8 +40,8 @@
    "grade": "",
    "price_aed": 35.0,
    "photo_urls": [
-    "assets/img/sample-photo-3.svg",
-    "assets/img/sample-photo-4.svg"
+    "/assets/img/sample-photo-3.svg",
+    "/assets/img/sample-photo-4.svg"
    ],
    "notes": "SAMPLE listing - example data only",
    "is_sample": true,
@@ -65,8 +65,8 @@
    "grade": "B",
    "price_aed": 480.0,
    "photo_urls": [
-    "assets/img/sample-photo-5.svg",
-    "assets/img/sample-photo-6.svg"
+    "/assets/img/sample-photo-5.svg",
+    "/assets/img/sample-photo-6.svg"
    ],
    "notes": "SAMPLE - removed from vehicle; light scratches on housing (example notes)",
    "is_sample": true,
@@ -90,9 +90,9 @@
    "grade": "A",
    "price_aed": 650.0,
    "photo_urls": [
-    "assets/img/sample-photo-7.svg",
-    "assets/img/sample-photo-8.svg",
-    "assets/img/sample-photo-1.svg"
+    "/assets/img/sample-photo-7.svg",
+    "/assets/img/sample-photo-8.svg",
+    "/assets/img/sample-photo-1.svg"
    ],
    "notes": "SAMPLE - lens clear; mounting tabs intact (example notes)",
    "is_sample": true,
@@ -116,8 +116,8 @@
    "grade": "C",
    "price_aed": 300.0,
    "photo_urls": [
-    "assets/img/sample-photo-2.svg",
-    "assets/img/sample-photo-3.svg"
+    "/assets/img/sample-photo-2.svg",
+    "/assets/img/sample-photo-3.svg"
    ],
    "notes": "SAMPLE - minor fin damage; no leaks found when pressure tested (example notes)",
    "is_sample": true,
@@ -141,8 +141,8 @@
    "grade": "",
    "price_aed": 210.0,
    "photo_urls": [
-    "assets/img/sample-photo-7.svg",
-    "assets/img/sample-photo-8.svg"
+    "/assets/img/sample-photo-7.svg",
+    "/assets/img/sample-photo-8.svg"
    ],
    "notes": "SAMPLE listing - example data only",
    "is_sample": true,
@@ -166,9 +166,9 @@
    "grade": "B",
    "price_aed": 1500.0,
    "photo_urls": [
-    "assets/img/sample-photo-1.svg",
-    "assets/img/sample-photo-2.svg",
-    "assets/img/sample-photo-3.svg"
+    "/assets/img/sample-photo-1.svg",
+    "/assets/img/sample-photo-2.svg",
+    "/assets/img/sample-photo-3.svg"
    ],
    "notes": "SAMPLE - shifts checked on bench; external oil residue (example notes)",
    "is_sample": true,
@@ -192,8 +192,8 @@
    "grade": "A",
    "price_aed": 900.0,
    "photo_urls": [
-    "assets/img/sample-photo-4.svg",
-    "assets/img/sample-photo-5.svg"
+    "/assets/img/sample-photo-4.svg",
+    "/assets/img/sample-photo-5.svg"
    ],
    "notes": "SAMPLE - older vehicle chassis format; small dent near handle (example notes)",
    "is_sample": true,
