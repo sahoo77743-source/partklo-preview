@@ -25,9 +25,8 @@
 <div class="wrap grid g2" style="padding-bottom:32px;align-items:start">
 <div><h2><span class="t-en" lang="en">Partnership terms</span><span class="t-ar" lang="ar">شروط الشراكة</span></h2><ul class="list-check">
 <li><span class="t-en" lang="en">A UAE trade licence is required.</span><span class="t-ar" lang="ar">مطلوب رخصة تجارية إماراتية.</span></li>
-<li><span class="t-en" lang="en">Proposed commission: 5% of the supplier price.</span><span class="t-ar" lang="ar">العمولة المقترحة: 5% من سعر المورد.</span></li>
 <li><span class="t-en" lang="en">No listing fees at launch.</span><span class="t-ar" lang="ar">لا رسوم على عرض القطع عند الإطلاق.</span></li>
-<li><span class="t-en" lang="en">7-day returns.</span><span class="t-ar" lang="ar">الاسترجاع خلال 7 أيام.</span></li>
+<li><span class="t-en" lang="en">The returns policy will be published after legal review.</span><span class="t-ar" lang="ar">ستُنشر سياسة الاسترجاع بعد المراجعة القانونية.</span></li>
 <li><span class="t-en" lang="en">The supplier pays for a wrong or damaged part.</span><span class="t-ar" lang="ar">المورد يتحمل تكلفة القطعة الخطأ أو التالفة.</span></li>
 <li><span class="t-en" lang="en">The supplier packs the order and the carrier collects it.</span><span class="t-ar" lang="ar">المورد يغلّف الطلب وشركة الشحن تستلمه منه.</span></li>
 <li><span class="t-en" lang="en">The supplier's name is not shown to buyers.</span><span class="t-ar" lang="ar">اسم المورد لا يظهر للمشترين.</span></li>
@@ -37,12 +36,42 @@
 <li><span class="t-en" lang="en">A written agreement is signed before launch.</span><span class="t-ar" lang="ar">تُوقَّع اتفاقية مكتوبة قبل الإطلاق.</span></li>
 </ul></div>
 <div style="display:grid;gap:24px">
-<div class="panel"><h3><span class="t-en" lang="en">Your catalog, imported in one go</span><span class="t-ar" lang="ar">كتالوجك ينضاف دفعة وحدة</span></h3><p class="muted"><span class="t-en" lang="en">Once you are confirmed, your full catalog is imported from a file or feed you provide (CSV, Excel or JSON), with your written consent. Used parts need a grade (A/B/C), the chassis number, at least 2 photos and condition notes.</span><span class="t-ar" lang="ar">بعد تأكيد الشراكة، يُضاف كتالوجك كامل من ملف أو رابط تزوّدنا فيه أنت (CSV أو Excel أو JSON)، بموافقتك الخطية. القطع المستعملة تحتاج درجة (A/B/C) ورقم الشاصي وصورتين على الأقل ووصفاً للحالة.</span></p><a class="btn btn-ghost btn-sm" href="templates/catalog_template.csv" download><span class="t-en" lang="en">Download the catalog template (CSV)</span><span class="t-ar" lang="ar">حمّل قالب الكتالوج (CSV)</span></a></div>
+<div class="panel"><h3><span class="t-en" lang="en">Your catalog, imported in one go</span><span class="t-ar" lang="ar">كتالوجك ينضاف دفعة وحدة</span></h3><p class="muted"><span class="t-en" lang="en">Once you are confirmed, your full catalog is imported from a file or feed you provide (CSV, Excel or JSON), with your written consent. Every part needs its type: A (Genuine / OEM, new), B (legal commercial aftermarket, new) or C (used). Used parts (C) need the condition in words (Excellent / Fair / Poor), the chassis number, at least 2 photos and condition notes.</span><span class="t-ar" lang="ar">بعد تأكيد الشراكة، يُضاف كتالوجك كامل من ملف أو رابط تزوّدنا فيه أنت (CSV أو Excel أو JSON)، بموافقتك الخطية. كل قطعة تحتاج نوعها: A (أصلي وكالة، جديد)، B (بديل تجاري قانوني، جديد) أو C (مستعمل). القطع المستعملة (C) تحتاج الحالة بالكلمات (ممتازة / متوسطة / ضعيفة) ورقم الشاصي وصورتين على الأقل ووصفاً للحالة.</span></p><a class="btn btn-ghost btn-sm" href="templates/catalog_template.csv" download><span class="t-en" lang="en">Download the catalog template (CSV)</span><span class="t-ar" lang="ar">حمّل قالب الكتالوج (CSV)</span></a></div>
 <div class="panel"><h3><span class="t-en" lang="en">Payments</span><span class="t-ar" lang="ar">الدفع</span></h3><p class="muted" style="margin:0"><span class="t-en" lang="en">Payments are not active yet. Processing is planned through Stripe UAE; details will follow after legal review.</span><span class="t-ar" lang="ar">الدفع غير مفعّل حالياً، ومخطط له عبر Stripe الإمارات، والتفاصيل بعد المراجعة القانونية.</span></p></div>
 </div></div>
+
+<section class="block" id="supplier-signup-section"><div class="wrap"><div class="panel">
+<h2><span class="t-en" lang="en">Supplier details</span><span class="t-ar" lang="ar">بيانات المورّد</span></h2>
+<p class="muted"><span class="t-en" lang="en">A supplier appears on the site only after admin review of complete data: number of items, brands, catalogue format, a valid UAE trade licence, and whether the supplier sells wholesale, retail, or both.</span><span class="t-ar" lang="ar">لا يظهر المورّد على الموقع إلا بعد مراجعة الإدارة للبيانات المكتملة: عدد الأصناف، والعلامات التجارية، وصيغة الكتالوج، ورخصة تجارية إماراتية سارية، وما إذا كان البيع بالجملة أو بالتجزئة أو بالاثنين.</span></p>
+<form id="supplier-signup" novalidate autocomplete="off">
+<div class="form-grid">
+<div class="field"><label for="su-company"><span class="t-en" lang="en">Company name</span><span class="t-ar" lang="ar">اسم الشركة</span></label><input id="su-company" name="company" type="text" maxlength="160" required><div class="err-text" id="su-company-err"></div></div>
+<div class="field"><label for="su-contact"><span class="t-en" lang="en">Contact email or phone</span><span class="t-ar" lang="ar">إيميل أو هاتف التواصل</span></label><input id="su-contact" name="contact" type="text" maxlength="160" required><div class="err-text" id="su-contact-err"></div></div>
+<div class="field"><label for="su-sku"><span class="t-en" lang="en">Number of items (SKU count)</span><span class="t-ar" lang="ar">عدد الأصناف</span></label><input id="su-sku" name="sku_count" type="number" min="0" step="1" inputmode="numeric" required><div class="err-text" id="su-sku-err"></div></div>
+<div class="field"><label for="su-brands"><span class="t-en" lang="en">Brands</span><span class="t-ar" lang="ar">العلامات التجارية</span></label><input id="su-brands" name="brands" type="text" maxlength="240" required><div class="err-text" id="su-brands-err"></div></div>
+<div class="field"><label for="su-format"><span class="t-en" lang="en">Catalogue format</span><span class="t-ar" lang="ar">صيغة الكتالوج</span></label><select id="su-format" name="catalogue_format" required><option value="">—</option><option value="csv">CSV</option><option value="excel">Excel</option><option value="pdf">PDF</option><option value="api">API</option><option value="link">Link / رابط</option><option value="other">Other / أخرى</option></select><div class="err-text" id="su-format-err"></div></div>
+<div class="field"><label for="su-licence"><span class="t-en" lang="en">UAE trade licence number</span><span class="t-ar" lang="ar">رقم الرخصة التجارية الإماراتية</span></label><input id="su-licence" name="licence_number" type="text" maxlength="40" autocomplete="off" required><div class="err-text" id="su-licence-err"></div></div>
+<div class="field"><label for="su-expiry"><span class="t-en" lang="en">Licence expiry date</span><span class="t-ar" lang="ar">تاريخ انتهاء الرخصة</span></label><input id="su-expiry" name="licence_expiry" type="date" required><div class="err-text" id="su-expiry-err"></div></div>
+</div>
+<fieldset class="sales-mode"><legend><span class="t-en" lang="en">Sales type</span><span class="t-ar" lang="ar">نوع البيع</span></legend>
+<label class="check"><input type="radio" name="sales_mode" value="wholesale"> <span><span class="t-en" lang="en">Wholesale</span><span class="t-ar" lang="ar">جملة</span></span></label>
+<label class="check"><input type="radio" name="sales_mode" value="retail"> <span><span class="t-en" lang="en">Retail</span><span class="t-ar" lang="ar">تجزئة</span></span></label>
+<label class="check"><input type="radio" name="sales_mode" value="both"> <span><span class="t-en" lang="en">Both</span><span class="t-ar" lang="ar">الاثنين</span></span></label>
+<div class="err-text" id="su-sales-err"></div>
+</fieldset>
+<p class="faint"><span class="t-en" lang="en">Privacy: this preview does not send or store what you type, and it does not accept file uploads. Do not enter a licence number if you are only looking around. Licence details should be shared later through a channel confirmed by Partklo, not in a public page.</span><span class="t-ar" lang="ar">الخصوصية: هذه المعاينة لا ترسل ولا تحفظ ما تكتبه، ولا تقبل رفع ملفات. لا تدخل رقم الرخصة إذا كنت تطّلع فقط. تُشارك بيانات الرخصة لاحقاً عبر قناة تؤكدها Partklo، وليس عبر صفحة عامة.</span></p>
+<div class="cta-row">
+<button type="button" class="btn btn-ghost" id="su-check"><span class="t-en" lang="en">Check details</span><span class="t-ar" lang="ar">تحقق من البيانات</span></button>
+<button type="submit" class="btn btn-primary" id="su-submit" disabled><span class="t-en" lang="en">Pre-launch — registration is not open yet</span><span class="t-ar" lang="ar">قبل الإطلاق — التسجيل غير مفعّل بعد</span></button>
+</div>
+<p id="su-status" class="muted" role="status"></p>
+<p class="muted"><span class="t-en" lang="en">To introduce your company without licence details, email</span><span class="t-ar" lang="ar">للتعريف بشركتك بدون بيانات الرخصة، راسل</span> <a id="su-mail" class="ltr" href="mailto:partners@partklo.parts?subject=Supplier%20enquiry%20%E2%80%94%20Partklo">partners@partklo.parts</a> <span class="t-en" lang="en">or WhatsApp</span><span class="t-ar" lang="ar">أو واتساب</span> <a id="su-wa" class="ltr" href="https://wa.me/971528352776" target="_blank" rel="noopener noreferrer">+971 52 835 2776</a>.</p>
+</form>
+</div></div></section>
 </main>
 <script src="payments/stripe-adapter.js"></script>
 <script src="assets/js/pages.js"></script>
+<script src="assets/js/supplier-signup.js"></script>
 
 </body>
 </html>
