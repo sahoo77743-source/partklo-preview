@@ -47,6 +47,7 @@
 <div class="form-grid">
 <div class="field"><label for="su-company"><span class="t-en" lang="en">Company name</span><span class="t-ar" lang="ar">اسم الشركة</span></label><input id="su-company" name="company" type="text" maxlength="160" required><div class="err-text" id="su-company-err"></div></div>
 <div class="field"><label for="su-contact"><span class="t-en" lang="en">Contact email or phone</span><span class="t-ar" lang="ar">إيميل أو هاتف التواصل</span></label><input id="su-contact" name="contact" type="text" maxlength="160" required><div class="err-text" id="su-contact-err"></div></div>
+<div class="field"><label for="su-emirate"><span class="t-en" lang="en">Emirate</span><span class="t-ar" lang="ar">الإمارة</span></label><select id="su-emirate" name="emirate" required><option value="">—</option><option value="Abu Dhabi">Abu Dhabi / أبوظبي</option><option value="Dubai">Dubai / دبي</option><option value="Sharjah">Sharjah / الشارقة</option><option value="Ajman">Ajman / عجمان</option><option value="Umm Al Quwain">Umm Al Quwain / أم القيوين</option><option value="Ras Al Khaimah">Ras Al Khaimah / رأس الخيمة</option><option value="Fujairah">Fujairah / الفجيرة</option></select><div class="err-text" id="su-emirate-err"></div></div>
 <div class="field"><label for="su-sku"><span class="t-en" lang="en">Number of items (SKU count)</span><span class="t-ar" lang="ar">عدد الأصناف</span></label><input id="su-sku" name="sku_count" type="number" min="0" step="1" inputmode="numeric" required><div class="err-text" id="su-sku-err"></div></div>
 <div class="field"><label for="su-brands"><span class="t-en" lang="en">Brands</span><span class="t-ar" lang="ar">العلامات التجارية</span></label><input id="su-brands" name="brands" type="text" maxlength="240" required><div class="err-text" id="su-brands-err"></div></div>
 <div class="field"><label for="su-format"><span class="t-en" lang="en">Catalogue format</span><span class="t-ar" lang="ar">صيغة الكتالوج</span></label><select id="su-format" name="catalogue_format" required><option value="">—</option><option value="csv">CSV</option><option value="excel">Excel</option><option value="pdf">PDF</option><option value="api">API</option><option value="link">Link / رابط</option><option value="other">Other / أخرى</option></select><div class="err-text" id="su-format-err"></div></div>
@@ -59,13 +60,22 @@
 <label class="check"><input type="radio" name="sales_mode" value="both"> <span><span class="t-en" lang="en">Both</span><span class="t-ar" lang="ar">الاثنين</span></span></label>
 <div class="err-text" id="su-sales-err"></div>
 </fieldset>
-<p class="faint"><span class="t-en" lang="en">Privacy: this preview does not send or store what you type, and it does not accept file uploads. Do not enter a licence number if you are only looking around. Licence details should be shared later through a channel confirmed by Partklo, not in a public page.</span><span class="t-ar" lang="ar">الخصوصية: هذه المعاينة لا ترسل ولا تحفظ ما تكتبه، ولا تقبل رفع ملفات. لا تدخل رقم الرخصة إذا كنت تطّلع فقط. تُشارك بيانات الرخصة لاحقاً عبر قناة تؤكدها Partklo، وليس عبر صفحة عامة.</span></p>
+<p class="muted" id="su-prelaunch"><span class="t-en" lang="en">Pre-launch — registration is not open yet. You can prepare an introductory message to Partklo.</span><span class="t-ar" lang="ar">قبل الإطلاق — التسجيل غير مفعّل بعد. يمكنك تجهيز رسالة تعريفية إلى Partklo.</span></p>
+<p class="faint"><span class="t-en" lang="en">Privacy: this page does not send or store what you type, and it does not accept file uploads. The prepared message opens in your email app or WhatsApp, and you decide whether to send it. Your licence number is never included. The licence number will be requested later through a channel confirmed by Partklo.</span><span class="t-ar" lang="ar">الخصوصية: هذه الصفحة لا ترسل ولا تحفظ ما تكتبه، ولا تقبل رفع ملفات. تُفتح الرسالة المجهزة في تطبيق الإيميل أو واتساب، وأنت تقرر إرسالها. لا تتضمن الرسالة رقم الرخصة أبداً. سيُطلب رقم الرخصة لاحقاً عبر قناة تؤكدها Partklo.</span></p>
 <div class="cta-row">
+<button type="button" class="btn btn-primary" id="su-email"><span class="t-en" lang="en">Prepare email</span><span class="t-ar" lang="ar">تجهيز رسالة إيميل</span></button>
+<button type="button" class="btn btn-primary" id="su-whatsapp"><span class="t-en" lang="en">Prepare WhatsApp message</span><span class="t-ar" lang="ar">تجهيز رسالة واتساب</span></button>
 <button type="button" class="btn btn-ghost" id="su-check"><span class="t-en" lang="en">Check details</span><span class="t-ar" lang="ar">تحقق من البيانات</span></button>
-<button type="submit" class="btn btn-primary" id="su-submit" disabled><span class="t-en" lang="en">Pre-launch — registration is not open yet</span><span class="t-ar" lang="ar">قبل الإطلاق — التسجيل غير مفعّل بعد</span></button>
 </div>
 <p id="su-status" class="muted" role="status"></p>
-<p class="muted"><span class="t-en" lang="en">To introduce your company without licence details, email</span><span class="t-ar" lang="ar">للتعريف بشركتك بدون بيانات الرخصة، راسل</span> <a id="su-mail" class="ltr" href="mailto:partners@partklo.parts?subject=Supplier%20enquiry%20%E2%80%94%20Partklo">partners@partklo.parts</a> <span class="t-en" lang="en">or WhatsApp</span><span class="t-ar" lang="ar">أو واتساب</span> <a id="su-wa" class="ltr" href="https://wa.me/971528352776" target="_blank" rel="noopener noreferrer">+971 52 835 2776</a>.</p>
+<div id="su-prepared" hidden>
+<label for="su-message"><span class="t-en" lang="en">Message preview</span><span class="t-ar" lang="ar">معاينة الرسالة</span></label>
+<textarea id="su-message" class="supplier-message" rows="10" readonly autocomplete="off"></textarea>
+<div class="cta-row" style="margin-top:12px">
+<a id="su-mail" class="btn btn-ghost"><span class="t-en" lang="en">Open prepared email</span><span class="t-ar" lang="ar">فتح رسالة الإيميل المجهزة</span></a>
+<a id="su-wa" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><span class="t-en" lang="en">Open prepared WhatsApp message</span><span class="t-ar" lang="ar">فتح رسالة واتساب المجهزة</span></a>
+</div>
+</div>
 </form>
 </div></div></section>
 </main>

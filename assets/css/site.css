@@ -304,3 +304,7 @@ input[type=date]{background:var(--bg-2);border:1px solid var(--line-2);color:var
 main a{display:inline-flex;align-items:center;min-height:44px}
 .sales-mode .check,.older-check{min-height:44px;align-items:center}
 .sales-mode input[type=radio],.older-check input[type=checkbox],label.check input{width:22px;height:22px}
+
+.supplier-message{display:block;box-sizing:border-box;width:100%;min-height:220px;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit;resize:vertical;overflow-wrap:anywhere}
+#su-prepared[hidden]{display:none}
+#supplier-signup .btn{max-width:100%;white-space:normal;text-align:center}
