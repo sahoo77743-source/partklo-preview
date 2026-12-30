@@ -34,6 +34,9 @@
     document.querySelectorAll("[data-title-en]").forEach(function () {});
     var tt = document.querySelector("meta[name=title-ar]");
     if (tt) document.title = l === "ar" ? tt.content : document.querySelector("meta[name=title-en]").content;
+    document.querySelectorAll("[data-aria-en]").forEach(function (el) {
+      el.setAttribute("aria-label", l === "ar" ? el.getAttribute("data-aria-ar") : el.getAttribute("data-aria-en"));
+    });
     document.dispatchEvent(new CustomEvent("partklo:lang", { detail: l }));
   };
   (function initLang() {
@@ -45,8 +48,17 @@
   /* ---------- config + data ---------- */
   var cfgP, catP;
   P.config = function () { return cfgP || (cfgP = fetch(P.url("config/site_config.json"), { cache: "no-store" }).then(function (r) { return r.json(); })); };
+  P.catalogError = false;
   P.catalog = function () {
-    return catP || (catP = fetch(P.url("data/catalog.public.json"), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { items: [] }; }).then(function (d) { return d.items || []; }).catch(function () { return []; }));
+    if (!catP) {
+      catP = fetch(P.url("data/catalog.public.json"), { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("catalog");
+        return r.json();
+      }).then(function (d) { P.catalogError = false; return d.items || []; }).catch(function () {
+        P.catalogError = true; catP = null; return [];
+      });
+    }
+    return catP;
   };
   P.CATS = [
     ["engine", "Engine", "المحرك"], ["brakes", "Brakes", "الفرامل"], ["suspension", "Suspension", "نظام التعليق"],
@@ -133,13 +145,34 @@
   };
 
   /* ---------- badges / cards ---------- */
+  P.partTypeLabel = function (it) {
+    var pt = it.part_type;
+    if (pt === "A") return T("A · Genuine / OEM", "A · أصلي وكالة");
+    if (pt === "B") return T("B · Commercial aftermarket", "B · بديل تجاري قانوني");
+    if (pt === "C") return T("C · Used", "C · مستعمل");
+    return "";
+  };
+  P.usedConditionLabel = function (it) {
+    var u = it.used_condition || "";
+    if (u === "excellent") return T("Condition: Excellent", "الحالة: ممتازة");
+    if (u === "fair") return T("Condition: Fair", "الحالة: متوسطة");
+    if (u === "poor") return T("Condition: Poor", "الحالة: ضعيفة");
+    return "";
+  };
   P.condBadges = function (it, big) {
     var c = big ? " badge-lg" : "";
-    if (it.condition === "used") {
-      return '<span class="badge badge-used' + c + '">Used / مستعمل</span>' +
-        (it.grade ? '<span class="badge badge-grade' + c + '">' + T("Grade " + esc(it.grade), "الدرجة " + esc(it.grade)) + "</span>" : "");
+    var type = P.partTypeLabel(it);
+    if (it.condition === "used" || it.part_type === "C") {
+      var cond = P.usedConditionLabel(it);
+      return '<span class="badge badge-used' + c + '">' + (type || "C · Used / مستعمل") + "</span>" +
+        (cond ? '<span class="badge badge-grade' + c + '">' + cond + "</span>" : "");
     }
-    return '<span class="badge badge-new' + c + '">New / جديد</span>';
+    return '<span class="badge badge-new' + c + '">' + (type || T("New / جديد", "جديد")) + "</span>";
+  };
+  P.maskChassis = function (value) {
+    var v = String(value || "").replace(/\s+/g, "").toUpperCase();
+    if (!v) return "";
+    return v.slice(0, 11) + "••••••";
   };
   P.sampleBadge = function (it) { return it.is_sample ? '<span class="badge badge-sample">SAMPLE / عيّنة</span>' : ""; };
   P.money = function (n) { return "AED " + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); };
@@ -147,9 +180,18 @@
   P.photo = function (it, i) { return P.url((it.photo_urls && it.photo_urls[i]) || "assets/img/photo-slot.svg"); };
   P.vinRow = function (it) {
     if (!it.chassis_display) return "";
-    return '<div class="vin-row">' + T("Chassis No. (VIN)", "رقم الشاصي") + ': <span class="mono ltr">' + esc(it.chassis_display) + "</span></div>";
+    var shown = P.maskChassis(it.chassis_prefix || it.chassis_display);
+    return '<div class="vin-row">' + T("Chassis No. (VIN)", "رقم الشاصي") + ': <span class="mono ltr">' + esc(shown) + "</span></div>";
   };
-  P.card = function (it) {
+  P.wholesaleHtml = function (it) {
+    var tiers = it.wholesale_tiers || [];
+    if (!tiers.length) return '<div class="wholesale-box"><span class="faint">' + T("No sample wholesale price for this listing.", "لا يوجد سعر جملة تجريبي لهذه القطعة.") + "</span></div>";
+    var rows = tiers.map(function (t) {
+      return "<tr><td class=\"ltr\">" + esc(String(t.min_qty)) + "+</td><td class=\"ltr\">" + P.money(t.unit_price_aed) + "</td></tr>";
+    }).join("");
+    return '<div class="wholesale-box"><div class="faint">' + T("Sample wholesale prices", "أسعار جملة تجريبية") + '</div><table class="tier-table"><thead><tr><th>' + T("Quantity", "الكمية") + "</th><th>" + T("Sample price", "سعر تجريبي") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+  };
+  P.card = function (it, priceMode) {
     var name = P.pick(it.name_en, it.name_ar);
     var href = P.url("part.html?id=" + encodeURIComponent(it.id));
     return '<article class="card' + (it.condition === "used" ? " is-used" : "") + '" data-id="' + esc(it.id) + '">' +
@@ -159,7 +201,8 @@
       '<div class="meta"><span>' + T("Part No.", "رقم القطعة") + ': <b class="mono ltr">' + esc(it.part_number) + "</b></span>" +
       "<span>" + esc([it.make, it.model].filter(Boolean).join(" ")) + (P.years(it) ? ' · <span class="ltr">' + P.years(it) + "</span>" : "") + "</span></div>" +
       (it.condition === "used" ? P.vinRow(it) : "") +
-      '<div class="card-foot"><div class="price">' + P.money(it.price_aed) + (it.is_sample ? ' <small>' + T("sample price", "سعر تجريبي") + "</small>" : "") + "</div>" +
+      (it.brand ? '<div class="meta"><span>' + T("Brand", "العلامة") + ": " + esc(it.brand) + (it.country_of_origin ? " · " + esc(it.country_of_origin) : "") + "</span></div>" : "") +
+      '<div class="card-foot"><div class="price">' + (priceMode === "wholesale" ? P.wholesaleHtml(it) : P.money(it.retail_price_aed || it.price_aed) + (it.is_sample ? ' <small>' + T("sample price", "سعر تجريبي") + "</small>" : "")) + "</div>" +
       '<button class="btn btn-ghost btn-sm" data-add="' + esc(it.id) + '">' + T("Add to cart", "أضف للسلة") + "</button></div></div></article>";
   };
 
@@ -207,6 +250,8 @@
   var NAV = [
     ["/index.html", "Home", "الرئيسية", "home"], ["/catalog.html", "Catalog", "الكتالوج", "catalog"],
     ["/catalog.html?condition=used", "Used parts", "قطع مستعملة", "used"], ["/suppliers.html", "Become a supplier", "انضم كمورد", "suppliers"],
+    ["/index.html#workshops", "For workshops", "للورش", "workshops"],
+    ["/carriers.html", "For carriers", "لشركات الشحن", "carriers"],
     ["/about.html", "About", "من نحن", "about"], ["/contact.html", "Contact", "تواصل معنا", "contact"]
   ];
   function header(page) {
@@ -216,11 +261,11 @@
       return '<a href="' + P.url(n[0]) + '"' + (cur ? ' aria-current="page"' : "") + ">" + T(n[1], n[2]) + "</a>";
     }).join("");
     return '<a class="skip" href="#main">' + T("Skip to content", "انتقل إلى المحتوى") + "</a>" +
-      '<div class="devstrip">' + T("Development preview — not public. Listings are SAMPLE data. Payments are not live.", "نسخة تطوير — غير منشورة. القطع المعروضة بيانات تجريبية (عيّنة). الدفع غير مفعّل.") + "</div>" +
+      '<div class="devstrip">' + T("Development preview — not public. Listings are SAMPLE data. Payments are not active yet. Processing is planned through Stripe UAE; details will follow after legal review.", "نسخة تطوير — غير منشورة. القطع المعروضة بيانات تجريبية (عيّنة). الدفع غير مفعّل حالياً، ومخطط له عبر Stripe الإمارات، والتفاصيل بعد المراجعة القانونية.") + "</div>" +
       '<header class="site-head"><div class="wrap head-bar">' +
       '<a class="brand" href="' + P.url("index.html") + '" aria-label="Partklo">' + LOGO + '<span class="name">Part<b>klo</b></span></a>' +
-      '<nav class="nav" id="nav" aria-label="Main">' + nav + "</nav>" +
-      '<div class="head-tools"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>' +
+      '<nav class="nav" id="nav" aria-label="Main" data-aria-en="Main" data-aria-ar="الرئيسية">' + nav + "</nav>" +
+      '<div class="head-tools"><div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ar="اللغة"><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>' +
       '<a class="cart-link" href="' + P.url("cart.html") + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="lbl">' + T("Cart", "السلة") + '</span><span class="cart-count">0</span></a>' +
       '<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">' + T("Menu", "القائمة") + "</button></div></div></header>";
   }
@@ -228,10 +273,10 @@
     return '<footer class="site-foot"><div class="wrap"><div class="foot-grid">' +
       '<div><a class="brand" href="' + P.url("index.html") + '" aria-label="Partklo">' + LOGO + '<span class="name">Part<b>klo</b></span></a>' +
       '<p class="muted" style="margin-top:12px;max-width:30em">' + T("An auto spare-parts marketplace from the UAE, connecting UAE suppliers with buyers. Pre-launch.", "منصة لقطع غيار السيارات من دولة الإمارات، تربط موردي القطع في الإمارات بالمشترين. قبل الإطلاق.") + "</p></div>" +
-      "<div><h4>" + T("Marketplace", "المنصة") + '</h4><ul><li><a href="' + P.url("catalog.html") + '">' + T("Catalog", "الكتالوج") + '</a></li><li><a href="' + P.url("catalog.html?condition=used") + '">' + T("Used parts", "قطع مستعملة") + '</a></li><li><a href="' + P.url("suppliers.html") + '">' + T("Become a supplier", "انضم كمورد") + '</a></li><li><a href="' + P.url("about.html") + '">' + T("About", "من نحن") + "</a></li></ul></div>" +
+      "<div><h4>" + T("Marketplace", "المنصة") + '</h4><ul><li><a href="' + P.url("catalog.html") + '">' + T("Catalog", "الكتالوج") + '</a></li><li><a href="' + P.url("catalog.html?condition=used") + '">' + T("Used parts", "قطع مستعملة") + '</a></li><li><a href="' + P.url("suppliers.html") + '">' + T("Become a supplier", "انضم كمورد") + '</a></li><li><a href="' + P.url("carriers.html") + '">' + T("For carriers", "لشركات الشحن") + '</a></li><li><a href="' + P.url("index.html#workshops") + '">' + T("For workshops", "للورش") + '</a></li><li><a href="' + P.url("about.html") + '">' + T("About", "من نحن") + "</a></li></ul></div>" +
       "<div><h4>" + T("Legal", "قانوني") + '</h4><ul><li><a href="' + P.url("terms.html") + '">' + T("Terms", "الشروط") + '</a></li><li><a href="' + P.url("privacy.html") + '">' + T("Privacy", "الخصوصية") + '</a></li><li><a href="' + P.url("returns.html") + '">' + T("Returns", "الاسترجاع") + '</a></li><li><a href="' + P.url("payment-method.html") + '">' + T("How payment works", "طريقة الدفع") + '</a></li><li><a href="' + P.url("about.html#licence") + '">' + T("Trade licence", "الرخصة التجارية") + "</a></li></ul></div>" +
       "<div><h4>" + T("Contact", "تواصل") + '</h4><ul><li><a class="ltr" href="mailto:' + esc(c.contact.email) + '">' + esc(c.contact.email) + '</a></li><li><a class="ltr" href="' + esc(c.contact.whatsapp_link) + '" rel="noopener noreferrer" target="_blank">WhatsApp ' + esc(c.contact.whatsapp_display) + "</a></li></ul></div>" +
-      '</div><div class="foot-bottom"><span>© <span class="ltr">2026</span> Partklo</span><span>' + T("Development preview · sample data · payments not live", "نسخة تطوير · بيانات تجريبية · الدفع غير مفعّل") + "</span></div></div></footer>";
+      '</div><div class="foot-bottom"><span>© <span class="ltr">2026</span> Partklo</span><span>' + T("Development preview · sample data · Payments are not active yet. Processing is planned through Stripe UAE; details will follow after legal review.", "نسخة تطوير · بيانات تجريبية · الدفع غير مفعّل حالياً، ومخطط له عبر Stripe الإمارات، والتفاصيل بعد المراجعة القانونية.") + "</span></div></div></footer>";
   }
 
   P.ready = P.config().then(function (c) {
@@ -245,6 +290,9 @@
     mb.addEventListener("click", function () { var n = document.getElementById("nav"); var o = n.classList.toggle("open"); mb.setAttribute("aria-expanded", String(o)); });
     document.querySelectorAll("[data-contact=email]").forEach(function (a) { a.href = "mailto:" + c.contact.email; a.querySelectorAll(".v").forEach(function (v) { v.textContent = c.contact.email; }); });
     document.querySelectorAll("[data-contact=whatsapp]").forEach(function (a) { a.href = c.contact.whatsapp_link; a.querySelectorAll(".v").forEach(function (v) { v.textContent = c.contact.whatsapp_display; }); });
+    document.querySelectorAll("[data-aria-en]").forEach(function (el) {
+      el.setAttribute("aria-label", P.lang() === "ar" ? el.getAttribute("data-aria-ar") : el.getAttribute("data-aria-en"));
+    });
     P.setLang(P.lang());
     P.updateCartCount();
     if (page !== "admin") P.addWhatsAppFab(page);
