@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="title-en" content="Home — Partklo (dev preview)">
 <meta name="title-ar" content="الرئيسية — Partklo (نسخة تطوير)">
 <title>الرئيسية — Partklo (نسخة تطوير)</title>
@@ -22,7 +24,7 @@
 <h1><span class="t-en" lang="en">Auto spare parts <em>from the UAE</em>, new and clearly labelled used.</span><span class="t-ar" lang="ar">قطع غيار السيارات <em>من دولة الإمارات</em>، جديدة ومستعملة بوسم واضح.</span></h1>
 <p class="lead"><span class="t-en" lang="en">Partklo is a marketplace that connects UAE spare-parts suppliers with buyers. Search by part number, see the condition before you buy, and pay through a regulated payment gateway once payments go live.</span><span class="t-ar" lang="ar">Partklo منصة تربط موردي قطع الغيار في الإمارات بالمشترين. ابحث برقم القطعة، واعرف حالتها قبل الشراء، وادفع عبر بوابة دفع منظَّمة عند تفعيل الدفع.</span></p>
 <div class="cta-row"><a class="btn btn-primary" href="catalog.html"><span class="t-en" lang="en">Browse sample catalog</span><span class="t-ar" lang="ar">تصفح الكتالوج التجريبي</span></a><a class="btn btn-ghost" href="suppliers.html"><span class="t-en" lang="en">Become a supplier</span><span class="t-ar" lang="ar">انضم كمورد</span></a></div>
-<form class="hero-search" id="hero-search" role="search"><label class="sr-only" for="hero-q"><span class="t-en" lang="en">Part number</span><span class="t-ar" lang="ar">رقم القطعة</span></label><input id="hero-q" type="text" data-ph-en="Search by part number or name" data-ph-ar="ابحث برقم القطعة أو الاسم" placeholder="ابحث برقم القطعة أو الاسم"><button class="btn btn-primary btn-sm" type="submit"><span class="t-en" lang="en">Search</span><span class="t-ar" lang="ar">بحث</span></button></form>
+<form class="hero-search" id="hero-search" role="search"><label class="sr-only" for="hero-q"><span class="t-en" lang="en">Part number</span><span class="t-ar" lang="ar">رقم القطعة</span></label><input id="hero-q" type="text" maxlength="80" data-ph-en="Search by part number or name" data-ph-ar="ابحث برقم القطعة أو الاسم" placeholder="ابحث برقم القطعة أو الاسم"><button class="btn btn-primary btn-sm" type="submit"><span class="t-en" lang="en">Search</span><span class="t-ar" lang="ar">بحث</span></button></form>
 <form class="vehicle-search" id="vehicle-search" role="search" aria-labelledby="vs-title">
 <div class="vs-title" id="vs-title"><span class="t-en" lang="en">Search by vehicle</span><span class="t-ar" lang="ar">ابحث بالمركبة</span></div>
 <div class="vs-grid">
@@ -62,7 +64,7 @@
 
 <section class="block"><div class="wrap"><div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:32px">
 <div><h2 style="margin-bottom:6px"><span class="t-en" lang="en">Questions?</span><span class="t-ar" lang="ar">عندك سؤال؟</span></h2><p class="muted" style="margin:0"><span class="t-en" lang="en">Email or WhatsApp us.</span><span class="t-ar" lang="ar">راسلنا بالإيميل أو الواتساب.</span></p></div>
-<div class="cta-row"><a class="btn btn-ghost" data-contact="email" href="mailto:partners@partklo.parts"><span class="v ltr">partners@partklo.parts</span></a><a class="btn btn-primary" data-contact="whatsapp" href="https://wa.me/971528352776" target="_blank" rel="noopener">WhatsApp <span class="v ltr">+971 52 835 2776</span></a></div>
+<div class="cta-row"><a class="btn btn-ghost" data-contact="email" href="mailto:partners@partklo.parts"><span class="v ltr">partners@partklo.parts</span></a><a class="btn btn-primary" data-contact="whatsapp" href="https://wa.me/971528352776" target="_blank" rel="noopener noreferrer">WhatsApp <span class="v ltr">+971 52 835 2776</span></a></div>
 </div></div></section>
 </main>
 <script src="payments/stripe-adapter.js"></script>

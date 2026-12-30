@@ -99,7 +99,7 @@
       }
       function vinNote() {
         var box = $("#vin-decode"); if (!box) return;
-        var wa = '<a class="ltr" target="_blank" rel="noopener" href="' + esc((P.cfg && P.cfg.contact && P.cfg.contact.whatsapp_link) || P.waBase) + '">WhatsApp</a>';
+        var wa = '<a class="ltr" target="_blank" rel="noopener noreferrer" href="' + esc((P.cfg && P.cfg.contact && P.cfg.contact.whatsapp_link) || P.waBase) + '">WhatsApp</a>';
         if (vinInfo.state === "decoded") {
           var ys = vinInfo.years.join(" / ");
           box.innerHTML = '<div class="notice vin-read"><div><p>' + T("Read from the chassis number: " + esc(vinInfo.make) + ", model year " + ys + ".", "المقروء من رقم الشاصي: " + esc(vinInfo.make) + "، سنة الصنع " + ys + ".") +

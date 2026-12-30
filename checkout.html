@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="title-en" content="Checkout — Partklo (dev preview)">
 <meta name="title-ar" content="الدفع — Partklo (نسخة تطوير)">
 <title>الدفع — Partklo (نسخة تطوير)</title>
@@ -24,16 +26,16 @@
 <form class="panel" id="co-form" novalidate>
 <h2 style="font-size:22px"><span class="t-en" lang="en">Your details</span><span class="t-ar" lang="ar">بياناتك</span></h2>
 <div class="form-grid">
-<div class="field"><label for="c-name"><span class="t-en" lang="en">Full name</span><span class="t-ar" lang="ar">الاسم الكامل</span></label><input id="c-name" name="name" type="text" autocomplete="name"></div>
-<div class="field"><label for="c-phone"><span class="t-en" lang="en">Mobile</span><span class="t-ar" lang="ar">الجوال</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" class="ltr" style="display:block"></div>
-<div class="field full"><label for="c-email"><span class="t-en" lang="en">Email</span><span class="t-ar" lang="ar">الإيميل</span></label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+<div class="field"><label for="c-name"><span class="t-en" lang="en">Full name</span><span class="t-ar" lang="ar">الاسم الكامل</span></label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="120"></div>
+<div class="field"><label for="c-phone"><span class="t-en" lang="en">Mobile</span><span class="t-ar" lang="ar">الجوال</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" class="ltr" style="display:block" maxlength="24" inputmode="tel"></div>
+<div class="field full"><label for="c-email"><span class="t-en" lang="en">Email</span><span class="t-ar" lang="ar">الإيميل</span></label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
 </div>
 <h2 style="font-size:22px;margin-top:8px"><span class="t-en" lang="en">Delivery</span><span class="t-ar" lang="ar">التوصيل</span></h2>
 <div class="form-grid">
 <div class="field"><label for="c-emirate"><span class="t-en" lang="en">Emirate</span><span class="t-ar" lang="ar">الإمارة</span></label><select id="c-emirate" name="emirate"><option value="">—</option>
 <option value="Abu Dhabi">Abu Dhabi / أبوظبي</option><option value="Dubai">Dubai / دبي</option><option value="Sharjah">Sharjah / الشارقة</option><option value="Ajman">Ajman / عجمان</option><option value="Umm Al Quwain">Umm Al Quwain / أم القيوين</option><option value="Ras Al Khaimah">Ras Al Khaimah / رأس الخيمة</option><option value="Fujairah">Fujairah / الفجيرة</option></select></div>
-<div class="field"><label for="c-area"><span class="t-en" lang="en">Area</span><span class="t-ar" lang="ar">المنطقة</span></label><input id="c-area" name="area" type="text"></div>
-<div class="field full"><label for="c-addr"><span class="t-en" lang="en">Address</span><span class="t-ar" lang="ar">العنوان</span></label><textarea id="c-addr" name="address" rows="2"></textarea></div>
+<div class="field"><label for="c-area"><span class="t-en" lang="en">Area</span><span class="t-ar" lang="ar">المنطقة</span></label><input id="c-area" name="area" type="text" maxlength="120"></div>
+<div class="field full"><label for="c-addr"><span class="t-en" lang="en">Address</span><span class="t-ar" lang="ar">العنوان</span></label><textarea id="c-addr" name="address" rows="2" maxlength="400"></textarea></div>
 </div>
 <label class="check"><input type="checkbox" disabled> <span><span class="t-en" lang="en">Deliver to a repair workshop and order by chassis number</span><span class="t-ar" lang="ar">التوصيل لورشة تصليح والطلب برقم الشاصي</span> <span class="badge badge-soon"><span class="t-en" lang="en">Coming later — not live</span><span class="t-ar" lang="ar">قريباً — غير مفعّل</span></span></span></label>
 <label class="check"><input type="checkbox" disabled> <span><span class="t-en" lang="en">Same-day delivery</span><span class="t-ar" lang="ar">التوصيل في نفس اليوم</span> <span class="badge badge-soon"><span class="t-en" lang="en">Coming later — not live</span><span class="t-ar" lang="ar">قريباً — غير مفعّل</span></span></span></label>

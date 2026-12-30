@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="title-en" content="Catalog — Partklo (dev preview)">
 <meta name="title-ar" content="الكتالوج — Partklo (نسخة تطوير)">
 <title>الكتالوج — Partklo (نسخة تطوير)</title>
@@ -20,7 +22,7 @@
 <section class="page-head" style="padding-bottom:16px"><div class="wrap"><span class="eyebrow"><span class="t-en" lang="en">Sample data</span><span class="t-ar" lang="ar">بيانات تجريبية</span></span><h1 id="page-title"><span class="t-en" lang="en">Catalog</span><span class="t-ar" lang="ar">الكتالوج</span></h1><p><span class="t-en" lang="en">All listings below are SAMPLE / example data to preview the design. They are not real stock.</span><span class="t-ar" lang="ar">كل القطع المعروضة هنا بيانات تجريبية (عيّنة) لمعاينة التصميم، وليست مخزوناً حقيقياً.</span></p></div></section>
 <div class="wrap cat-layout" style="padding-bottom:64px">
 <form class="filters" id="filters" role="search" aria-label="Filters">
-<div class="field"><label for="f-q"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></label><input id="f-q" type="text" data-ph-en="e.g. SA-BP-1001" data-ph-ar="مثال: SA-BP-1001" placeholder="مثال: SA-BP-1001"></div>
+<div class="field"><label for="f-q"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></label><input id="f-q" type="text" maxlength="80" data-ph-en="e.g. SA-BP-1001" data-ph-ar="مثال: SA-BP-1001" placeholder="مثال: SA-BP-1001"></div>
 <div class="field"><label for="f-vin"><span class="t-en" lang="en">Chassis No. (VIN)</span><span class="t-ar" lang="ar">رقم الشاصي / Chassis No. (VIN)</span></label><input id="f-vin" type="text" class="mono" maxlength="20" autocomplete="off" spellcheck="false" data-ph-en="17 characters" data-ph-ar="17 خانة" placeholder="17 خانة"><div id="vin-msg" style="font-size:12.5px"></div></div>
 <div class="field" style="margin-top:-8px"><span class="faint" style="font-size:12.5px"><span class="t-en" lang="en">Or search by vehicle:</span><span class="t-ar" lang="ar">أو ابحث بالمركبة:</span></span></div>
 <div class="field"><label for="f-make"><span class="t-en" lang="en">Make</span><span class="t-ar" lang="ar">الماركة</span></label><select id="f-make"></select></div>
