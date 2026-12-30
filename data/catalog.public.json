@@ -24,8 +24,25 @@
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "",
-   "chassis_hash": "",
-   "chassis_prefix": ""
+   "chassis_prefix": "",
+   "part_type": "A",
+   "part_type_en": "Genuine / OEM",
+   "part_type_ar": "أصلي وكالة",
+   "brand": "Toyota Genuine",
+   "country_of_origin": "Japan",
+   "retail_price_aed": 260.0,
+   "wholesale_tiers": [
+    {
+     "min_qty": 4,
+     "unit_price_aed": 230
+    },
+    {
+     "min_qty": 10,
+     "unit_price_aed": 210
+    }
+   ],
+   "price_sample_label_en": "Sample price",
+   "price_sample_label_ar": "سعر تجريبي"
   },
   {
    "part_number": "SA-OF-2002",
@@ -49,8 +66,25 @@
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "",
-   "chassis_hash": "",
-   "chassis_prefix": ""
+   "chassis_prefix": "",
+   "part_type": "B",
+   "part_type_en": "Commercial aftermarket",
+   "part_type_ar": "بديل تجاري قانوني",
+   "brand": "Denso",
+   "country_of_origin": "Thailand",
+   "retail_price_aed": 35.0,
+   "wholesale_tiers": [
+    {
+     "min_qty": 10,
+     "unit_price_aed": 30
+    },
+    {
+     "min_qty": 50,
+     "unit_price_aed": 26
+    }
+   ],
+   "price_sample_label_en": "Sample price",
+   "price_sample_label_ar": "سعر تجريبي"
   },
   {
    "part_number": "SA-AL-3003",
@@ -62,7 +96,7 @@
    "year_to": 2019,
    "category": "electrical",
    "condition": "used",
-   "grade": "B",
+   "grade": "fair",
    "price_aed": 480.0,
    "photo_urls": [
     "/assets/img/sample-photo-5.svg",
@@ -74,8 +108,16 @@
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "JN1TANY62U0••••••",
-   "chassis_hash": "d1a79b6b674186144f1159259a467010ac65d4f92f0d772215efaf6b493f3881",
-   "chassis_prefix": "JN1TANY62U0"
+   "chassis_prefix": "JN1TANY62U0",
+   "part_type": "C",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "brand": "Hitachi",
+   "country_of_origin": "Japan",
+   "used_condition": "fair",
+   "used_condition_en": "Fair",
+   "used_condition_ar": "متوسطة",
+   "retail_price_aed": 480.0
   },
   {
    "part_number": "SA-HL-4004",
@@ -87,7 +129,7 @@
    "year_to": 2022,
    "category": "lighting",
    "condition": "used",
-   "grade": "A",
+   "grade": "excellent",
    "price_aed": 650.0,
    "photo_urls": [
     "/assets/img/sample-photo-7.svg",
@@ -100,8 +142,16 @@
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "4T1B11HK5JU••••••",
-   "chassis_hash": "2b162270714d7b897b1c66bac1b4b79da88249e7fa9b1874cb5395e5f9dd7e23",
-   "chassis_prefix": "4T1B11HK5JU"
+   "chassis_prefix": "4T1B11HK5JU",
+   "part_type": "C",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "brand": "",
+   "country_of_origin": "",
+   "used_condition": "excellent",
+   "used_condition_en": "Excellent",
+   "used_condition_ar": "ممتازة",
+   "retail_price_aed": 650.0
   },
   {
    "part_number": "SA-RD-5005",
@@ -113,7 +163,7 @@
    "year_to": 2015,
    "category": "cooling",
    "condition": "used",
-   "grade": "C",
+   "grade": "poor",
    "price_aed": 300.0,
    "photo_urls": [
     "/assets/img/sample-photo-2.svg",
@@ -125,8 +175,16 @@
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "JMYLRV97W8J••••••",
-   "chassis_hash": "8b0e00413a134cecb024b24d26358b4cd40e88e6c3289c9f1b0d1e9f25076946",
-   "chassis_prefix": "JMYLRV97W8J"
+   "chassis_prefix": "JMYLRV97W8J",
+   "part_type": "C",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "brand": "",
+   "country_of_origin": "",
+   "used_condition": "poor",
+   "used_condition_en": "Poor",
+   "used_condition_ar": "ضعيفة",
+   "retail_price_aed": 300.0
   },
   {
    "part_number": "SB-SH-110",
@@ -150,8 +208,25 @@
    "in_stock": true,
    "supplier_ref": "S-60DE9EAF",
    "chassis_display": "",
-   "chassis_hash": "",
-   "chassis_prefix": ""
+   "chassis_prefix": "",
+   "part_type": "B",
+   "part_type_en": "Commercial aftermarket",
+   "part_type_ar": "بديل تجاري قانوني",
+   "brand": "KYB",
+   "country_of_origin": "Japan",
+   "retail_price_aed": 210.0,
+   "wholesale_tiers": [
+    {
+     "min_qty": 2,
+     "unit_price_aed": 190
+    },
+    {
+     "min_qty": 6,
+     "unit_price_aed": 175
+    }
+   ],
+   "price_sample_label_en": "Sample price",
+   "price_sample_label_ar": "سعر تجريبي"
   },
   {
    "part_number": "SB-GB-220",
@@ -163,7 +238,7 @@
    "year_to": 2018,
    "category": "transmission",
    "condition": "used",
-   "grade": "B",
+   "grade": "fair",
    "price_aed": 1500.0,
    "photo_urls": [
     "/assets/img/sample-photo-1.svg",
@@ -176,8 +251,16 @@
    "in_stock": true,
    "supplier_ref": "S-60DE9EAF",
    "chassis_display": "3N1CN7AP5CL••••••",
-   "chassis_hash": "360d9f387fda9390b9d97eb2152ac6952de3a40b75159a22f798d5665f80fb68",
-   "chassis_prefix": "3N1CN7AP5CL"
+   "chassis_prefix": "3N1CN7AP5CL",
+   "part_type": "C",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "brand": "",
+   "country_of_origin": "",
+   "used_condition": "fair",
+   "used_condition_en": "Fair",
+   "used_condition_ar": "متوسطة",
+   "retail_price_aed": 1500.0
   },
   {
    "part_number": "SB-DR-330",
@@ -189,7 +272,7 @@
    "year_to": 2007,
    "category": "body",
    "condition": "used",
-   "grade": "A",
+   "grade": "excellent",
    "price_aed": 900.0,
    "photo_urls": [
     "/assets/img/sample-photo-4.svg",
@@ -200,9 +283,17 @@
    "id": "b90c572d690f",
    "in_stock": true,
    "supplier_ref": "S-60DE9EAF",
-   "chassis_display": "HDJ100-0123•••",
-   "chassis_hash": "1a3b90cb4599170154e6cc9de8833957f1aee1fa1a702954431b15b70d6252e0",
-   "chassis_prefix": "HDJ100-0123"
+   "chassis_display": "HDJ100-0123••••••",
+   "chassis_prefix": "HDJ100-0123",
+   "part_type": "C",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "brand": "",
+   "country_of_origin": "",
+   "used_condition": "excellent",
+   "used_condition_en": "Excellent",
+   "used_condition_ar": "ممتازة",
+   "retail_price_aed": 900.0
   }
  ]
 }
