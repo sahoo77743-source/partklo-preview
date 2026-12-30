@@ -57,7 +57,7 @@
     var hs = new URLSearchParams((location.hash || "").replace(/^#/, ""));
     var st = { q: qs.get("q") || "", category: qs.get("category") || "", make: qs.get("make") || "", model: qs.get("model") || "", year: qs.get("year") || "",
       condition: qs.get("condition") || "", partType: qs.get("type") || "", usedCond: "", brand: qs.get("brand") || "", sort: qs.get("sort") || "",
-      vin: hs.get("vin") || "", older: hs.get("older") === "1", priceMode: qs.get("price") === "wholesale" ? "wholesale" : "piece" };
+      vin: hs.get("vin") || "", older: hs.get("older") === "1" };
     var vinInfo = { state: "", make: "", years: [], source: false };
     $("#f-q").value = st.q; $("#f-vin").value = st.vin; $("#f-cond").value = st.condition;
     if ($("#f-vin-older")) $("#f-vin-older").checked = st.older;
@@ -137,7 +137,7 @@
         return out;
       }
       function cardFor(it) {
-        return P.card(it, st.priceMode);
+        return P.card(it);
       }
       function draw() {
         chips();
@@ -177,7 +177,6 @@
         }
         $("#results").innerHTML = html;
         $("#page-title").innerHTML = st.condition === "used" ? T("Used parts", "قطع مستعملة") : T("Catalog", "الكتالوج");
-        document.querySelectorAll("[data-price-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-price-mode") === st.priceMode)); });
         vinNote();
       }
       function vinCheck() {
@@ -218,7 +217,7 @@
         draw();
       }
       function resetAll() {
-        st = { q: "", category: "", make: "", model: "", year: "", condition: "", partType: "", usedCond: "", brand: "", sort: "", vin: "", older: false, priceMode: st.priceMode };
+        st = { q: "", category: "", make: "", model: "", year: "", condition: "", partType: "", usedCond: "", brand: "", sort: "", vin: "", older: false };
         vinInfo = { state: "", make: "", years: [], source: false };
         HTMLFormElement.prototype.reset.call($("#filters"));
         fillModels(); P.fillSelect($("#f-year"), P.vehicleOptions(items).years);
@@ -249,9 +248,6 @@
       $("#reset").addEventListener("click", resetAll);
       $("#results").addEventListener("click", function (e) { if (e.target.closest("[data-reset-empty]")) resetAll(); });
       $("#chips").addEventListener("click", function (e) { var c = e.target.closest("[data-cat]"); if (!c) return; st.category = c.dataset.cat; draw(); });
-      document.querySelectorAll("[data-price-mode]").forEach(function (b) {
-        b.addEventListener("click", function () { st.priceMode = b.getAttribute("data-price-mode"); draw(); });
-      });
       var ft = $("#filter-toggle");
       if (ft) ft.addEventListener("click", function () {
         var open = $("#filters").classList.toggle("filters-open");

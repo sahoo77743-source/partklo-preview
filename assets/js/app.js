@@ -183,15 +183,10 @@
     var shown = P.maskChassis(it.chassis_prefix || it.chassis_display);
     return '<div class="vin-row">' + T("Chassis No. (VIN)", "رقم الشاصي") + ': <span class="mono ltr">' + esc(shown) + "</span></div>";
   };
-  P.wholesaleHtml = function (it) {
-    var tiers = it.wholesale_tiers || [];
-    if (!tiers.length) return '<div class="wholesale-box"><span class="faint">' + T("No sample wholesale price for this listing.", "لا يوجد سعر جملة تجريبي لهذه القطعة.") + "</span></div>";
-    var rows = tiers.map(function (t) {
-      return "<tr><td class=\"ltr\">" + esc(String(t.min_qty)) + "+</td><td class=\"ltr\">" + P.money(t.unit_price_aed) + "</td></tr>";
-    }).join("");
-    return '<div class="wholesale-box"><div class="faint">' + T("Sample wholesale prices", "أسعار جملة تجريبية") + '</div><table class="tier-table"><thead><tr><th>' + T("Quantity", "الكمية") + "</th><th>" + T("Sample price", "سعر تجريبي") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+  P.wholesaleHtml = function () {
+    return '<div class="wholesale-box faint">' + T("Wholesale prices are available to registered workshops only \u2014 registration is not open before launch", "أسعار الجملة متاحة للورش المسجلة فقط — التسجيل غير مفعّل قبل الإطلاق") + "</div>";
   };
-  P.card = function (it, priceMode) {
+  P.card = function (it) {
     var name = P.pick(it.name_en, it.name_ar);
     var href = P.url("part.html?id=" + encodeURIComponent(it.id));
     return '<article class="card' + (it.condition === "used" ? " is-used" : "") + '" data-id="' + esc(it.id) + '">' +
@@ -202,7 +197,7 @@
       "<span>" + esc([it.make, it.model].filter(Boolean).join(" ")) + (P.years(it) ? ' · <span class="ltr">' + P.years(it) + "</span>" : "") + "</span></div>" +
       (it.condition === "used" ? P.vinRow(it) : "") +
       (it.brand ? '<div class="meta"><span>' + T("Brand", "العلامة") + ": " + esc(it.brand) + (it.country_of_origin ? " · " + esc(it.country_of_origin) : "") + "</span></div>" : "") +
-      '<div class="card-foot"><div class="price">' + (priceMode === "wholesale" ? P.wholesaleHtml(it) : P.money(it.retail_price_aed || it.price_aed) + (it.is_sample ? ' <small>' + T("sample price", "سعر تجريبي") + "</small>" : "")) + "</div>" +
+      '<div class="card-foot"><div class="price">' + P.money(it.retail_price_aed || it.price_aed) + (it.is_sample ? ' <small>' + T("sample price", "سعر تجريبي") + "</small>" : "") + "</div>" +
       '<button class="btn btn-ghost btn-sm" data-add="' + esc(it.id) + '">' + T("Add to cart", "أضف للسلة") + "</button></div></div></article>";
   };
 

@@ -31,16 +31,6 @@
    "brand": "Toyota Genuine",
    "country_of_origin": "Japan",
    "retail_price_aed": 260.0,
-   "wholesale_tiers": [
-    {
-     "min_qty": 4,
-     "unit_price_aed": 230
-    },
-    {
-     "min_qty": 10,
-     "unit_price_aed": 210
-    }
-   ],
    "price_sample_label_en": "Sample price",
    "price_sample_label_ar": "سعر تجريبي"
   },
@@ -73,16 +63,6 @@
    "brand": "Denso",
    "country_of_origin": "Thailand",
    "retail_price_aed": 35.0,
-   "wholesale_tiers": [
-    {
-     "min_qty": 10,
-     "unit_price_aed": 30
-    },
-    {
-     "min_qty": 50,
-     "unit_price_aed": 26
-    }
-   ],
    "price_sample_label_en": "Sample price",
    "price_sample_label_ar": "سعر تجريبي"
   },
@@ -215,16 +195,6 @@
    "brand": "KYB",
    "country_of_origin": "Japan",
    "retail_price_aed": 210.0,
-   "wholesale_tiers": [
-    {
-     "min_qty": 2,
-     "unit_price_aed": 190
-    },
-    {
-     "min_qty": 6,
-     "unit_price_aed": 175
-    }
-   ],
    "price_sample_label_en": "Sample price",
    "price_sample_label_ar": "سعر تجريبي"
   },

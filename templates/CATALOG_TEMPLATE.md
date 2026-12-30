@@ -18,7 +18,7 @@ One file per supplier. Accepted later: CSV (UTF-8), XLSX, or a JSON feed using t
 | older_vehicle | optional | yes / no |
 | price_aed | yes | Price in AED for one piece, positive number. |
 | retail_price_aed | optional | Per-piece retail price in AED, if different from price_aed. |
-| wholesale_min_qty_1, wholesale_price_aed_1 | optional | First wholesale tier: minimum quantity and sample unit price. |
+| wholesale_min_qty_1, wholesale_price_aed_1 | optional | First wholesale tier: minimum quantity and unit price. Wholesale prices are available to registered workshops only and are not shown publicly. |
 | wholesale_min_qty_2, wholesale_price_aed_2 | optional | Second wholesale tier. Quantities must increase. |
 | stock_qty | yes | Integer ≥ 0. |
 | photo_urls | used: ≥ 2 | Separate URLs with \| |

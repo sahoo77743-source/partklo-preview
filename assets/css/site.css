@@ -267,9 +267,7 @@ html[dir=rtl] .toast{transform:translateX(50%)}
 .result-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:8px 0 12px}
 .price-toggle{display:flex;gap:8px;flex-wrap:wrap}
 .sort-label{font-size:13px;font-weight:700;color:var(--muted)}
-.wholesale-box{margin-top:8px;font-size:13px}
-.tier-table{width:100%;border-collapse:collapse;margin-top:6px}
-.tier-table th,.tier-table td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;font-weight:600}
+.wholesale-box{margin-top:8px;font-size:13px;font-weight:400;line-height:1.6}
 .sales-mode{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0 16px}
 .sales-mode legend{font-weight:700;padding:0 6px}
 .part-sticky-bar{display:none}
