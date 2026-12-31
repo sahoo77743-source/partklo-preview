@@ -34,9 +34,6 @@
     document.querySelectorAll("[data-title-en]").forEach(function () {});
     var tt = document.querySelector("meta[name=title-ar]");
     if (tt) document.title = l === "ar" ? tt.content : document.querySelector("meta[name=title-en]").content;
-    document.querySelectorAll("[data-aria-en]").forEach(function (el) {
-      el.setAttribute("aria-label", l === "ar" ? el.getAttribute("data-aria-ar") : el.getAttribute("data-aria-en"));
-    });
     document.dispatchEvent(new CustomEvent("partklo:lang", { detail: l }));
   };
   (function initLang() {
@@ -48,17 +45,25 @@
   /* ---------- config + data ---------- */
   var cfgP, catP;
   P.config = function () { return cfgP || (cfgP = fetch(P.url("config/site_config.json"), { cache: "no-store" }).then(function (r) { return r.json(); })); };
-  P.catalogError = false;
+  /* Item 15: strict A/B/C guard. A listing is valid only if part_type is exactly "A", "B" or "C"
+     and is consistent with condition (A/B = new, C = used). Never inferred, defaulted or converted. */
+  P.strictType = function (it) {
+    if (!it) return "";
+    var pt = it.part_type, c = it.condition;
+    if (pt !== "A" && pt !== "B" && pt !== "C") return "";
+    if ((pt === "A" || pt === "B") && c === "new") return pt;
+    if (pt === "C" && c === "used") return pt;
+    return "";
+  };
+  P.isConsistent = function (it) { return !!P.strictType(it); };
   P.catalog = function () {
-    if (!catP) {
-      catP = fetch(P.url("data/catalog.public.json"), { cache: "no-store" }).then(function (r) {
-        if (!r.ok) throw new Error("catalog");
-        return r.json();
-      }).then(function (d) { P.catalogError = false; return d.items || []; }).catch(function () {
-        P.catalogError = true; catP = null; return [];
-      });
-    }
-    return catP;
+    return catP || (catP = fetch(P.url("data/catalog.public.json"), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("catalog"); return r.json(); }).then(function (d) {
+      P.catalogError = false;
+      var all = d.items || [], ok = all.filter(function (i) { return P.isConsistent(i) && (!P.channelsValid || P.channelsValid(i)); });
+      P.withheldCount = all.length - ok.length;
+      if (P.withheldCount) console.warn("Partklo: " + P.withheldCount + " listing(s) withheld: part_type missing/invalid or conflicts with condition.");
+      return ok;
+    }).catch(function () { P.catalogError = true; catP = null; return []; }));
   };
   P.CATS = [
     ["engine", "Engine", "المحرك"], ["brakes", "Brakes", "الفرامل"], ["suspension", "Suspension", "نظام التعليق"],
@@ -133,9 +138,18 @@
   P.vehicleOptions = function (items) {
     var makes = Array.from(new Set(items.map(function (i) { return i.make; }).filter(Boolean))).sort();
     function models(make) { return Array.from(new Set(items.filter(function (i) { return !make || i.make === make; }).map(function (i) { return i.model; }).filter(Boolean))).sort(); }
-    var years = {};
-    items.forEach(function (i) { if (!i.year_from) return; var a = +i.year_from, b = +(i.year_to || i.year_from); for (var y = a; y <= b && y - a < 80; y++) years[y] = 1; });
-    return { makes: makes, models: models, years: Object.keys(years).map(Number).sort(function (a, b) { return b - a; }) };
+    function yearsFor(make, model) {
+      var ys = {};
+      items.forEach(function (i) {
+        if (make && i.make !== make) return;
+        if (model && i.model !== model) return;
+        if (!i.year_from) return;
+        var a = +i.year_from, b = +(i.year_to || i.year_from);
+        for (var y = a; y <= b && y - a < 80; y++) ys[y] = 1;
+      });
+      return Object.keys(ys).map(Number).sort(function (a, b) { return b - a; });
+    }
+    return { makes: makes, models: models, years: yearsFor("", ""), yearsFor: yearsFor };
   };
   P.fillSelect = function (sel, values, all) {
     if (!sel) return;
@@ -146,33 +160,41 @@
 
   /* ---------- badges / cards ---------- */
   P.partTypeLabel = function (it) {
-    var pt = it.part_type;
+    var pt = P.strictType(it);
     if (pt === "A") return T("A · Genuine / OEM", "A · أصلي وكالة");
-    if (pt === "B") return T("B · Commercial aftermarket", "B · بديل تجاري قانوني");
+    if (pt === "B") return T("B · Commercial Aftermarket", "B · بديل تجاري قانوني");
     if (pt === "C") return T("C · Used", "C · مستعمل");
-    return "";
+    return T("Part type not verified — listing withheld", "نوع القطعة غير موثّق — العرض محجوب");
   };
-  P.usedConditionLabel = function (it) {
-    var u = it.used_condition || "";
-    if (u === "excellent") return T("Condition: Excellent", "الحالة: ممتازة");
-    if (u === "fair") return T("Condition: Fair", "الحالة: متوسطة");
-    if (u === "poor") return T("Condition: Poor", "الحالة: ضعيفة");
-    return "";
+  P.usedCondWords = function (it) {
+    if (it && (it.used_condition_en || it.used_condition_ar)) return [it.used_condition_en || it.used_condition_ar, it.used_condition_ar || it.used_condition_en];
+    var map = { A: ["Excellent", "ممتازة"], B: ["Fair", "متوسطة"], C: ["Poor", "ضعيفة"] };
+    return map[String((it && it.grade) || "").toUpperCase()] || null;
+  };
+  P.usedCondLabel = function (it) {
+    var v = P.usedCondWords(it);
+    return v ? T("Condition: " + v[0], "حالة: " + v[1]) : "";
   };
   P.condBadges = function (it, big) {
     var c = big ? " badge-lg" : "";
-    var type = P.partTypeLabel(it);
-    if (it.condition === "used" || it.part_type === "C") {
-      var cond = P.usedConditionLabel(it);
-      return '<span class="badge badge-used' + c + '">' + (type || "C · Used / مستعمل") + "</span>" +
-        (cond ? '<span class="badge badge-grade' + c + '">' + cond + "</span>" : "");
+    var pt = P.strictType(it);
+    if (!pt) return '<span class="badge badge-sample' + c + '">' + T("Part type not verified — listing withheld", "نوع القطعة غير موثّق — العرض محجوب") + "</span>";
+    if (pt === "C") {
+      var uc = P.usedCondLabel(it);
+      return '<span class="badge badge-used' + c + '">C · Used / مستعمل</span>' +
+        (uc ? '<span class="badge badge-grade' + c + '">' + uc + "</span>" : "");
     }
-    return '<span class="badge badge-new' + c + '">' + (type || T("New / جديد", "جديد")) + "</span>";
+    return '<span class="badge badge-new' + c + '">' + P.partTypeLabel(it) + "</span>";
   };
-  P.maskChassis = function (value) {
-    var v = String(value || "").replace(/\s+/g, "").toUpperCase();
-    if (!v) return "";
-    return v.slice(0, 11) + "••••••";
+  /* Item 14: part number + serial / stamped code shown beside the part photo. */
+  P.codesBlock = function (it, cls) {
+    var code = String((it && it.serial_or_stamped_code) || "").trim();
+    return '<div class="part-codes ' + (cls || "") + '" data-part-codes>' +
+      '<div class="part-code-row"><span>' + T("Part No.", "رقم القطعة") + '</span><b class="mono ltr">' + esc(it.part_number || "—") + "</b></div>" +
+      '<div class="part-code-row"><span>' + T("Serial / stamped code on the part", "الرقم التسلسلي / الكود المحفور على القطعة") + '</span>' +
+      (code ? '<b class="mono ltr">' + esc(code) + "</b>" : '<b class="faint">' + T("Not stamped / not provided by supplier", "غير محفور / لم يوفّره المورد") + "</b>") + "</div>" +
+      (it.is_sample ? '<div class="part-code-note faint">' + T("Sample data — pre-launch", "بيانات تجريبية للتوضيح فقط") + "</div>" : "") +
+      "</div>";
   };
   P.sampleBadge = function (it) { return it.is_sample ? '<span class="badge badge-sample">SAMPLE / عيّنة</span>' : ""; };
   P.money = function (n) { return "AED " + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); };
@@ -180,11 +202,7 @@
   P.photo = function (it, i) { return P.url((it.photo_urls && it.photo_urls[i]) || "assets/img/photo-slot.svg"); };
   P.vinRow = function (it) {
     if (!it.chassis_display) return "";
-    var shown = P.maskChassis(it.chassis_prefix || it.chassis_display);
-    return '<div class="vin-row">' + T("Chassis No. (VIN)", "رقم الشاصي") + ': <span class="mono ltr">' + esc(shown) + "</span></div>";
-  };
-  P.wholesaleHtml = function () {
-    return '<div class="wholesale-box faint">' + T("Wholesale prices are available to registered workshops only \u2014 registration is not open before launch", "أسعار الجملة متاحة للورش المسجلة فقط — التسجيل غير مفعّل قبل الإطلاق") + "</div>";
+    return '<div class="vin-row">' + T("Chassis No. (VIN)", "رقم الشاصي") + ': <span class="mono ltr">' + esc(it.chassis_display) + "</span></div>";
   };
   P.card = function (it) {
     var name = P.pick(it.name_en, it.name_ar);
@@ -194,11 +212,15 @@
       '<div class="card-body"><div class="badges">' + P.condBadges(it) + "</div>" +
       '<h3 class="card-title"><a href="' + href + '">' + esc(name) + "</a></h3>" +
       '<div class="meta"><span>' + T("Part No.", "رقم القطعة") + ': <b class="mono ltr">' + esc(it.part_number) + "</b></span>" +
-      "<span>" + esc([it.make, it.model].filter(Boolean).join(" ")) + (P.years(it) ? ' · <span class="ltr">' + P.years(it) + "</span>" : "") + "</span></div>" +
+      "<span>" + esc([it.make, it.model].filter(Boolean).join(" ")) + (P.years(it) ? ' · <span class="ltr">' + P.years(it) + "</span>" : "") + "</span>" +
+      ((it.brand || it.country_of_origin) ? "<span>" + (it.brand ? T("Brand: ", "العلامة: ") + "<b>" + esc(it.brand) + "</b>" : "") + (it.brand && it.country_of_origin ? " · " : "") + (it.country_of_origin ? T("Origin: ", "المنشأ: ") + esc(it.country_of_origin) : "") + "</span>" : "") +
+      "</div>" +
       (it.condition === "used" ? P.vinRow(it) : "") +
-      (it.brand ? '<div class="meta"><span>' + T("Brand", "العلامة") + ": " + esc(it.brand) + (it.country_of_origin ? " · " + esc(it.country_of_origin) : "") + "</span></div>" : "") +
-      '<div class="card-foot"><div class="price">' + P.money(it.retail_price_aed || it.price_aed) + (it.is_sample ? ' <small>' + T("sample price", "سعر تجريبي") + "</small>" : "") + "</div>" +
-      '<button class="btn btn-ghost btn-sm" data-add="' + esc(it.id) + '">' + T("Add to cart", "أضف للسلة") + "</button></div></div></article>";
+      '<div class="card-foot"><div class="price">' + P.money(it.retail_price_aed || it.price_aed) + ' <small>' + T("retail per piece", "تجزئة للقطعة") + "</small>" + (it.is_sample ? ' <small>' + T("sample price", "سعر تجريبي") + "</small>" : "") + "</div>" +
+      '<button class="btn btn-ghost btn-sm" data-add="' + esc(it.id) + '">' + T("Add to cart", "أضف للسلة") + "</button></div>" +
+      (it.stock_qty !== undefined && it.stock_qty !== null ? '<div class="faint stock-line" style="font-size:12.5px">' + T("Stock: ", "المخزون: ") + '<span class="ltr">' + (+it.stock_qty || 0) + "</span>" + (it.is_sample ? " · " + T("Sample data — pre-launch", "بيانات تجريبية للتوضيح فقط") : "") + "</div>" : "") +
+      '<div class="wholesale-slot" data-wholesale-for="' + esc(it.id) + '"></div>' +
+      (P.comparePick ? P.comparePick(it) : "") + "</div></article>";
   };
 
   /* ---------- cart ---------- */
@@ -243,10 +265,8 @@
     '<circle cx="24" cy="24" r="12"/></g><circle cx="24" cy="24" r="5.2" fill="#1E222B"/><path d="M5.5 38.5C16 42 30 40 38.5 29" fill="none" stroke="#E8A33D" stroke-width="3.6" stroke-linecap="round"/><path d="M33.2 28.6 41.6 24.4 41.4 34.2Z" fill="#E8A33D"/></svg>';
   P.LOGO = LOGO;
   var NAV = [
-    ["/index.html", "Home", "الرئيسية", "home"], ["/catalog.html", "Catalog", "الكتالوج", "catalog"],
-    ["/catalog.html?condition=used", "Used parts", "قطع مستعملة", "used"], ["/suppliers.html", "Become a supplier", "انضم كمورد", "suppliers"],
-    ["/index.html#workshops", "For workshops", "للورش", "workshops"],
-    ["/carriers.html", "For carriers", "لشركات الشحن", "carriers"],
+    ["/index.html", "Home", "الرئيسية", "home"], ["/catalog.html", "Catalog", "الكتالوج", "catalog"], ["/heavy-equipment.html", "Heavy equipment", "قطع المعدات الثقيلة", "heavy"], ["/tires.html", "Tires", "الإطارات", "tires"],
+    ["/how-it-works.html", "How it works", "كيف تعمل المنصة", "how-it-works"], ["/suppliers.html", "Suppliers", "المورّدون", "suppliers"],
     ["/about.html", "About", "من نحن", "about"], ["/contact.html", "Contact", "تواصل معنا", "contact"]
   ];
   function header(page) {
@@ -256,11 +276,11 @@
       return '<a href="' + P.url(n[0]) + '"' + (cur ? ' aria-current="page"' : "") + ">" + T(n[1], n[2]) + "</a>";
     }).join("");
     return '<a class="skip" href="#main">' + T("Skip to content", "انتقل إلى المحتوى") + "</a>" +
-      '<div class="devstrip">' + T("Development preview — not public. Listings are SAMPLE data. Payments are not active yet. Processing is planned through Stripe UAE; details will follow after legal review.", "نسخة تطوير — غير منشورة. القطع المعروضة بيانات تجريبية (عيّنة). الدفع غير مفعّل حالياً، ومخطط له عبر Stripe الإمارات، والتفاصيل بعد المراجعة القانونية.") + "</div>" +
+      '<div class="devstrip">' + T("Development preview — not public. Listings are SAMPLE data. Payments are not live.", "نسخة تطوير — غير منشورة. القطع المعروضة بيانات تجريبية (عيّنة). الدفع غير مفعّل.") + "</div>" +
       '<header class="site-head"><div class="wrap head-bar">' +
       '<a class="brand" href="' + P.url("index.html") + '" aria-label="Partklo">' + LOGO + '<span class="name">Part<b>klo</b></span></a>' +
-      '<nav class="nav" id="nav" aria-label="Main" data-aria-en="Main" data-aria-ar="الرئيسية">' + nav + "</nav>" +
-      '<div class="head-tools"><div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ar="اللغة"><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>' +
+      '<nav class="nav" id="nav" aria-label="Main">' + nav + "</nav>" +
+      '<div class="head-tools"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>' +
       '<a class="cart-link" href="' + P.url("cart.html") + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="lbl">' + T("Cart", "السلة") + '</span><span class="cart-count">0</span></a>' +
       '<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">' + T("Menu", "القائمة") + "</button></div></div></header>";
   }
@@ -268,13 +288,15 @@
     return '<footer class="site-foot"><div class="wrap"><div class="foot-grid">' +
       '<div><a class="brand" href="' + P.url("index.html") + '" aria-label="Partklo">' + LOGO + '<span class="name">Part<b>klo</b></span></a>' +
       '<p class="muted" style="margin-top:12px;max-width:30em">' + T("An auto spare-parts marketplace from the UAE, connecting UAE suppliers with buyers. Pre-launch.", "منصة لقطع غيار السيارات من دولة الإمارات، تربط موردي القطع في الإمارات بالمشترين. قبل الإطلاق.") + "</p></div>" +
-      "<div><h4>" + T("Marketplace", "المنصة") + '</h4><ul><li><a href="' + P.url("catalog.html") + '">' + T("Catalog", "الكتالوج") + '</a></li><li><a href="' + P.url("catalog.html?condition=used") + '">' + T("Used parts", "قطع مستعملة") + '</a></li><li><a href="' + P.url("suppliers.html") + '">' + T("Become a supplier", "انضم كمورد") + '</a></li><li><a href="' + P.url("carriers.html") + '">' + T("For carriers", "لشركات الشحن") + '</a></li><li><a href="' + P.url("index.html#workshops") + '">' + T("For workshops", "للورش") + '</a></li><li><a href="' + P.url("about.html") + '">' + T("About", "من نحن") + "</a></li></ul></div>" +
+      "<div><h4>" + T("Marketplace", "المنصة") + '</h4><ul><li><a href="' + P.url("catalog.html") + '">' + T("Catalog", "الكتالوج") + '</a></li><li><a href="' + P.url("heavy-equipment.html") + '">' + T("Heavy equipment", "قطع المعدات الثقيلة") + '</a></li><li><a href="' + P.url("tires.html") + '">' + T("Tires", "الإطارات") + '</a></li><li><a href="' + P.url("compare.html") + '">' + T("Compare parts", "مقارنة القطع") + '</a></li><li><a href="' + P.url("catalog.html?condition=used") + '">' + T("Used parts", "قطع مستعملة") + '</a></li><li><a href="' + P.url("how-it-works.html") + '">' + T("How it works", "كيف تعمل المنصة") + '</a></li><li><a href="' + P.url("suppliers.html") + '">' + T("Become a supplier", "انضم كمورد") + '</a></li><li><a href="' + P.url("index.html#workshops") + '">' + T("For workshops", "للورش") + '</a></li><li><a href="' + P.url("carriers.html") + '">' + T("For shipping companies", "لشركات الشحن") + '</a></li><li><a href="' + P.url("supplier-portal.html") + '">' + T("Supplier portal (preview)", "بوابة المورّدين (معاينة)") + '</a></li><li><a href="' + P.url("about.html") + '">' + T("About", "من نحن") + "</a></li></ul></div>" +
       "<div><h4>" + T("Legal", "قانوني") + '</h4><ul><li><a href="' + P.url("terms.html") + '">' + T("Terms", "الشروط") + '</a></li><li><a href="' + P.url("privacy.html") + '">' + T("Privacy", "الخصوصية") + '</a></li><li><a href="' + P.url("returns.html") + '">' + T("Returns", "الاسترجاع") + '</a></li><li><a href="' + P.url("payment-method.html") + '">' + T("How payment works", "طريقة الدفع") + '</a></li><li><a href="' + P.url("about.html#licence") + '">' + T("Trade licence", "الرخصة التجارية") + "</a></li></ul></div>" +
       "<div><h4>" + T("Contact", "تواصل") + '</h4><ul><li><a class="ltr" href="mailto:' + esc(c.contact.email) + '">' + esc(c.contact.email) + '</a></li><li><a class="ltr" href="' + esc(c.contact.whatsapp_link) + '" rel="noopener noreferrer" target="_blank">WhatsApp ' + esc(c.contact.whatsapp_display) + "</a></li></ul></div>" +
-      '</div><div class="foot-bottom"><span>© <span class="ltr">2026</span> Partklo</span><span>' + T("Development preview · sample data · Payments are not active yet. Processing is planned through Stripe UAE; details will follow after legal review.", "نسخة تطوير · بيانات تجريبية · الدفع غير مفعّل حالياً، ومخطط له عبر Stripe الإمارات، والتفاصيل بعد المراجعة القانونية.") + "</span></div></div></footer>";
+      '</div><div class="foot-bottom"><span>© <span class="ltr">2026</span> Partklo</span><span>' + T("Development preview · sample data · payments not live", "نسخة تطوير · بيانات تجريبية · الدفع غير مفعّل") + "</span></div></div></footer>";
   }
 
-  P.ready = P.config().then(function (c) {
+  /* Static preview: the config can arrive before <body> is parsed, so wait for the document too. */
+  var domReady = document.readyState === "loading" ? new Promise(function (res) { document.addEventListener("DOMContentLoaded", res); }) : Promise.resolve();
+  P.ready = Promise.all([P.config(), domReady]).then(function (a) { return a[0]; }).then(function (c) {
     P.cfg = c;
     var page = document.body.getAttribute("data-page") || "";
     var top = document.createElement("div"); top.innerHTML = header(page);
@@ -285,14 +307,55 @@
     mb.addEventListener("click", function () { var n = document.getElementById("nav"); var o = n.classList.toggle("open"); mb.setAttribute("aria-expanded", String(o)); });
     document.querySelectorAll("[data-contact=email]").forEach(function (a) { a.href = "mailto:" + c.contact.email; a.querySelectorAll(".v").forEach(function (v) { v.textContent = c.contact.email; }); });
     document.querySelectorAll("[data-contact=whatsapp]").forEach(function (a) { a.href = c.contact.whatsapp_link; a.querySelectorAll(".v").forEach(function (v) { v.textContent = c.contact.whatsapp_display; }); });
-    document.querySelectorAll("[data-aria-en]").forEach(function (el) {
-      el.setAttribute("aria-label", P.lang() === "ar" ? el.getAttribute("data-aria-ar") : el.getAttribute("data-aria-en"));
-    });
     P.setLang(P.lang());
     P.updateCartCount();
+    P.initMobileFilters();
     if (page !== "admin") P.addWhatsAppFab(page);
     return c;
   });
+
+  /* ---------- mobile collapsible filter drawer (<= 960px) ---------- */
+  P.initMobileFilters = function () {
+    document.querySelectorAll(".cat-layout > form.filters").forEach(function (form) {
+      if (form.dataset.mobileDrawerInit) return;
+      form.dataset.mobileDrawerInit = "1";
+      var fid = form.id || ("filters-" + Math.random().toString(36).slice(2, 7));
+      form.id = fid;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mobile-filter-toggle";
+      btn.setAttribute("aria-controls", fid);
+      btn.setAttribute("aria-expanded", "false");
+      function activeCount() {
+        var n = 0;
+        form.querySelectorAll("input[type=text], input[type=search], select").forEach(function (el) {
+          if (el.offsetParent === null && !form.classList.contains("is-mobile-collapsed")) return;
+          if (String(el.value || "").trim()) n++;
+        });
+        return n;
+      }
+      function renderBtn() {
+        var open = !form.classList.contains("is-mobile-collapsed");
+        var cnt = activeCount();
+        btn.setAttribute("aria-expanded", String(open));
+        btn.innerHTML = '<span class="mft-lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg>' +
+          (open ? T("Hide filters", "إخفاء الفلاتر") : T("Search & filters", "البحث والفلاتر")) +
+          (cnt ? ' <span class="mft-badge">' + cnt + "</span>" : "") + '</span><span class="mft-chev" aria-hidden="true">' + (open ? "▴" : "▾") + "</span>";
+      }
+      form.classList.add("is-mobile-collapsed");
+      form.parentNode.insertBefore(btn, form);
+      btn.addEventListener("click", function () {
+        form.classList.toggle("is-mobile-collapsed");
+        renderBtn();
+      });
+      form.addEventListener("input", renderBtn);
+      form.addEventListener("change", renderBtn);
+      form.addEventListener("click", function (e) { if (e.target.closest("[id$=reset]")) setTimeout(renderBtn, 30); });
+      document.addEventListener("partklo:lang", renderBtn);
+      setTimeout(renderBtn, 120);
+      renderBtn();
+    });
+  };
 
   /* ---------- floating WhatsApp button (public pages only) ---------- */
   P.waPart = null;
@@ -300,7 +363,8 @@
     var base = (P.cfg && P.cfg.contact && P.cfg.contact.whatsapp_link) || P.waBase;
     if (!P.waPart) return base;
     var name = P.pick(P.waPart.en, P.waPart.ar);
-    var url = location.origin + location.pathname + location.search;
+    var id = P.waPart.id || new URLSearchParams(location.search).get("id");
+    var url = location.origin + location.pathname + (id ? "?id=" + encodeURIComponent(id) : "");
     var msg = P.lang() === "ar" ? "مرحبا، أستفسر عن: " + name + " " + url : "Hello, I'm asking about: " + name + " " + url;
     return base + "?text=" + encodeURIComponent(msg);
   };
@@ -312,9 +376,11 @@
   P.addWhatsAppFab = function (page) {
     if (document.querySelector(".wa-fab")) return;
     var a = document.createElement("a");
-    a.className = "wa-fab" + (page === "cart" || page === "checkout" ? " wa-fab-raised" : "");
-    a.target = "_blank"; a.rel = "noopener";
+    a.className = "wa-fab" + (page === "cart" || page === "checkout" || page === "part" ? " wa-fab-raised" : "");
+    a.target = "_blank"; a.rel = "noopener noreferrer";
     a.innerHTML = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" fill="currentColor"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.8c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4C5.7 19.9 5.1 18 5.1 16 5.1 10 10 5.1 16 5.1S26.9 10 26.9 16 22 26.6 16 26.6zm6-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2s-.8 1.1-1 1.3-.4.2-.7.1c-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg><span class="wa-fab-lbl">' + T("WhatsApp", "واتساب") + "</span>";
+    a.addEventListener("click", function () { a.href = P.waHref(); });
+    a.addEventListener("auxclick", function () { a.href = P.waHref(); });
     document.body.appendChild(a);
     P.updateWhatsAppFab();
     document.addEventListener("partklo:lang", P.updateWhatsAppFab);

@@ -15,41 +15,40 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/app.js"></script>
+<script src="assets/js/channels.js"></script>
 </head>
 <body data-page="catalog">
 <main id="main">
 
 <section class="page-head" style="padding-bottom:16px"><div class="wrap"><span class="eyebrow"><span class="t-en" lang="en">Sample data</span><span class="t-ar" lang="ar">بيانات تجريبية</span></span><h1 id="page-title"><span class="t-en" lang="en">Catalog</span><span class="t-ar" lang="ar">الكتالوج</span></h1><p><span class="t-en" lang="en">All listings below are SAMPLE / example data to preview the design. They are not real stock.</span><span class="t-ar" lang="ar">كل القطع المعروضة هنا بيانات تجريبية (عيّنة) لمعاينة التصميم، وليست مخزوناً حقيقياً.</span></p></div></section>
+<div class="wrap channel-switch-host" id="channel-switcher"></div>
+<div class="wrap chassis-wrap"><section class="chassis-panel" id="catalog-chassis" aria-labelledby="catalog-chassis-title"><div><h2 id="catalog-chassis-title"><span class="t-en" lang="en">Find parts by chassis number</span><span class="t-ar" lang="ar">ابحث عن القطع برقم الشاصي</span></h2><p><span class="t-en" lang="en">Enter your chassis number to see matching parts immediately, with photos, condition and retail prices.</span><span class="t-ar" lang="ar">أدخل رقم الشاصي لعرض القطع المطابقة مباشرة، مع الصور والحالة وأسعار التجزئة.</span></p></div>
+<div class="field"><label for="f-vin"><span class="t-en" lang="en">Chassis No. (VIN)</span><span class="t-ar" lang="ar">رقم الشاصي (VIN)</span></label><div class="vin-input-wrap"><input form="filters" id="f-vin" type="text" class="mono ltr" maxlength="20" autocomplete="off" spellcheck="false" data-ph-en="17 characters" data-ph-ar="17 خانة" placeholder="17 خانة"><span class="vin-counter" id="f-vin-count" aria-live="polite">0/17</span><button type="button" class="vin-clear" id="f-vin-clear" aria-label="Clear VIN / مسح رقم الشاصي" hidden>×</button></div><label class="vin-older-row"><input form="filters" type="checkbox" id="f-vin-older"><span><span class="t-en" lang="en">Older vehicle chassis (6–20 chars)</span><span class="t-ar" lang="ar">شاصي مركبة قديمة (6–20 خانة)</span></span></label><div id="f-vin-preview" aria-live="polite"></div><div id="vin-msg" style="font-size:12.5px"></div><div class="vin-samples"><button type="button" class="vin-sample-chip mono ltr" data-sample-vin="JN1TANY62U0000001">Patrol</button><button type="button" class="vin-sample-chip mono ltr" data-sample-vin="4T1B11HK5JU000001">Camry</button><button type="button" class="vin-sample-chip mono ltr" data-sample-vin="HDJ100-0123456" data-sample-older="1">LC 1998</button></div></div>
+</section></div>
 <div class="wrap cat-layout" style="padding-bottom:64px">
-<button type="button" class="btn btn-ghost mobile-filter-toggle" id="filter-toggle" aria-controls="filters" aria-expanded="false"><span class="t-en" lang="en">Filters</span><span class="t-ar" lang="ar">الفلاتر</span></button>
-<form class="filters" id="filters" role="search" aria-label="Filters" data-aria-en="Filters" data-aria-ar="الفلاتر">
+<form class="filters" id="filters" role="search" aria-label="Filters">
 <div class="field"><label for="f-q"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></label><input id="f-q" type="text" maxlength="80" data-ph-en="e.g. SA-BP-1001" data-ph-ar="مثال: SA-BP-1001" placeholder="مثال: SA-BP-1001"></div>
-<div class="field"><label for="f-vin"><span class="t-en" lang="en">Chassis No. (VIN)</span><span class="t-ar" lang="ar">رقم الشاصي</span></label><input id="f-vin" type="text" class="mono" dir="ltr" maxlength="20" autocomplete="off" spellcheck="false" data-ph-en="17 characters" data-ph-ar="17 خانة" placeholder="17 خانة"><div id="vin-msg" style="font-size:12.5px"></div></div>
-<div class="field" style="margin-top:-8px"><span class="faint" style="font-size:12.5px"><span class="t-en" lang="en">Or search by vehicle:</span><span class="t-ar" lang="ar">أو ابحث بالمركبة:</span></span></div>
+<div class="field" style="margin-top:0"><span class="faint" style="font-size:12.5px"><span class="t-en" lang="en">Search by vehicle:</span><span class="t-ar" lang="ar">ابحث بالمركبة:</span></span></div>
 <div class="field"><label for="f-make"><span class="t-en" lang="en">Make</span><span class="t-ar" lang="ar">الماركة</span></label><select id="f-make"></select></div>
 <div class="field"><label for="f-model"><span class="t-en" lang="en">Model</span><span class="t-ar" lang="ar">الموديل</span></label><select id="f-model"></select></div>
 <div class="field"><label for="f-year"><span class="t-en" lang="en">Year</span><span class="t-ar" lang="ar">السنة</span></label><select id="f-year"><option value="">—</option></select></div>
+<div class="field"><label for="f-part-type"><span class="t-en" lang="en">Part type (A / B / C)</span><span class="t-ar" lang="ar">نوع القطعة (A / B / C)</span></label><select id="f-part-type"><option value="">—</option><option value="A">A — Genuine / OEM · أصلي وكالة</option><option value="B">B — Commercial Aftermarket · بديل تجاري قانوني</option><option value="C">C — Used · مستعمل</option></select></div>
 <div class="field"><label for="f-cond"><span class="t-en" lang="en">Condition</span><span class="t-ar" lang="ar">الحالة</span></label><select id="f-cond"><option value="">—</option><option value="new">New / جديد</option><option value="used">Used / مستعمل</option></select></div>
-<div class="field"><label for="f-part-type"><span class="t-en" lang="en">Part type (A / B / C)</span><span class="t-ar" lang="ar">نوع القطعة (A / B / C)</span></label><select id="f-part-type"><option value="">—</option><option value="A">A — Genuine / OEM · أصلي وكالة</option><option value="B">B — Commercial aftermarket · بديل تجاري قانوني</option><option value="C">C — Used · مستعمل</option></select></div>
-<div class="field"><label for="f-used"><span class="t-en" lang="en">Used condition</span><span class="t-ar" lang="ar">حالة القطعة المستعملة</span></label><select id="f-used"><option value="">—</option><option value="excellent">Excellent / ممتازة</option><option value="fair">Fair / متوسطة</option><option value="poor">Poor / ضعيفة</option></select></div>
-<div class="field"><label for="f-brand"><span class="t-en" lang="en">Brand</span><span class="t-ar" lang="ar">العلامة</span></label><select id="f-brand"></select></div>
-<div class="field"><label class="check older-check"><input id="f-vin-older" type="checkbox"> <span><span class="t-en" lang="en">Older vehicle chassis (6–20 characters)</span><span class="t-ar" lang="ar">شاصي مركبة قديمة (6–20 خانة)</span></span></label></div>
+<div class="field"><label for="f-brand"><span class="t-en" lang="en">Brand</span><span class="t-ar" lang="ar">العلامة التجارية</span></label><select id="f-brand"><option value="">—</option></select></div>
+<div class="field"><label for="f-grade"><span class="t-en" lang="en">Used condition</span><span class="t-ar" lang="ar">حالة القطعة المستعملة</span></label><select id="f-grade"><option value="">—</option><option value="A">Excellent / ممتازة</option><option value="B">Fair / متوسطة</option><option value="C">Poor / ضعيفة</option></select></div>
 <button type="button" class="btn btn-ghost btn-sm" id="reset" style="width:100%"><span class="t-en" lang="en">Reset filters</span><span class="t-ar" lang="ar">مسح الفلاتر</span></button>
 <p class="faint" style="font-size:12.5px;margin:14px 0 0"><span class="t-en" lang="en">A full chassis number is read for make and model year only, in your browser. It is not stored or sent.</span><span class="t-ar" lang="ar">يُقرأ رقم الشاصي الكامل لمعرفة الماركة وسنة الصنع فقط، داخل متصفحك. لا يتم حفظه أو إرساله.</span></p>
 <p class="faint" style="font-size:12.5px;margin:8px 0 0"><span class="t-en" lang="en">Please confirm compatibility with Partklo before ordering.</span><span class="t-ar" lang="ar">يرجى التأكد من التوافق مع Partklo قبل الطلب.</span></p>
+<p class="faint" style="font-size:12.5px;margin:8px 0 0"><span class="t-en" lang="en">Counterfeit or fake-branded parts (fake OEM or unauthorized logos) are strictly prohibited across all categories.</span><span class="t-ar" lang="ar">يُمنع منعاً باتاً عرض أي قطع مقلّدة أو تحمل شعار وكالة أو علامة تجارية مزيفة في جميع الفئات.</span></p>
 </form>
-<div><div id="vin-decode"></div><div class="chips" id="chips"></div>
-<div class="result-bar"><span id="count"></span>
-<label class="sort-label" for="f-sort"><span class="t-en" lang="en">Sort by</span><span class="t-ar" lang="ar">الترتيب</span></label>
-<select id="f-sort"><option value="">—</option><option value="price-asc">Price: low to high · السعر: الأقل أولاً</option><option value="price-desc">Price: high to low · السعر: الأعلى أولاً</option><option value="type">Type: A to C · التصنيف: A إلى C</option></select>
-</div>
-<p class="faint" style="font-size:12.5px"><span class="t-en" lang="en">Sample per-piece retail prices for preview only.</span><span class="t-ar" lang="ar">أسعار تجزئة تجريبية للقطعة للمعاينة فقط.</span></p>
-<p class="muted wholesale-note"><span class="t-en" lang="en">Wholesale prices are available to registered workshops only — registration is not open before launch</span><span class="t-ar" lang="ar">أسعار الجملة متاحة للورش المسجلة فقط — التسجيل غير مفعّل قبل الإطلاق</span></p>
-<div id="results"></div></div>
+<div id="catalog-main"><div id="vin-decode" aria-live="polite"></div><div class="vd-bar"><button type="button" class="btn btn-ghost btn-sm" id="vd-toggle" aria-expanded="true"><span class="t-en" lang="en">Visual vehicle diagram (all cars &amp; VINs)</span><span class="t-ar" lang="ar">المخطط البصري للسيارة (لجميع السيارات وأرقام الشاصي)</span></button><span class="faint" style="font-size:12.5px"><span class="t-en" lang="en">Works with VIN, make/model/year, or directly with no vehicle selected</span><span class="t-ar" lang="ar">يعمل برقم الشاصي أو بالماركة والموديل والسنة أو مباشرة بدون اختيار مركبة</span></span></div><div id="vd-panel"></div><div class="chips" id="chips"></div><div class="result-bar"><span id="count"></span><div class="sort-wrap"><label for="f-sort"><span class="t-en" lang="en">Sort by</span><span class="t-ar" lang="ar">الترتيب</span></label><select id="f-sort"><option value="default">Default · الافتراضي</option><option value="price_asc">Price: Low → High · السعر: الأقل أولاً</option><option value="price_desc">Price: High → Low · السعر: الأعلى أولاً</option><option value="type_asc">Type: A → B → C · التصنيف: A → B → C</option></select></div></div><div data-wholesale-banner></div><div class="cards" id="results"></div></div>
 </div>
 </main>
 <script src="payments/stripe-adapter.js"></script>
+<script src="assets/js/vehicle-diagram.js"></script>
+<script src="assets/js/chassis-compare.js"></script>
 <script src="assets/js/pages.js"></script>
+<script src="assets/js/preview-wholesale-note.js"></script>
 
 </body>
 </html>

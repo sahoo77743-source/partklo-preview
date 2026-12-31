@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/app.js"></script>
+<script src="assets/js/channels.js"></script>
 </head>
 <body data-page="home">
 <main id="main">
@@ -23,38 +24,84 @@
 <span class="eyebrow"><span class="t-en" lang="en">Pre-launch · development preview</span><span class="t-ar" lang="ar">قبل الإطلاق · نسخة تطوير</span></span>
 <h1><span class="t-en" lang="en">Auto spare parts <em>from the UAE</em>, new and clearly labelled used.</span><span class="t-ar" lang="ar">قطع غيار السيارات <em>من دولة الإمارات</em>، جديدة ومستعملة بوسم واضح.</span></h1>
 <p class="lead"><span class="t-en" lang="en">Partklo is a marketplace that connects UAE spare-parts suppliers with buyers. Search by part number, see the condition before you buy.</span><span class="t-ar" lang="ar">Partklo منصة تربط موردي قطع الغيار في الإمارات بالمشترين. ابحث برقم القطعة، واعرف حالتها قبل الشراء.</span></p><p class="lead"><span class="t-en" lang="en">Payments are not active yet. Processing is planned through Stripe UAE; details will follow after legal review.</span><span class="t-ar" lang="ar">الدفع غير مفعّل حالياً، ومخطط له عبر Stripe الإمارات، والتفاصيل بعد المراجعة القانونية.</span></p>
+<div class="cta-row"><a class="btn btn-primary" href="catalog.html"><span class="t-en" lang="en">Browse sample catalog</span><span class="t-ar" lang="ar">تصفح الكتالوج التجريبي</span></a><a class="btn btn-ghost" href="suppliers.html"><span class="t-en" lang="en">Become a supplier</span><span class="t-ar" lang="ar">انضم كمورد</span></a></div>
 <div class="audience" id="audiences">
 <a class="aud-card" href="catalog.html"><strong><span class="t-en" lang="en">Individuals</span><span class="t-ar" lang="ar">الأفراد</span></strong><span class="muted"><span class="t-en" lang="en">Search sample parts by number, vehicle or chassis number.</span><span class="t-ar" lang="ar">ابحث في القطع التجريبية برقم القطعة أو المركبة أو رقم الشاصي.</span></span></a>
-<a class="aud-card" href="#workshops"><strong><span class="t-en" lang="en">Workshops</span><span class="t-ar" lang="ar">الورش</span></strong><span class="muted"><span class="t-en" lang="en">Browse sample per-piece retail prices.</span><span class="t-ar" lang="ar">اطّلع على أسعار التجزئة التجريبية للقطعة.</span></span></a>
+<a class="aud-card" href="#workshops"><strong><span class="t-en" lang="en">Workshops</span><span class="t-ar" lang="ar">الورش</span></strong><span class="muted"><span class="t-en" lang="en">Browse sample per-piece retail prices. Wholesale prices are for registered workshops only.</span><span class="t-ar" lang="ar">اطّلع على أسعار التجزئة التجريبية للقطعة. أسعار الجملة للورش المسجلة فقط.</span></span></a>
 <a class="aud-card" href="suppliers.html"><strong><span class="t-en" lang="en">Suppliers</span><span class="t-ar" lang="ar">الموردون</span></strong><span class="muted"><span class="t-en" lang="en">See what is needed before a supplier can appear.</span><span class="t-ar" lang="ar">اعرف المطلوب قبل ظهور أي مورد.</span></span></a>
 <a class="aud-card" href="carriers.html"><strong><span class="t-en" lang="en">Shipping companies</span><span class="t-ar" lang="ar">شركات الشحن</span></strong><span class="muted"><span class="t-en" lang="en">Introduce your delivery or freight service.</span><span class="t-ar" lang="ar">عرّفنا بخدمة التوصيل أو الشحن لديكم.</span></span></a>
 </div>
-<div class="cta-row"><a class="btn btn-primary" href="catalog.html"><span class="t-en" lang="en">Browse sample catalog</span><span class="t-ar" lang="ar">تصفح الكتالوج التجريبي</span></a><a class="btn btn-ghost" href="suppliers.html"><span class="t-en" lang="en">Become a supplier</span><span class="t-ar" lang="ar">انضم كمورد</span></a></div>
-<div class="search-tabs" role="tablist" aria-label="Search type" data-aria-en="Search type" data-aria-ar="نوع البحث">
-<button type="button" class="search-tab" role="tab" id="tab-part" aria-controls="panel-part" aria-selected="true"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></button>
-<button type="button" class="search-tab" role="tab" id="tab-vehicle" aria-controls="panel-vehicle" aria-selected="false"><span class="t-en" lang="en">Vehicle</span><span class="t-ar" lang="ar">المركبة</span></button>
-<button type="button" class="search-tab" role="tab" id="tab-chassis" aria-controls="panel-chassis" aria-selected="false"><span class="t-en" lang="en">Chassis number</span><span class="t-ar" lang="ar">رقم الشاصي</span></button>
-</div>
-<div id="panel-part" role="tabpanel" aria-labelledby="tab-part">
-<form class="hero-search" id="hero-search" role="search"><label class="sr-only" for="hero-q"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></label><input id="hero-q" type="text" maxlength="80" data-ph-en="Search by part number or name" data-ph-ar="ابحث برقم القطعة أو الاسم" placeholder="ابحث برقم القطعة أو الاسم"><button class="btn btn-primary btn-sm" type="submit"><span class="t-en" lang="en">Search</span><span class="t-ar" lang="ar">بحث</span></button></form>
-</div>
-<div id="panel-vehicle" role="tabpanel" aria-labelledby="tab-vehicle" hidden>
+<div id="channel-switcher" class="channel-switch-host"></div>
+<div class="search-tabs" id="search-tabs" role="tablist" aria-label="نوع البحث / Search type"><button type="button" class="search-tab" role="tab" id="tab-cars" aria-controls="panel-cars" aria-selected="true"><span class="t-en" lang="en">Cars</span><span class="t-ar" lang="ar">السيارات</span></button><button type="button" class="search-tab" role="tab" id="tab-heavy" aria-controls="panel-heavy" aria-selected="false" tabindex="-1"><span class="t-en" lang="en">Heavy equipment</span><span class="t-ar" lang="ar">المعدات الثقيلة</span></button><button type="button" class="search-tab" role="tab" id="tab-tires" aria-controls="panel-tires" aria-selected="false" tabindex="-1"><span class="t-en" lang="en">Tires</span><span class="t-ar" lang="ar">الإطارات</span></button></div>
+<div id="panel-cars" role="tabpanel" aria-labelledby="tab-cars">
+<div class="search-tabs mode-tabs" id="mode-tabs" role="tablist" aria-label="طريقة البحث / Search by"><button type="button" class="search-tab" role="tab" id="mode-part" aria-controls="mode-panel-part" aria-selected="true"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></button><button type="button" class="search-tab" role="tab" id="mode-vehicle" aria-controls="mode-panel-vehicle" aria-selected="false" tabindex="-1"><span class="t-en" lang="en">Vehicle</span><span class="t-ar" lang="ar">المركبة</span></button><button type="button" class="search-tab" role="tab" id="mode-chassis" aria-controls="mode-panel-chassis" aria-selected="false" tabindex="-1"><span class="t-en" lang="en">Chassis number</span><span class="t-ar" lang="ar">رقم الشاصي</span></button></div>
+<div id="mode-panel-part" role="tabpanel" aria-labelledby="mode-part"><form class="hero-search" id="hero-search" role="search"><label class="sr-only" for="hero-q"><span class="t-en" lang="en">Part number</span><span class="t-ar" lang="ar">رقم القطعة</span></label><input id="hero-q" type="text" maxlength="80" data-ph-en="Search by part number or name" data-ph-ar="ابحث برقم القطعة أو الاسم" placeholder="ابحث برقم القطعة أو الاسم"><button class="btn btn-primary btn-sm" type="submit"><span class="t-en" lang="en">Search</span><span class="t-ar" lang="ar">بحث</span></button></form></div>
 <form class="vehicle-search" id="vehicle-search" role="search" aria-labelledby="vs-title">
-<div class="vs-title" id="vs-title"><span class="t-en" lang="en">Search by vehicle</span><span class="t-ar" lang="ar">ابحث بالمركبة</span></div>
+<div id="mode-panel-vehicle" role="tabpanel" aria-labelledby="mode-vehicle"><div class="vs-title" id="vs-title"><span class="t-en" lang="en">Search by vehicle</span><span class="t-ar" lang="ar">ابحث بالمركبة</span></div>
 <div class="vs-grid">
 <div class="field"><label for="v-make"><span class="t-en" lang="en">Make</span><span class="t-ar" lang="ar">الماركة</span></label><select id="v-make"><option value="">—</option></select></div>
 <div class="field"><label for="v-model"><span class="t-en" lang="en">Model</span><span class="t-ar" lang="ar">الموديل</span></label><select id="v-model"><option value="">—</option></select></div>
 <div class="field"><label for="v-year"><span class="t-en" lang="en">Year</span><span class="t-ar" lang="ar">السنة</span></label><select id="v-year"><option value="">—</option></select></div>
 </div>
-<button class="btn btn-primary btn-sm" type="submit" style="margin-top:12px"><span class="t-en" lang="en">Show parts</span><span class="t-ar" lang="ar">اعرض القطع</span></button>
-</form></div>
-<div id="panel-chassis" role="tabpanel" aria-labelledby="tab-chassis" hidden>
-<form class="vehicle-search" id="chassis-search" role="search">
-<div class="vs-vin"><label class="sr-only" for="v-vin"><span class="t-en" lang="en">Chassis No. (VIN)</span><span class="t-ar" lang="ar">رقم الشاصي</span></label><input id="v-vin" type="text" class="mono" dir="ltr" maxlength="20" autocomplete="off" spellcheck="false" data-ph-en="Chassis No. (VIN) — 17 characters" data-ph-ar="رقم الشاصي — 17 خانة" placeholder="رقم الشاصي — 17 خانة"><button class="btn btn-primary btn-sm" type="submit"><span class="t-en" lang="en">Show parts</span><span class="t-ar" lang="ar">اعرض القطع</span></button></div>
-<label class="check older-check"><input id="v-vin-older" type="checkbox"> <span><span class="t-en" lang="en">Older vehicle chassis (6–20 characters, hyphen allowed)</span><span class="t-ar" lang="ar">شاصي مركبة قديمة (6–20 خانة، يُسمح بالشرطة)</span></span></label>
+<div class="vs-actions">
+<span class="vs-match-pill" id="v-match-count" aria-live="polite"></span>
+<button class="btn btn-ghost btn-sm" type="button" id="v-reset"><span class="t-en" lang="en">Reset</span><span class="t-ar" lang="ar">مسح</span></button><button class="btn btn-primary btn-sm" type="submit" id="v-show-parts"><span class="t-en" lang="en">Show parts</span><span class="t-ar" lang="ar">اعرض القطع</span></button>
+</div>
+</div>
+<div id="mode-panel-chassis" role="tabpanel" aria-labelledby="mode-chassis"><div class="vs-or chassis-home-title"><span class="t-en" lang="en">Find parts by chassis number</span><span class="t-ar" lang="ar">ابحث عن القطع برقم الشاصي</span></div><p class="muted"><span class="t-en" lang="en">Enter your chassis number to see matching parts immediately.</span><span class="t-ar" lang="ar">أدخل رقم الشاصي لعرض القطع المطابقة مباشرة.</span></p>
+<div class="vs-vin">
+<div class="vin-input-wrap">
+<label class="sr-only" for="v-vin"><span class="t-en" lang="en">Chassis No. (VIN)</span><span class="t-ar" lang="ar">رقم الشاصي</span></label>
+<input id="v-vin" type="text" class="mono ltr" maxlength="20" autocomplete="off" spellcheck="false" data-ph-en="Chassis No. (VIN) — 17 characters" data-ph-ar="رقم الشاصي — 17 خانة" placeholder="رقم الشاصي — 17 خانة">
+<span class="vin-counter" id="v-vin-count" aria-live="polite">0/17</span>
+<button type="button" class="vin-clear" id="v-vin-clear" aria-label="Clear VIN / مسح رقم الشاصي" hidden>×</button>
+</div>
+<button class="btn btn-primary btn-sm" type="submit"><span class="t-en" lang="en">Show parts</span><span class="t-ar" lang="ar">اعرض القطع</span></button>
+</div>
+<label class="vin-older-row"><input type="checkbox" id="v-vin-older"><span><span class="t-en" lang="en">Older vehicle chassis (6–20 chars, hyphen allowed)</span><span class="t-ar" lang="ar">شاصي مركبة قديمة (6–20 خانة، يُسمح بالشرطة)</span></span></label>
+<div id="v-vin-preview" aria-live="polite"></div>
 <div id="v-vin-msg" style="font-size:12.5px;margin-top:6px"></div>
-<p class="faint vs-note"><span class="t-en" lang="en">Please confirm compatibility with Partklo before ordering.</span><span class="t-ar" lang="ar">يرجى التأكد من التوافق مع Partklo قبل الطلب.</span></p>
+<div class="vin-samples" aria-label="Sample VINs / أرقام شاصي تجريبية">
+<span class="vin-sample-lbl"><span class="t-en" lang="en">Try sample:</span><span class="t-ar" lang="ar">جرّب عيّنة:</span></span>
+<button type="button" class="vin-sample-chip mono ltr" data-sample-vin="JN1TANY62U0000001">Nissan Patrol</button>
+<button type="button" class="vin-sample-chip mono ltr" data-sample-vin="4T1B11HK5JU000001">Toyota Camry</button>
+<button type="button" class="vin-sample-chip mono ltr" data-sample-vin="HDJ100-0123456" data-sample-older="1">LC 1998 (older)</button>
+</div>
+<p class="faint vs-note"><span class="t-en" lang="en">VIN stays in your browser only and is never sent to the server. Please confirm compatibility with Partklo before ordering.</span><span class="t-ar" lang="ar">رقم الشاصي يبقى داخل متصفحك فقط ولا يُرسل للسيرفر. يرجى التأكد من التوافق مع Partklo قبل الطلب.</span></p>
+<div id="home-chassis-results" class="home-chassis-results" aria-live="polite" hidden></div>
+</div>
 </form>
+</div>
+<div id="panel-heavy" role="tabpanel" aria-labelledby="tab-heavy" hidden>
+<form class="vehicle-search heavy-home-form" id="he-home-form" role="search" aria-labelledby="hh-title">
+<div class="vs-title" id="hh-title"><span class="t-en" lang="en">Search heavy equipment parts</span><span class="t-ar" lang="ar">ابحث في قطع المعدات الثقيلة</span></div>
+<div class="field"><label for="hh-q"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></label><input id="hh-q" type="text" data-ph-en="Part number or name" data-ph-ar="رقم القطعة أو الاسم" placeholder="رقم القطعة أو الاسم"></div>
+<div class="vs-grid hh-grid">
+<div class="field"><label for="hh-cat"><span class="t-en" lang="en">Equipment category</span><span class="t-ar" lang="ar">فئة المعدة</span></label><select id="hh-cat"><option value="">—</option></select></div>
+<div class="field"><label for="hh-brand"><span class="t-en" lang="en">Equipment brand</span><span class="t-ar" lang="ar">ماركة المعدة</span></label><select id="hh-brand"><option value="">—</option></select></div>
+<div class="field"><label for="hh-model"><span class="t-en" lang="en">Model</span><span class="t-ar" lang="ar">الموديل</span></label><select id="hh-model"><option value="">—</option></select></div>
+</div>
+<div class="vs-or"><span class="t-en" lang="en">or by machine serial / PIN</span><span class="t-ar" lang="ar">أو بالرقم التسلسلي / PIN للمعدة</span></div>
+<div class="vs-vin"><label class="sr-only" for="hh-serial"><span class="t-en" lang="en">Machine serial / PIN</span><span class="t-ar" lang="ar">الرقم التسلسلي / PIN للمعدة</span></label><input id="hh-serial" type="text" class="mono" maxlength="30" autocomplete="off" spellcheck="false" data-ph-en="Machine serial / PIN" data-ph-ar="الرقم التسلسلي / PIN للمعدة" placeholder="الرقم التسلسلي / PIN للمعدة"><button class="btn btn-primary btn-sm" type="submit"><span class="t-en" lang="en">Show parts</span><span class="t-ar" lang="ar">اعرض القطع</span></button></div>
+<div id="hh-serial-msg" style="font-size:12.5px;margin-top:6px"></div>
+<p class="faint vs-note"><span class="t-en" lang="en">Heavy machines use a machine serial / PIN; car chassis-number (VIN) decoding is not applied. Please confirm compatibility with Partklo before ordering.</span><span class="t-ar" lang="ar">المعدات الثقيلة لها رقم تسلسلي / PIN خاص بها، ولا يُطبَّق عليها فك رقم شاصي السيارة (VIN). يرجى التأكد من التوافق مع Partklo قبل الطلب.</span></p>
+</form>
+</div>
+<div id="panel-tires" role="tabpanel" aria-labelledby="tab-tires" hidden>
+<form class="vehicle-search tires-home-form" id="tires-home-form" role="search" aria-labelledby="th-title" novalidate>
+<div class="tire-sub-links" id="th-sub-links"><a class="chip" data-th-section-link="motorcycle" href="tires.html?section=motorcycle"><span class="t-en" lang="en">Motorcycle tires</span><span class="t-ar" lang="ar">إطارات الدراجات النارية</span></a><a class="chip" data-th-section-link="truck" href="tires.html?section=truck"><span class="t-en" lang="en">Truck tires</span><span class="t-ar" lang="ar">إطارات الشاحنات</span></a></div>
+<div class="vs-title" id="th-title"><span class="t-en" lang="en">Search new tires by size</span><span class="t-ar" lang="ar">ابحث في الإطارات الجديدة بالمقاس</span></div>
+<div class="field"><label for="th-section"><span class="t-en" lang="en">Tire section</span><span class="t-ar" lang="ar">قسم الإطارات</span></label><select id="th-section"><option value="">All tires · كل الإطارات</option><option value="motorcycle">Motorcycle tires · إطارات الدراجات النارية</option><option value="truck">Truck tires · إطارات الشاحنات</option></select></div>
+<div class="field"><label for="th-size"><span class="t-en" lang="en">Tire size (width / aspect / rim)</span><span class="t-ar" lang="ar">مقاس الإطار (العرض / الارتفاع / الجنط)</span></label><input id="th-size" type="text" class="mono ltr" list="th-size-list" autocomplete="off" spellcheck="false" data-ph-en="e.g. 265/65 R17" data-ph-ar="مثال: 265/65 R17" placeholder="مثال: 265/65 R17"><datalist id="th-size-list"></datalist><div id="th-size-msg" style="font-size:12.5px;margin-top:6px"></div></div>
+<div class="vs-grid th-grid">
+<div class="field"><label for="th-vtype"><span class="t-en" lang="en">Vehicle type</span><span class="t-ar" lang="ar">نوع المركبة</span></label><select id="th-vtype"><option value="">—</option></select></div>
+<div class="field"><label for="th-brand"><span class="t-en" lang="en">Brand</span><span class="t-ar" lang="ar">العلامة التجارية</span></label><select id="th-brand"><option value="">—</option></select></div>
+<div class="field"><label for="th-dot-year"><span class="t-en" lang="en">DOT manufacturing year</span><span class="t-ar" lang="ar">سنة الصنع DOT</span></label><select id="th-dot-year"><option value="">—</option></select></div>
+</div>
+<div class="cta-row" style="margin-top:12px"><button class="btn btn-primary btn-sm" type="submit"><span class="t-en" lang="en">Show tires</span><span class="t-ar" lang="ar">اعرض الإطارات</span></button></div>
+<p class="faint vs-note"><span class="t-en" lang="en">New tires only (used tires are not listed). Vehicle types: cars, SUV / 4x4, motorcycles, trucks &amp; vans, heavy equipment. No chassis-number (VIN) decoding is used for tires.</span><span class="t-ar" lang="ar">إطارات جديدة فقط (لا تُعرض الإطارات المستعملة). أنواع المركبات: سيارات، دفع رباعي، دراجات نارية، شاحنات وفانات، معدات ثقيلة. لا يُستخدم فك رقم الشاصي (VIN) للإطارات.</span></p>
+</form>
+</div>
 </div><div class="hero-art"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2F3A"/><stop offset="1" stop-color="#171A21"/></linearGradient></defs>
 <g transform="translate(200 185)"><g fill="url(#g1)" stroke="#3A4150" stroke-width="2"><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(0)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(30)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(60)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(90)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(120)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(150)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(180)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(210)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(240)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(270)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(300)"/><rect x="-14" y="-128" width="28" height="36" rx="6" transform="rotate(330)"/><circle r="100"/></g>
 <circle r="44" fill="#0F1115" stroke="#3A4150" stroke-width="2"/><circle r="70" fill="none" stroke="#E8A33D" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 9"/></g>
@@ -62,7 +109,7 @@
 
 <section class="block"><div class="wrap"><div class="sec-head"><div><h2><span class="t-en" lang="en">Categories</span><span class="t-ar" lang="ar">الفئات</span></h2><p><span class="t-en" lang="en">Browse sample listings by category.</span><span class="t-ar" lang="ar">تصفح القطع التجريبية حسب الفئة.</span></p></div><a href="catalog.html"><span class="t-en" lang="en">All categories →</span><span class="t-ar" lang="ar">كل الفئات ←</span></a></div><div class="grid g4" id="cats"></div></div></section>
 
-<section class="block alt" id="how"><div class="wrap"><div class="sec-head"><div><h2><span class="t-en" lang="en">How it works</span><span class="t-ar" lang="ar">كيف تعمل المنصة</span></h2><p><span class="t-en" lang="en">Partklo is pre-launch. Ordering is not available yet.</span><span class="t-ar" lang="ar">Partklo في مرحلة ما قبل الإطلاق. الطلب غير متاح حالياً.</span></p></div></div>
+<section class="block alt" id="how"><div class="wrap"><div class="sec-head"><div><h2><span class="t-en" lang="en">How it works</span><span class="t-ar" lang="ar">كيف تعمل المنصة</span></h2><p><span class="t-en" lang="en">Partklo is pre-launch. Ordering is not available yet.</span><span class="t-ar" lang="ar">Partklo في مرحلة ما قبل الإطلاق. الطلب غير متاح حالياً.</span></p></div><a href="how-it-works.html"><span class="t-en" lang="en">Read full guide →</span><span class="t-ar" lang="ar">اقرأ الدليل الكامل ←</span></a></div>
 <div class="grid g4">
 <div class="panel"><div class="step-n">1</div><h3><span class="t-en" lang="en">Choose channel &amp; search</span><span class="t-ar" lang="ar">اختر القسم وابحث</span></h3><p class="muted"><span class="t-en" lang="en">Choose your channel (Local UAE Delivery, Export, or Import), then search by part number, name, vehicle, or chassis number, or through the heavy equipment and tires sections.</span><span class="t-ar" lang="ar">اختر القسم المناسب (التوصيل المحلي داخل الإمارات، التصدير، أو الاستيراد)، ثم ابحث برقم القطعة أو الاسم أو السيارة أو رقم الشاصي، أو عبر قسمي المعدات الثقيلة والإطارات.</span></p></div>
 <div class="panel"><div class="step-n">2</div><h3><span class="t-en" lang="en">Check the type and condition</span><span class="t-ar" lang="ar">راجع التصنيف والحالة</span></h3><p class="muted"><span class="t-en" lang="en">Every part is clearly classified: (A) Genuine/OEM new, (B) legal commercial aftermarket new, or (C) used for parts only with real photos and clear condition notes (Excellent / Fair / Poor), while tires are new only (A &amp; B).</span><span class="t-ar" lang="ar">كل قطعة مصنّفة بوضوح: (A) أصلي وكالة جديد، (B) بديل تجاري قانوني جديد، أو (C) مستعمل للقطع فقط مع صور حقيقية للقطعة نفسها ووصف لحالتها (ممتازة / متوسطة / ضعيفة)، بينما الإطارات جديدة فقط (A وB).</span></p></div>
@@ -74,10 +121,10 @@
 
 <section class="block alt"><div class="wrap grid g2" style="align-items:start">
 <div><h2><span class="t-en" lang="en">Used parts, labelled clearly</span><span class="t-ar" lang="ar">القطع المستعملة بوسم واضح</span></h2><p class="muted"><span class="t-en" lang="en">Every used part carries the label below everywhere it appears — catalog, part page, cart and checkout.</span><span class="t-ar" lang="ar">كل قطعة مستعملة تحمل الوسم التالي في كل مكان تظهر فيه — الكتالوج وصفحة القطعة والسلة والدفع.</span></p>
-<div class="badges" style="margin:16px 0"><span class="badge badge-used badge-lg"><span class="t-en" lang="en">C · Used</span><span class="t-ar" lang="ar">C · مستعمل</span></span><span class="badge badge-grade badge-lg"><span class="t-en" lang="en">Excellent · Fair · Poor</span><span class="t-ar" lang="ar">ممتازة · متوسطة · ضعيفة</span></span></div>
-<ul class="list-check"><li><span class="t-en" lang="en">Condition in words: Excellent, Fair or Poor</span><span class="t-ar" lang="ar">الحالة بالكلمات: ممتازة أو متوسطة أو ضعيفة</span></li><li><span class="t-en" lang="en">At least 2 photos of the actual part</span><span class="t-ar" lang="ar">صورتان على الأقل للقطعة نفسها</span></li><li><span class="t-en" lang="en">Condition notes</span><span class="t-ar" lang="ar">وصف لحالة القطعة</span></li><li><span class="t-en" lang="en">Chassis No. (VIN) of the source vehicle, partly hidden for privacy</span><span class="t-ar" lang="ar">رقم شاصي المركبة المصدر، مخفي جزئياً للخصوصية</span></li></ul></div>
+<div class="badges" style="margin:16px 0"><span class="badge badge-used badge-lg">C · Used / مستعمل</span><span class="badge badge-grade badge-lg"><span class="t-en" lang="en">Condition: Excellent · Fair · Poor</span><span class="t-ar" lang="ar">الحالة: ممتازة · متوسطة · ضعيفة</span></span></div>
+<ul class="list-check"><li><span class="t-en" lang="en">Clear condition in words (Excellent, Fair, or Poor) as stated by the supplier</span><span class="t-ar" lang="ar">حالة القطعة بالكلمات بوضوح (ممتازة أو متوسطة أو ضعيفة) حسب المورد</span></li><li><span class="t-en" lang="en">At least 2 photos of the actual part</span><span class="t-ar" lang="ar">صورتان على الأقل للقطعة نفسها</span></li><li><span class="t-en" lang="en">Condition notes</span><span class="t-ar" lang="ar">وصف لحالة القطعة</span></li><li><span class="t-en" lang="en">Chassis No. (VIN) of the source vehicle, partly hidden for privacy</span><span class="t-ar" lang="ar">رقم شاصي المركبة المصدر، مخفي جزئياً للخصوصية</span></li></ul></div>
 <div class="panel"><h3><span class="t-en" lang="en">Coming later — not live</span><span class="t-ar" lang="ar">قريباً — غير مفعّل</span></h3>
-<ul class="list-check" style="margin-top:12px"><li><div><span class="t-en" lang="en">Order by chassis number from a repair workshop, with the workshop as the delivery address.</span><span class="t-ar" lang="ar">الطلب برقم الشاصي من ورشة التصليح، وعنوان الورشة عنواناً للتوصيل.</span> <span class="badge badge-soon"><span class="t-en" lang="en">Coming soon</span><span class="t-ar" lang="ar">قريباً</span></span></div></li><li><div><span class="t-en" lang="en">Same-day delivery, only when conditions allow (nearby supplier, carrier cut-off, contracted carrier).</span><span class="t-ar" lang="ar">التوصيل في نفس اليوم، فقط عند توفر الشروط (مورد قريب، قبل آخر موعد للشحن، شركة شحن متعاقد معها).</span> <span class="badge badge-soon"><span class="t-en" lang="en">Coming soon</span><span class="t-ar" lang="ar">قريباً</span></span></div></li><li><div><span class="t-en" lang="en">Payments are not active yet. Processing is planned through Stripe UAE; details will follow after legal review.</span><span class="t-ar" lang="ar">الدفع غير مفعّل حالياً، ومخطط له عبر Stripe الإمارات، والتفاصيل بعد المراجعة القانونية.</span></div></li></ul></div>
+<ul class="list-check" style="margin-top:12px"><li><div><span class="t-en" lang="en">Order by chassis number from a repair workshop, with the workshop as the delivery address.</span><span class="t-ar" lang="ar">الطلب برقم الشاصي من ورشة التصليح، وعنوان الورشة عنواناً للتوصيل.</span> <span class="badge badge-soon"><span class="t-en" lang="en">Coming soon</span><span class="t-ar" lang="ar">قريباً</span></span></div></li><li><div><span class="t-en" lang="en">Same-day delivery, only when conditions allow (nearby supplier, carrier cut-off, contracted carrier).</span><span class="t-ar" lang="ar">التوصيل في نفس اليوم، فقط عند توفر الشروط (مورد قريب، قبل آخر موعد للشحن، شركة شحن متعاقد معها).</span> <span class="badge badge-soon"><span class="t-en" lang="en">Coming soon</span><span class="t-ar" lang="ar">قريباً</span></span></div></li><li><div><span class="t-en" lang="en">Online payment.</span><span class="t-ar" lang="ar">الدفع الإلكتروني.</span> <span class="badge badge-soon"><span class="t-en" lang="en">Coming soon</span><span class="t-ar" lang="ar">قريباً</span></span></div></li></ul></div>
 </div></section>
 
 <section class="block" id="workshops"><div class="wrap"><div class="panel">
@@ -85,7 +132,7 @@
 <p class="muted"><span class="t-en" lang="en">Workshops can browse the sample catalog and see sample per-piece retail prices.</span><span class="t-ar" lang="ar">يمكن للورش تصفح الكتالوج التجريبي والاطلاع على أسعار التجزئة التجريبية للقطعة.</span></p>
 <p class="muted"><span class="t-en" lang="en">Questions from workshops go to Partklo by email or WhatsApp. Buyers do not contact suppliers directly.</span><span class="t-ar" lang="ar">استفسارات الورش تصل إلى Partklo عبر الإيميل أو الواتساب. لا يتواصل المشتري مع المورد مباشرة.</span></p>
 <p class="muted wholesale-note"><span class="t-en" lang="en">Wholesale prices are available to registered workshops only — registration is not open before launch</span><span class="t-ar" lang="ar">أسعار الجملة متاحة للورش المسجلة فقط — التسجيل غير مفعّل قبل الإطلاق</span></p>
-<a class="btn btn-primary" href="catalog.html"><span class="t-en" lang="en">Browse the sample catalog</span><span class="t-ar" lang="ar">تصفح الكتالوج التجريبي</span></a>
+<div class="cta-row"><a class="btn btn-primary" href="catalog.html"><span class="t-en" lang="en">Browse the sample catalog</span><span class="t-ar" lang="ar">تصفح الكتالوج التجريبي</span></a><span class="muted" id="workshop-signin-note"><span class="t-en" lang="en">Workshop sign-in is not active before launch.</span><span class="t-ar" lang="ar">دخول الورش غير مفعّل قبل الإطلاق.</span></span></div>
 </div></div></section>
 <section class="block"><div class="wrap"><div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:32px">
 <div><h2 style="margin-bottom:6px"><span class="t-en" lang="en">Questions?</span><span class="t-ar" lang="ar">عندك سؤال؟</span></h2><p class="muted" style="margin:0"><span class="t-en" lang="en">Email or WhatsApp us.</span><span class="t-ar" lang="ar">راسلنا بالإيميل أو الواتساب.</span></p></div>
@@ -93,8 +140,11 @@
 </div></div></section>
 </main>
 <script src="payments/stripe-adapter.js"></script>
+<script src="assets/js/chassis-compare.js"></script>
 <script src="assets/js/pages.js"></script>
-<script src="assets/js/home-tabs.js"></script>
+<script src="assets/js/heavy-equipment.js"></script>
+<script src="assets/js/tires.js"></script>
+<script src="assets/js/home-modes.js"></script>
 
 </body>
 </html>

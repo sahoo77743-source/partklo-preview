@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="title-en" content="Supplier Portal (Pre-Launch Preview) — Partklo">
+<meta name="title-ar" content="بوابة المورّدين (معاينة ما قبل الإطلاق) — Partklo">
+<title>بوابة المورّدين (معاينة ما قبل الإطلاق) — Partklo</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js"></script>
+<script src="assets/js/channels.js"></script>
+</head>
+<body data-page="supplier-portal">
+<main id="main">
+
+<section class="page-head" style="padding-bottom:18px">
+<div class="wrap">
+<span class="eyebrow"><span class="t-en" lang="en">Supplier Workspace · Pre-launch locked preview</span><span class="t-ar" lang="ar">مساحة عمل المورّدين · معاينة مقفولة قبل الإطلاق</span></span>
+<h1><span class="t-en" lang="en">Partklo Supplier Portal</span><span class="t-ar" lang="ar">بوابة المورّدين — Partklo</span></h1>
+<p><span class="t-en" lang="en">Prepared ahead of launch so UAE Mainland, UAE Free-Zone (export), and International (import) suppliers can onboard smoothly once licensing and compliance sign-off are complete.</span><span class="t-ar" lang="ar">مجهّزة مسبقاً قبل الإطلاق ليتمكن موردو البر الرئيسي والمناطق الحرة في الإمارات وموردو الاستيراد من الانضمام بسلاسة فور إتمام الترخيص والاعتماد.</span></p>
+</div>
+</section>
+
+<div class="wrap" style="padding-bottom:64px">
+
+<!-- Dynamic Lock Banner driven by config/site_config.json -->
+<div class="lock-banner" id="sp-lock-banner" role="status">
+<div class="lock-ic" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+</div>
+<div id="sp-lock-text">
+<strong style="display:block;font-size:17px;color:#FFE3B0;margin-bottom:4px"><span class="t-en" lang="en">Supplier Portal is in Preview Mode — Registration &amp; Live Publishing Locked</span><span class="t-ar" lang="ar">بوابة المورّدين في وضع المعاينة — التسجيل والنشر المباشر مقفولان حتى إتمام الترخيص والاعتماد</span></strong>
+<p class="muted" style="margin:0"><span class="t-en" lang="en">Pre-launch safety locks are active (<span class="mono ltr">commerce_enabled = false</span>, <span class="mono ltr">live_gate_signoff_g0_g6 = false</span>). Registration, live catalog publishing, and payouts remain disabled until licensing and legal approval are complete. You can preview the workflow and test a sample catalog locally using the Dry-Run Feed Checker below.</span><span class="t-ar" lang="ar">أقفال ما قبل الإطلاق مفعّلة (<span class="mono ltr">commerce_enabled = false</span> و<span class="mono ltr">live_gate_signoff_g0_g6 = false</span>). التسجيل والنشر المباشر والتحويلات المالية مقفولة حتى إتمام الترخيص والموافقة القانونية. يمكنك معاينة مسار العمل واختبار ملف كتالوج محلياً في «فحص تجريبي لملف الكتالوج» بالأسفل بدون إرسال أي بيانات.</span></p>
+</div>
+</div>
+
+<!-- Accessible Tablist -->
+<div class="sp-tabs" role="tablist" aria-label="أقسام بوابة المورّدين / Supplier portal sections">
+<button type="button" class="sp-tab" role="tab" id="sp-tab-onboard" aria-controls="sp-panel-onboard" aria-selected="true"><span class="t-en" lang="en">1. Onboarding &amp; Checklist</span><span class="t-ar" lang="ar">1. التسجيل والوثائق</span></button>
+<button type="button" class="sp-tab" role="tab" id="sp-tab-rules" aria-controls="sp-panel-rules" aria-selected="false" tabindex="-1"><span class="t-en" lang="en">2. Catalog &amp; Listing Rules</span><span class="t-ar" lang="ar">2. قواعد إدراج القطع</span></button>
+<button type="button" class="sp-tab" role="tab" id="sp-tab-checker" aria-controls="sp-panel-checker" aria-selected="false" tabindex="-1"><span class="t-en" lang="en">3. Dry-Run Feed Checker</span><span class="t-ar" lang="ar">3. فحص تجريبي لملف الكتالوج</span></button>
+<button type="button" class="sp-tab" role="tab" id="sp-tab-codematch" aria-controls="sp-panel-codematch" aria-selected="false" tabindex="-1"><span class="t-en" lang="en">4. Pre-Shipment Code-Match</span><span class="t-ar" lang="ar">4. مطابقة الكود قبل الشحن</span></button>
+</div>
+
+<!-- TAB 1: Onboarding Checklist -->
+<section class="sp-panel" id="sp-panel-onboard" role="tabpanel" aria-labelledby="sp-tab-onboard">
+<div class="grid g2" style="align-items:start">
+<div class="panel">
+<h2><span class="t-en" lang="en">Supplier details</span><span class="t-ar" lang="ar">بيانات المورّد</span></h2>
+<p class="muted"><span class="t-en" lang="en">Use the supplier details form on the suppliers page to send your details for admin review or prepare an introductory message to Partklo. Registration is not open yet.</span><span class="t-ar" lang="ar">استخدم نموذج بيانات المورّد في صفحة المورّدين لإرسال بياناتك لمراجعة الإدارة أو تجهيز رسالة تعريفية إلى Partklo. التسجيل غير مفعّل بعد.</span></p>
+<p><span class="muted" id="sp-dashboard-note"><span class="t-en" lang="en">The supplier dashboard is not active before launch.</span><span class="t-ar" lang="ar">لوحة المورّد غير مفعّلة قبل الإطلاق.</span></span></p>
+<a class="btn btn-primary" id="sp-signup-link" href="suppliers.html#supplier-signup-section"><span class="t-en" lang="en">Go to the supplier details form</span><span class="t-ar" lang="ar">اذهب إلى نموذج بيانات المورّد</span></a>
+</div>
+
+<div style="display:grid;gap:20px">
+<div class="panel">
+<h3><span class="t-en" lang="en">Channel Eligibility Matrix</span><span class="t-ar" lang="ar">جدول أهلية الأقسام الثلاثة</span></h3>
+<p class="muted" style="font-size:14px"><span class="t-en" lang="en">Supplier zone type strictly governs which channels a listing can appear in. Conflicting rows are rejected automatically.</span><span class="t-ar" lang="ar">نوع منطقة المورّد يحدد بصرامة الأقسام المسموح للقطعة بالظهور فيها، وتُرفض أي صفوف مخالفة تلقائياً.</span></p>
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th><span class="t-en" lang="en">Supplier Zone</span><span class="t-ar" lang="ar">منطقة المورّد</span></th><th><span class="t-en" lang="en">Local UAE</span><span class="t-ar" lang="ar">محلي</span></th><th><span class="t-en" lang="en">Export</span><span class="t-ar" lang="ar">تصدير</span></th><th><span class="t-en" lang="en">Import</span><span class="t-ar" lang="ar">استيراد</span></th></tr></thead>
+<tbody>
+<tr><td><span class="t-en" lang="en">UAE Mainland</span><span class="t-ar" lang="ar">البر الرئيسي (الإمارات)</span></td><td class="ok-text">✓</td><td class="ok-text">✓</td><td class="err-text">✕</td></tr>
+<tr><td><span class="t-en" lang="en">UAE Free Zone (export-only)</span><span class="t-ar" lang="ar">منطقة حرة (تصدير فقط)</span></td><td class="err-text">✕</td><td class="ok-text">✓</td><td class="err-text">✕</td></tr>
+<tr><td><span class="t-en" lang="en">International (import)</span><span class="t-ar" lang="ar">مورّد دولي (استيراد)</span></td><td class="err-text">✕</td><td class="err-text">✕</td><td class="ok-text">✓</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<h3><span class="t-en" lang="en">Documents Prepared for Onboarding</span><span class="t-ar" lang="ar">الوثائق المطلوبة عند فتح التسجيل</span></h3>
+<ul class="list-check" style="margin-top:12px">
+<li><span class="t-en" lang="en">Valid UAE Trade Licence (Mainland or Free Zone) or International commercial registration for Import channel.</span><span class="t-ar" lang="ar">رخصة تجارية إماراتية سارية (بر رئيسي أو منطقة حرة) أو سجل تجاري دولي لقناة الاستيراد.</span></li>
+<li><span class="t-en" lang="en">Signed written supplier agreement &amp; written catalog import consent.</span><span class="t-ar" lang="ar">اتفاقية شراكة خطية وموافقة مكتوبة على استيراد ملف الكتالوج.</span></li>
+<li><span class="t-en" lang="en">Regulated payment gateway connected account (activated only after licensing &amp; legal sign-off).</span><span class="t-ar" lang="ar">حساب متصل لدى بوابة دفع منظَّمة (يُفعَّل فقط بعد الترخيص والموافقة القانونية).</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TAB 2: Catalog & Listing Rules -->
+<section class="sp-panel" id="sp-panel-rules" role="tabpanel" aria-labelledby="sp-tab-rules" hidden>
+<div class="grid g2" style="align-items:start">
+<div class="panel">
+<h2><span class="t-en" lang="en">Mandatory Listing Rules</span><span class="t-ar" lang="ar">قواعد إدراج القطع الإلزامية</span></h2>
+<ul class="list-check" style="margin-top:12px">
+<li><span class="t-en" lang="en"><strong>Strict A / B / C classification:</strong> A = Genuine/OEM new, B = Legal commercial aftermarket new, C = Used (cars &amp; heavy equipment only). Missing or conflicting values are rejected.</span><span class="t-ar" lang="ar"><strong>تصنيف A / B / C صارم:</strong> A أصلي وكالة جديد، B بديل تجاري قانوني جديد، C مستعمل (للسيارات والمعدات الثقيلة فقط). أي قيمة ناقصة أو متعارضة تُرفض.</span></li>
+<li><span class="t-en" lang="en"><strong>Real photos:</strong> at least 1 photo for new parts (A/B) and tires; at least 2 photos of the actual part for used parts (C).</span><span class="t-ar" lang="ar"><strong>صور حقيقية:</strong> صورة واحدة على الأقل للقطع الجديدة (A/B) والإطارات، وصورتان على الأقل للقطعة نفسها للمستعمل (C).</span></li>
+<li><span class="t-en" lang="en"><strong>Brand &amp; origin:</strong> <span class="mono ltr">brand</span> and <span class="mono ltr">country_of_origin</span> are required on every listing.</span><span class="t-ar" lang="ar"><strong>العلامة وبلد المنشأ:</strong> حقل <span class="mono ltr">brand</span> وحقل <span class="mono ltr">country_of_origin</span> إلزاميان في كل قطعة.</span></li>
+<li><span class="t-en" lang="en"><strong>Stamped / serial code:</strong> provide <span class="mono ltr">serial_or_stamped_code</span> for pre-payment confirmation and pre-shipment matching.</span><span class="t-ar" lang="ar"><strong>الكود المحفور / التسلسلي:</strong> يُضاف <span class="mono ltr">serial_or_stamped_code</span> للتأكيد قبل الدفع ومطابقة ما قبل الشحن.</span></li>
+<li><span class="t-en" lang="en"><strong>Used parts (C):</strong> require condition in words (Excellent / Fair / Poor), donor vehicle chassis number (stored hashed &amp; displayed masked), and condition notes.</span><span class="t-ar" lang="ar"><strong>القطع المستعملة (C):</strong> تتطلب وصف الحالة بالكلمات (ممتازة / متوسطة / ضعيفة)، ورقم شاصي المركبة المصدر (يُخفى جزئياً)، وملاحظات الحالة.</span></li>
+<li><span class="t-en" lang="en"><strong>New tires only (A &amp; B):</strong> used tires (C) are strictly rejected. Requires valid tire size (5 formats supported) and DOT manufacturing date (WWYY).</span><span class="t-ar" lang="ar"><strong>إطارات جديدة فقط (A وB):</strong> تُرفض الإطارات المستعملة (C) تلقائياً، ويُشترط مقاس صحيح (5 صيغ مدعومة) وتاريخ صنع DOT (الأسبوع والسنة).</span></li>
+</ul>
+</div>
+<div class="panel">
+<h2><span class="t-en" lang="en">Catalog Templates</span><span class="t-ar" lang="ar">قوالب ملفات الكتالوج</span></h2>
+<p class="muted"><span class="t-en" lang="en">Prepare your catalog file offline using our standard templates. Supported formats: CSV, Excel (.xlsx), and JSON.</span><span class="t-ar" lang="ar">جهّز ملف كتالوجك مسبقاً باستخدام القوالب القياسية. الصيغ المدعومة: CSV وExcel (.xlsx) وJSON.</span></p>
+<div class="cta-row" style="margin-top:16px">
+<a class="btn btn-primary btn-sm" href="templates/catalog_template.csv" download><span class="t-en" lang="en">Download CSV Template</span><span class="t-ar" lang="ar">تحميل قالب CSV</span></a>
+<a class="btn btn-ghost btn-sm" href="templates/catalog_template.xlsx" download><span class="t-en" lang="en">Download Excel (.xlsx)</span><span class="t-ar" lang="ar">تحميل قالب Excel</span></a>
+<a class="btn btn-ghost btn-sm" href="templates/CATALOG_TEMPLATE.md" target="_blank" rel="noopener"><span class="t-en" lang="en">Read Field Guide</span><span class="t-ar" lang="ar">دليل الحقول</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TAB 3: Interactive Client-Side Dry-Run Feed Checker -->
+<section class="sp-panel" id="sp-panel-checker" role="tabpanel" aria-labelledby="sp-tab-checker" hidden>
+<div class="panel">
+<h2><span class="t-en" lang="en">Client-Side Dry-Run Feed Checker (Local Only)</span><span class="t-ar" lang="ar">فحص تجريبي لملف الكتالوج (محلي في متصفحك فقط)</span></h2>
+<p class="muted"><span class="t-en" lang="en">Test JSON or CSV catalog rows against Partklo's strict A/B/C, photo, tire, and channel-eligibility rules right in your browser. <strong>Nothing is uploaded or saved to any server.</strong></span><span class="t-ar" lang="ar">اختبر صفوف JSON أو CSV أمام قواعد Partklo الصارمة (تصنيف A/B/C، الصور، الإطارات الجديدة فقط، وأهلية الأقسام الثلاثة) مباشرة في متصفحك. <strong>لا يتم رفع أو حفظ أي بيانات على السيرفر.</strong></span></p>
+
+<div class="cta-row" style="margin:14px 0">
+<button type="button" class="btn btn-ghost btn-sm" id="sp-load-valid"><span class="t-en" lang="en">Load valid sample (Mainland)</span><span class="t-ar" lang="ar">حمّل عيّنة صحيحة (بر رئيسي)</span></button>
+<button type="button" class="btn btn-ghost btn-sm" id="sp-load-zone-err"><span class="t-en" lang="en">Load Free-Zone conflict sample</span><span class="t-ar" lang="ar">حمّل عيّنة مخالفة منطقة حرة</span></button>
+<button type="button" class="btn btn-ghost btn-sm" id="sp-load-used-err"><span class="t-en" lang="en">Load Used-tire / missing-photo sample</span><span class="t-ar" lang="ar">حمّل عيّنة إطار مستعمل / صور ناقصة</span></button>
+</div>
+
+<div class="field">
+<label for="sp-feed-input"><span class="t-en" lang="en">Paste JSON array or CSV rows</span><span class="t-ar" lang="ar">الصق مصفوفة JSON أو صفوف CSV</span></label>
+<textarea id="sp-feed-input" rows="8" class="mono ltr" spellcheck="false" data-ph-en='[{"part_number":"EX-1001","part_type":"A","condition":"new","brand":"Toyota Genuine","country_of_origin":"Japan","price_aed":260,"photo_urls":["p1.jpg"],"supplier_zone_type":"uae_mainland","trade_channels":["local_uae","export"]}]' data-ph-ar='[{"part_number":"EX-1001","part_type":"A","condition":"new","brand":"Toyota Genuine","country_of_origin":"Japan","price_aed":260,"photo_urls":["p1.jpg"],"supplier_zone_type":"uae_mainland","trade_channels":["local_uae","export"]}]'></textarea>
+</div>
+<div class="cta-row">
+<button type="button" class="btn btn-primary btn-sm" id="sp-run-check"><span class="t-en" lang="en">Run Dry-Run Validation</span><span class="t-ar" lang="ar">تشغيل الفحص التجريبي</span></button>
+<button type="button" class="btn btn-ghost btn-sm" id="sp-clear-check"><span class="t-en" lang="en">Clear</span><span class="t-ar" lang="ar">مسح</span></button>
+</div>
+<div id="sp-check-summary" style="margin-top:16px" aria-live="polite"></div>
+<div id="sp-check-results" style="margin-top:12px"></div>
+</div>
+</section>
+
+<!-- TAB 4: Pre-Shipment Code-Match Protocol -->
+<section class="sp-panel" id="sp-panel-codematch" role="tabpanel" aria-labelledby="sp-tab-codematch" hidden>
+<div class="panel">
+<h2><span class="t-en" lang="en">Mandatory 3-Way Pre-Shipment Code-Match Protocol</span><span class="t-ar" lang="ar">بروتوكول مطابقة الكود الثلاثية الإلزامي قبل الشحن</span></h2>
+<p class="muted"><span class="t-en" lang="en">Before handing any parcel to the carrier, the supplier must verify that all three codes match identically. Any mismatch halts shipment immediately to protect both buyer and supplier from wrong-part disputes.</span><span class="t-ar" lang="ar">قبل تسليم أي شحنة لشركة الشحن، يجب على المورّد التحقق من تطابق الأكواد الثلاثة بالكامل. أي اختلاف يوقف الشحن فوراً لحماية المشتري والمورّد من شحن قطعة خاطئة.</span></p>
+<div class="codematch-grid">
+<div class="codematch-step">
+<div class="step-n" style="margin:0 auto 10px">1</div>
+<h3><span class="t-en" lang="en">Order Code</span><span class="t-ar" lang="ar">كود الطلب</span></h3>
+<p class="muted" style="font-size:13.5px"><span class="t-en" lang="en">Confirmed by buyer on the pre-payment confirmation screen.</span><span class="t-ar" lang="ar">الكود الذي أكّده المشتري في شاشة التأكيد قبل الدفع.</span></p>
+<span class="mono ltr">SAMPLE-STAMP-BP1001</span>
+</div>
+<div class="codematch-step">
+<div class="step-n" style="margin:0 auto 10px">2</div>
+<h3><span class="t-en" lang="en">Box / Label Code</span><span class="t-ar" lang="ar">كود الكرتون / الملصق</span></h3>
+<p class="muted" style="font-size:13.5px"><span class="t-en" lang="en">Printed on the outer box or supplier dispatch sticker.</span><span class="t-ar" lang="ar">الكود المطبوع على الكرتون الخارجي أو ملصق التجهيز.</span></p>
+<span class="mono ltr">SAMPLE-STAMP-BP1001</span>
+</div>
+<div class="codematch-step">
+<div class="step-n" style="margin:0 auto 10px">3</div>
+<h3><span class="t-en" lang="en">Part Stamped Code</span><span class="t-ar" lang="ar">الكود المحفور على القطعة</span></h3>
+<p class="muted" style="font-size:13.5px"><span class="t-en" lang="en">Physically stamped or engraved on the part body itself.</span><span class="t-ar" lang="ar">الكود المحفور أو المطبوع فعلياً على جسم القطعة نفسها.</span></p>
+<span class="mono ltr">SAMPLE-STAMP-BP1001</span>
+</div>
+</div>
+<div class="notice notice-warn">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+<div><p><span class="t-en" lang="en"><strong>Halt on mismatch:</strong> if any of the 3 codes does not match, do not seal or dispatch the parcel. Flag the order for review before pickup.</span><span class="t-ar" lang="ar"><strong>إيقاف فوري عند الاختلاف:</strong> إذا لم تتطابق الأكواد الثلاثة، لا تُغلق الشحنة ولا تسلّمها للناقل، وأبلغ عن الطلب للمراجعة قبل الاستلام.</span></p></div>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+<script src="payments/stripe-adapter.js"></script>
+<script src="assets/js/supplier-portal.js"></script>
+</body>
+</html>

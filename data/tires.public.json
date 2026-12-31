@@ -1,0 +1,897 @@
+{
+ "_note": "DEVELOPMENT preview data for the Tires section (decisions_log item 17, incl. Motorcycle Tires and Truck Tires subsections). NEW TIRES ONLY: part_type A or B with condition new; used tires (C) are banned. Size formats: metric (width/aspect R rim), metric_zr (width/aspect ZR rim), inch_dash (e.g. 3.00-18), flotation (e.g. 11R22.5), inch_radial (e.g. 12.00 R24). Optional: tire_position (motorcycle), ply_rating and axle_position (truck). All items are SAMPLE data — pre-launch; not real stock. Neutral placeholder brands. No supplier names (admin-only). Separate from data/catalog.public.json and data/heavy_equipment.public.json.",
+ "generated_at_dubai": "2026-12-19T12:45:00+04:00",
+ "items": [
+  {
+   "id": "tire-smp-001",
+   "part_number": "TR-SMP-PC-1001",
+   "name_en": "Passenger car tire 205/55 R16 (SAMPLE)",
+   "name_ar": "إطار سيارة 205/55 R16 (عيّنة)",
+   "vehicle_type": "passenger",
+   "width": "205",
+   "aspect": "55",
+   "rim": "16",
+   "size": "205/55 R16",
+   "part_type": "A",
+   "condition": "new",
+   "brand": "Sample Tire Brand 1",
+   "country_of_origin": "Japan",
+   "dot_week": 12,
+   "dot_year": 2026,
+   "load_speed_index": "91V",
+   "price_aed": 320,
+   "photo_urls": [
+    "/assets/img/sample-photo-1.svg",
+    "/assets/img/sample-photo-2.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "size_format": "metric",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "dubai",
+    "supplier_emirate_en": "Dubai",
+    "supplier_emirate_ar": "دبي",
+    "weight_kg": 9.0,
+    "dimensions_cm": [
+     65.0,
+     65.0,
+     22.0
+    ],
+    "volumetric_kg": 18.59,
+    "chargeable_kg": 18.59,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 24,
+   "retail_price_aed": 320
+  },
+  {
+   "id": "tire-smp-002",
+   "part_number": "TR-SMP-SUV-1002",
+   "name_en": "SUV / 4x4 tire 265/65 R17 (SAMPLE)",
+   "name_ar": "إطار دفع رباعي 265/65 R17 (عيّنة)",
+   "vehicle_type": "suv_4x4",
+   "width": "265",
+   "aspect": "65",
+   "rim": "17",
+   "size": "265/65 R17",
+   "part_type": "A",
+   "condition": "new",
+   "brand": "Sample Tire Brand 2",
+   "country_of_origin": "Thailand",
+   "dot_week": 18,
+   "dot_year": 2026,
+   "load_speed_index": "112H",
+   "price_aed": 540,
+   "photo_urls": [
+    "/assets/img/sample-photo-3.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "size_format": "metric",
+   "trade_channels": [
+    "local_uae",
+    "export"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "sharjah",
+    "supplier_emirate_en": "Sharjah",
+    "supplier_emirate_ar": "الشارقة",
+    "weight_kg": 14.0,
+    "dimensions_cm": [
+     78.0,
+     78.0,
+     27.0
+    ],
+    "volumetric_kg": 32.854,
+    "chargeable_kg": 32.854,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 16,
+   "retail_price_aed": 540
+  },
+  {
+   "id": "tire-smp-003",
+   "part_number": "TR-SMP-MC-1003",
+   "name_en": "Motorcycle front tire 120/70 R17 (SAMPLE)",
+   "name_ar": "إطار دراجة نارية أمامي 120/70 R17 (عيّنة)",
+   "vehicle_type": "motorcycle",
+   "width": "120",
+   "aspect": "70",
+   "rim": "17",
+   "size": "120/70 R17",
+   "part_type": "A",
+   "condition": "new",
+   "brand": "Sample Tire Brand 3",
+   "country_of_origin": "Japan",
+   "dot_week": 40,
+   "dot_year": 2025,
+   "load_speed_index": "58W",
+   "price_aed": 410,
+   "photo_urls": [
+    "/assets/img/sample-photo-4.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "size_format": "metric",
+   "tire_position": "front",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "ajman",
+    "supplier_emirate_en": "Ajman",
+    "supplier_emirate_ar": "عجمان",
+    "weight_kg": 5.0,
+    "dimensions_cm": [
+     62.0,
+     62.0,
+     14.0
+    ],
+    "volumetric_kg": 10.763,
+    "chargeable_kg": 10.763,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 8,
+   "retail_price_aed": 410
+  },
+  {
+   "id": "tire-smp-004",
+   "part_number": "TR-SMP-TV-1004",
+   "name_en": "Truck / van tire 215/75 R17.5 (SAMPLE)",
+   "name_ar": "إطار شاحنة / فان 215/75 R17.5 (عيّنة)",
+   "vehicle_type": "trucks_vans",
+   "width": "215",
+   "aspect": "75",
+   "rim": "17.5",
+   "size": "215/75 R17.5",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 4",
+   "country_of_origin": "China",
+   "dot_week": 5,
+   "dot_year": 2026,
+   "load_speed_index": "126/124M",
+   "price_aed": 690,
+   "photo_urls": [
+    "/assets/img/sample-photo-5.svg",
+    "/assets/img/sample-photo-6.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "size_format": "metric",
+   "axle_position": "all_position",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "abu_dhabi",
+    "supplier_emirate_en": "Abu Dhabi",
+    "supplier_emirate_ar": "أبوظبي",
+    "weight_kg": 22.0,
+    "dimensions_cm": [
+     80.0,
+     80.0,
+     25.0
+    ],
+    "volumetric_kg": 32.0,
+    "chargeable_kg": 32.0,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 40,
+   "retail_price_aed": 690
+  },
+  {
+   "id": "tire-smp-005",
+   "part_number": "TR-SMP-HE-1005",
+   "name_en": "Heavy equipment tire 20.5/70 R25 (SAMPLE)",
+   "name_ar": "إطار معدات ثقيلة 20.5/70 R25 (عيّنة)",
+   "vehicle_type": "heavy_equipment",
+   "width": "20.5",
+   "aspect": "70",
+   "rim": "25",
+   "size": "20.5/70 R25",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 5",
+   "country_of_origin": "India",
+   "dot_week": 22,
+   "dot_year": 2025,
+   "load_speed_index": "",
+   "price_aed": 3850,
+   "photo_urls": [
+    "/assets/img/sample-photo-7.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "size_format": "metric",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "abu_dhabi",
+    "supplier_emirate_en": "Abu Dhabi",
+    "supplier_emirate_ar": "أبوظبي",
+    "weight_kg": 95.0,
+    "dimensions_cm": [
+     140.0,
+     140.0,
+     45.0
+    ],
+    "volumetric_kg": 176.4,
+    "chargeable_kg": 176.4,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 12,
+   "retail_price_aed": 3850
+  },
+  {
+   "id": "tire-smp-006",
+   "part_number": "TR-SMP-PC-1006",
+   "name_en": "Passenger car tire 185/65 R15 (SAMPLE)",
+   "name_ar": "إطار سيارة 185/65 R15 (عيّنة)",
+   "vehicle_type": "passenger",
+   "width": "185",
+   "aspect": "65",
+   "rim": "15",
+   "size": "185/65 R15",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 6",
+   "country_of_origin": "China",
+   "dot_week": 30,
+   "dot_year": 2024,
+   "load_speed_index": "88H",
+   "price_aed": 165,
+   "photo_urls": [
+    "/assets/img/sample-photo-8.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "size_format": "metric",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "dubai",
+    "supplier_emirate_en": "Dubai",
+    "supplier_emirate_ar": "دبي",
+    "weight_kg": 8.0,
+    "dimensions_cm": [
+     63.0,
+     63.0,
+     21.0
+    ],
+    "volumetric_kg": 16.67,
+    "chargeable_kg": 16.67,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 6,
+   "retail_price_aed": 165
+  },
+  {
+   "id": "tire-smp-007",
+   "part_number": "TR-SMP-MC-1007",
+   "name_en": "Motorcycle rear tire 180/55 R17 (SAMPLE)",
+   "name_ar": "إطار دراجة نارية خلفي 180/55 R17 (عيّنة)",
+   "vehicle_type": "motorcycle",
+   "width": "180",
+   "aspect": "55",
+   "rim": "17",
+   "size": "180/55 R17",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 7",
+   "country_of_origin": "China",
+   "dot_week": 9,
+   "dot_year": 2026,
+   "load_speed_index": "73W",
+   "price_aed": 295,
+   "photo_urls": [
+    "/assets/img/sample-photo-2.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "size_format": "metric",
+   "tire_position": "rear",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "ras_al_khaimah",
+    "supplier_emirate_en": "Ras Al Khaimah",
+    "supplier_emirate_ar": "رأس الخيمة",
+    "weight_kg": 4.5,
+    "dimensions_cm": [
+     60.0,
+     60.0,
+     13.0
+    ],
+    "volumetric_kg": 9.36,
+    "chargeable_kg": 9.36,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 20,
+   "retail_price_aed": 295
+  },
+  {
+   "id": "tire-smp-008",
+   "part_number": "TR-SMP-MC-1008",
+   "name_en": "Motorcycle front tire 120/70 ZR17 (SAMPLE)",
+   "name_ar": "إطار دراجة نارية أمامي 120/70 ZR17 (عيّنة)",
+   "vehicle_type": "motorcycle",
+   "size_format": "metric_zr",
+   "width": "120",
+   "aspect": "70",
+   "rim": "17",
+   "size": "120/70 ZR17",
+   "part_type": "A",
+   "condition": "new",
+   "brand": "Sample Tire Brand 8",
+   "country_of_origin": "Japan",
+   "dot_week": 14,
+   "dot_year": 2026,
+   "load_speed_index": "58W",
+   "price_aed": 480,
+   "photo_urls": [
+    "/assets/img/sample-photo-1.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "tire_position": "front",
+   "trade_channels": [
+    "local_uae",
+    "export"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "sharjah",
+    "supplier_emirate_en": "Sharjah",
+    "supplier_emirate_ar": "الشارقة",
+    "weight_kg": 6.0,
+    "dimensions_cm": [
+     64.0,
+     64.0,
+     15.0
+    ],
+    "volumetric_kg": 12.288,
+    "chargeable_kg": 12.288,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 10,
+   "retail_price_aed": 480
+  },
+  {
+   "id": "tire-smp-009",
+   "part_number": "TR-SMP-MC-1009",
+   "name_en": "Motorcycle rear tire 180/55 ZR17 (SAMPLE)",
+   "name_ar": "إطار دراجة نارية خلفي 180/55 ZR17 (عيّنة)",
+   "vehicle_type": "motorcycle",
+   "size_format": "metric_zr",
+   "width": "180",
+   "aspect": "55",
+   "rim": "17",
+   "size": "180/55 ZR17",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 9",
+   "country_of_origin": "Thailand",
+   "dot_week": 27,
+   "dot_year": 2025,
+   "load_speed_index": "73W",
+   "price_aed": 360,
+   "photo_urls": [
+    "/assets/img/sample-photo-3.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "tire_position": "rear",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "fujairah",
+    "supplier_emirate_en": "Fujairah",
+    "supplier_emirate_ar": "الفجيرة",
+    "weight_kg": 5.5,
+    "dimensions_cm": [
+     63.0,
+     63.0,
+     15.0
+    ],
+    "volumetric_kg": 11.907,
+    "chargeable_kg": 11.907,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 4,
+   "retail_price_aed": 360
+  },
+  {
+   "id": "tire-smp-010",
+   "part_number": "TR-SMP-MC-1010",
+   "name_en": "Motorcycle tire 3.00-18 (SAMPLE)",
+   "name_ar": "إطار دراجة نارية 3.00-18 (عيّنة)",
+   "vehicle_type": "motorcycle",
+   "size_format": "inch_dash",
+   "width": "3.00",
+   "aspect": "",
+   "rim": "18",
+   "size": "3.00-18",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 10",
+   "country_of_origin": "China",
+   "dot_week": 36,
+   "dot_year": 2025,
+   "load_speed_index": "47P",
+   "price_aed": 120,
+   "photo_urls": [
+    "/assets/img/sample-photo-5.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "tire_position": "front",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "dubai",
+    "supplier_emirate_en": "Dubai",
+    "supplier_emirate_ar": "دبي",
+    "weight_kg": 3.5,
+    "dimensions_cm": [
+     58.0,
+     58.0,
+     12.0
+    ],
+    "volumetric_kg": 8.074,
+    "chargeable_kg": 8.074,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 14,
+   "retail_price_aed": 120
+  },
+  {
+   "id": "tire-smp-011",
+   "part_number": "TR-SMP-MC-1011",
+   "name_en": "Motorcycle tire 4.00-18 (SAMPLE)",
+   "name_ar": "إطار دراجة نارية 4.00-18 (عيّنة)",
+   "vehicle_type": "motorcycle",
+   "size_format": "inch_dash",
+   "width": "4.00",
+   "aspect": "",
+   "rim": "18",
+   "size": "4.00-18",
+   "part_type": "A",
+   "condition": "new",
+   "brand": "Sample Tire Brand 11",
+   "country_of_origin": "Japan",
+   "dot_week": 8,
+   "dot_year": 2026,
+   "load_speed_index": "64H",
+   "price_aed": 210,
+   "photo_urls": [
+    "/assets/img/sample-photo-6.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "tire_position": "rear",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "umm_al_quwain",
+    "supplier_emirate_en": "Umm Al Quwain",
+    "supplier_emirate_ar": "أم القيوين",
+    "weight_kg": 4.0,
+    "dimensions_cm": [
+     60.0,
+     60.0,
+     12.0
+    ],
+    "volumetric_kg": 8.64,
+    "chargeable_kg": 8.64,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 30,
+   "retail_price_aed": 210
+  },
+  {
+   "id": "tire-smp-012",
+   "part_number": "TR-SMP-TV-1012",
+   "name_en": "Truck tire 295/80 R22.5 (SAMPLE)",
+   "name_ar": "إطار شاحنة 295/80 R22.5 (عيّنة)",
+   "vehicle_type": "trucks_vans",
+   "size_format": "metric",
+   "width": "295",
+   "aspect": "80",
+   "rim": "22.5",
+   "size": "295/80 R22.5",
+   "part_type": "A",
+   "condition": "new",
+   "brand": "Sample Tire Brand 12",
+   "country_of_origin": "Japan",
+   "dot_week": 20,
+   "dot_year": 2026,
+   "load_speed_index": "152/148M",
+   "price_aed": 1450,
+   "photo_urls": [
+    "/assets/img/sample-photo-7.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "ply_rating": "16PR",
+   "axle_position": "steer",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "sharjah",
+    "supplier_emirate_en": "Sharjah",
+    "supplier_emirate_ar": "الشارقة",
+    "weight_kg": 45.0,
+    "dimensions_cm": [
+     105.0,
+     105.0,
+     32.0
+    ],
+    "volumetric_kg": 70.56,
+    "chargeable_kg": 70.56,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 18,
+   "retail_price_aed": 1450
+  },
+  {
+   "id": "tire-smp-013",
+   "part_number": "TR-SMP-TV-1013",
+   "name_en": "Truck tire 315/80 R22.5 (SAMPLE)",
+   "name_ar": "إطار شاحنة 315/80 R22.5 (عيّنة)",
+   "vehicle_type": "trucks_vans",
+   "size_format": "metric",
+   "width": "315",
+   "aspect": "80",
+   "rim": "22.5",
+   "size": "315/80 R22.5",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 13",
+   "country_of_origin": "China",
+   "dot_week": 11,
+   "dot_year": 2026,
+   "load_speed_index": "156/150L",
+   "price_aed": 1290,
+   "photo_urls": [
+    "/assets/img/sample-photo-8.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "ply_rating": "18PR",
+   "axle_position": "drive",
+   "trade_channels": [
+    "local_uae",
+    "export"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "dubai",
+    "supplier_emirate_en": "Dubai",
+    "supplier_emirate_ar": "دبي",
+    "weight_kg": 40.0,
+    "dimensions_cm": [
+     100.0,
+     100.0,
+     30.0
+    ],
+    "volumetric_kg": 60.0,
+    "chargeable_kg": 60.0,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 8,
+   "retail_price_aed": 1290
+  },
+  {
+   "id": "tire-smp-014",
+   "part_number": "TR-SMP-TV-1014",
+   "name_en": "Truck tire 11R22.5 (SAMPLE)",
+   "name_ar": "إطار شاحنة 11R22.5 (عيّنة)",
+   "vehicle_type": "trucks_vans",
+   "size_format": "flotation",
+   "width": "11",
+   "aspect": "",
+   "rim": "22.5",
+   "size": "11R22.5",
+   "part_type": "A",
+   "condition": "new",
+   "brand": "Sample Tire Brand 14",
+   "country_of_origin": "Thailand",
+   "dot_week": 33,
+   "dot_year": 2025,
+   "load_speed_index": "146/143M",
+   "price_aed": 1180,
+   "photo_urls": [
+    "/assets/img/sample-photo-2.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "ply_rating": "16PR",
+   "axle_position": "all_position",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "ajman",
+    "supplier_emirate_en": "Ajman",
+    "supplier_emirate_ar": "عجمان",
+    "weight_kg": 42.0,
+    "dimensions_cm": [
+     102.0,
+     102.0,
+     31.0
+    ],
+    "volumetric_kg": 64.505,
+    "chargeable_kg": 64.505,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 22,
+   "retail_price_aed": 1180
+  },
+  {
+   "id": "tire-smp-015",
+   "part_number": "TR-SMP-TV-1015",
+   "name_en": "Truck tire 12.00 R24 (SAMPLE)",
+   "name_ar": "إطار شاحنة 12.00 R24 (عيّنة)",
+   "vehicle_type": "trucks_vans",
+   "size_format": "inch_radial",
+   "width": "12.00",
+   "aspect": "",
+   "rim": "24",
+   "size": "12.00 R24",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 15",
+   "country_of_origin": "India",
+   "dot_week": 45,
+   "dot_year": 2025,
+   "load_speed_index": "160/156K",
+   "price_aed": 1620,
+   "photo_urls": [
+    "/assets/img/sample-photo-4.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "ply_rating": "18PR",
+   "axle_position": "trailer",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "abu_dhabi",
+    "supplier_emirate_en": "Abu Dhabi",
+    "supplier_emirate_ar": "أبوظبي",
+    "weight_kg": 48.0,
+    "dimensions_cm": [
+     108.0,
+     108.0,
+     33.0
+    ],
+    "volumetric_kg": 76.982,
+    "chargeable_kg": 76.982,
+    "admin_verified": false,
+    "is_sample": true
+   },
+   "stock_qty": 6,
+   "retail_price_aed": 1620
+  },
+  {
+   "id": "tire-smp-016",
+   "part_number": "TR-SMP-MC-1016",
+   "name_en": "Motorcycle rear tire 180/55 ZR17 (SAMPLE - export)",
+   "name_ar": "إطار دراجة نارية خلفي 180/55 ZR17 (عيّنة - تصدير)",
+   "vehicle_type": "motorcycle",
+   "size_format": "metric_zr",
+   "width": "180",
+   "aspect": "55",
+   "rim": "17",
+   "size": "180/55 ZR17",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 9",
+   "country_of_origin": "Thailand",
+   "dot_week": 27,
+   "dot_year": 2025,
+   "load_speed_index": "73W",
+   "price_aed": 360,
+   "photo_urls": [
+    "/assets/img/sample-photo-3.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (export channel)",
+   "is_sample": true,
+   "in_stock": true,
+   "tire_position": "rear",
+   "trade_channels": [
+    "export"
+   ],
+   "supplier_zone_type": "uae_free_zone_export_only",
+   "stock_qty": 9,
+   "retail_price_aed": 360
+  },
+  {
+   "id": "tire-smp-017",
+   "part_number": "TR-SMP-TV-1017",
+   "name_en": "Truck tire 11R22.5 (SAMPLE - export)",
+   "name_ar": "إطار شاحنة 11R22.5 (عيّنة - تصدير)",
+   "vehicle_type": "trucks_vans",
+   "size_format": "flotation",
+   "width": "11",
+   "aspect": "",
+   "rim": "22.5",
+   "size": "11R22.5",
+   "part_type": "A",
+   "condition": "new",
+   "brand": "Sample Tire Brand 14",
+   "country_of_origin": "Thailand",
+   "dot_week": 33,
+   "dot_year": 2025,
+   "load_speed_index": "146/143M",
+   "price_aed": 1180,
+   "photo_urls": [
+    "/assets/img/sample-photo-2.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (export channel)",
+   "is_sample": true,
+   "in_stock": true,
+   "ply_rating": "16PR",
+   "axle_position": "all_position",
+   "trade_channels": [
+    "export"
+   ],
+   "supplier_zone_type": "uae_free_zone_export_only",
+   "stock_qty": 12,
+   "retail_price_aed": 1180
+  },
+  {
+   "id": "tire-smp-018",
+   "part_number": "TR-SMP-PC-1018",
+   "name_en": "Passenger car tire 185/65 R15 (SAMPLE - import)",
+   "name_ar": "إطار سيارة 185/65 R15 (عيّنة - استيراد)",
+   "vehicle_type": "passenger",
+   "width": "185",
+   "aspect": "65",
+   "rim": "15",
+   "size": "185/65 R15",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 6",
+   "country_of_origin": "China",
+   "dot_week": 30,
+   "dot_year": 2024,
+   "load_speed_index": "88H",
+   "price_aed": 165,
+   "photo_urls": [
+    "/assets/img/sample-photo-8.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (import channel)",
+   "is_sample": true,
+   "in_stock": true,
+   "size_format": "metric",
+   "trade_channels": [
+    "import"
+   ],
+   "supplier_zone_type": "international_import",
+   "stock_qty": 15,
+   "retail_price_aed": 165
+  },
+  {
+   "id": "tire-smp-019",
+   "part_number": "TR-SMP-MC-1019",
+   "name_en": "Motorcycle tire 4.00-18 (SAMPLE - import)",
+   "name_ar": "إطار دراجة نارية 4.00-18 (عيّنة - استيراد)",
+   "vehicle_type": "motorcycle",
+   "size_format": "inch_dash",
+   "width": "4.00",
+   "aspect": "",
+   "rim": "18",
+   "size": "4.00-18",
+   "part_type": "A",
+   "condition": "new",
+   "brand": "Sample Tire Brand 11",
+   "country_of_origin": "Japan",
+   "dot_week": 8,
+   "dot_year": 2026,
+   "load_speed_index": "64H",
+   "price_aed": 210,
+   "photo_urls": [
+    "/assets/img/sample-photo-6.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (import channel)",
+   "is_sample": true,
+   "in_stock": true,
+   "tire_position": "rear",
+   "trade_channels": [
+    "import"
+   ],
+   "supplier_zone_type": "international_import",
+   "stock_qty": 18,
+   "retail_price_aed": 210
+  },
+  {
+   "id": "tire-smp-020",
+   "part_number": "TR-SMP-TV-1020",
+   "name_en": "Truck tire 12.00 R24 (SAMPLE - import)",
+   "name_ar": "إطار شاحنة 12.00 R24 (عيّنة - استيراد)",
+   "vehicle_type": "trucks_vans",
+   "size_format": "inch_radial",
+   "width": "12.00",
+   "aspect": "",
+   "rim": "24",
+   "size": "12.00 R24",
+   "part_type": "B",
+   "condition": "new",
+   "brand": "Sample Tire Brand 15",
+   "country_of_origin": "India",
+   "dot_week": 45,
+   "dot_year": 2025,
+   "load_speed_index": "160/156K",
+   "price_aed": 1620,
+   "photo_urls": [
+    "/assets/img/sample-photo-4.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (import channel)",
+   "is_sample": true,
+   "in_stock": true,
+   "ply_rating": "18PR",
+   "axle_position": "trailer",
+   "trade_channels": [
+    "import"
+   ],
+   "supplier_zone_type": "international_import",
+   "stock_qty": 21,
+   "retail_price_aed": 1620
+  }
+ ]
+}

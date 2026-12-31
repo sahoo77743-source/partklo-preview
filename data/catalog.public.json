@@ -1,6 +1,6 @@
 {
  "_note": "DEVELOPMENT preview data. Items from SAMPLE suppliers are example data, not real stock.",
- "generated_at_dubai": "2026-12-17T00:50:25+04:00",
+ "generated_at_dubai": "2026-12-31T15:19:00+04:00",
  "items": [
   {
    "part_number": "SA-BP-1001",
@@ -11,6 +11,10 @@
    "year_from": 2016,
    "year_to": 2021,
    "category": "brakes",
+   "part_type": "A",
+   "brand": "Toyota Genuine",
+   "country_of_origin": "Japan",
+   "serial_or_stamped_code": "SAMPLE-STAMP-BP1001",
    "condition": "new",
    "grade": "",
    "price_aed": 260.0,
@@ -20,19 +24,34 @@
    ],
    "notes": "SAMPLE listing - example data only",
    "is_sample": true,
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "part_type_en": "Genuine / OEM",
+   "part_type_ar": "أصلي وكالة",
    "id": "2214ff710f46",
+   "retail_price_aed": 260.0,
+   "stock_qty": 12,
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "",
    "chassis_prefix": "",
-   "part_type": "A",
-   "part_type_en": "Genuine / OEM",
-   "part_type_ar": "أصلي وكالة",
-   "brand": "Toyota Genuine",
-   "country_of_origin": "Japan",
-   "retail_price_aed": 260.0,
-   "price_sample_label_en": "Sample price",
-   "price_sample_label_ar": "سعر تجريبي"
+   "local_delivery": {
+    "supplier_emirate": "abu_dhabi",
+    "supplier_emirate_en": "Abu Dhabi",
+    "supplier_emirate_ar": "أبوظبي",
+    "weight_kg": 2.4,
+    "dimensions_cm": [
+     30.0,
+     20.0,
+     8.0
+    ],
+    "volumetric_kg": 0.96,
+    "chargeable_kg": 2.4,
+    "admin_verified": false,
+    "is_sample": true
+   }
   },
   {
    "part_number": "SA-OF-2002",
@@ -43,6 +62,10 @@
    "year_from": 2010,
    "year_to": 2020,
    "category": "filters",
+   "part_type": "B",
+   "brand": "Denso",
+   "country_of_origin": "Thailand",
+   "serial_or_stamped_code": "",
    "condition": "new",
    "grade": "",
    "price_aed": 35.0,
@@ -52,19 +75,35 @@
    ],
    "notes": "SAMPLE listing - example data only",
    "is_sample": true,
+   "trade_channels": [
+    "local_uae",
+    "export"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "part_type_en": "Commercial Aftermarket",
+   "part_type_ar": "بديل تجاري قانوني",
    "id": "06ba9009a81b",
+   "retail_price_aed": 35.0,
+   "stock_qty": 40,
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "",
    "chassis_prefix": "",
-   "part_type": "B",
-   "part_type_en": "Commercial aftermarket",
-   "part_type_ar": "بديل تجاري قانوني",
-   "brand": "Denso",
-   "country_of_origin": "Thailand",
-   "retail_price_aed": 35.0,
-   "price_sample_label_en": "Sample price",
-   "price_sample_label_ar": "سعر تجريبي"
+   "local_delivery": {
+    "supplier_emirate": "abu_dhabi",
+    "supplier_emirate_en": "Abu Dhabi",
+    "supplier_emirate_ar": "أبوظبي",
+    "weight_kg": 0.6,
+    "dimensions_cm": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "volumetric_kg": 0.54,
+    "chargeable_kg": 0.6,
+    "admin_verified": false,
+    "is_sample": true
+   }
   },
   {
    "part_number": "SA-AL-3003",
@@ -75,8 +114,12 @@
    "year_from": 2014,
    "year_to": 2019,
    "category": "electrical",
+   "part_type": "C",
+   "brand": "Hitachi",
+   "country_of_origin": "Japan",
+   "serial_or_stamped_code": "SAMPLE-SN-AL3003",
    "condition": "used",
-   "grade": "fair",
+   "grade": "B",
    "price_aed": 480.0,
    "photo_urls": [
     "/assets/img/sample-photo-5.svg",
@@ -84,20 +127,36 @@
    ],
    "notes": "SAMPLE - removed from vehicle; light scratches on housing (example notes)",
    "is_sample": true,
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "used_condition_en": "Fair",
+   "used_condition_ar": "متوسطة",
    "id": "7c9c4adf1697",
+   "retail_price_aed": 480.0,
+   "stock_qty": 1,
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "JN1TANY62U0••••••",
    "chassis_prefix": "JN1TANY62U0",
-   "part_type": "C",
-   "part_type_en": "Used",
-   "part_type_ar": "مستعمل",
-   "brand": "Hitachi",
-   "country_of_origin": "Japan",
-   "used_condition": "fair",
-   "used_condition_en": "Fair",
-   "used_condition_ar": "متوسطة",
-   "retail_price_aed": 480.0
+   "local_delivery": {
+    "supplier_emirate": "abu_dhabi",
+    "supplier_emirate_en": "Abu Dhabi",
+    "supplier_emirate_ar": "أبوظبي",
+    "weight_kg": 6.5,
+    "dimensions_cm": [
+     30.0,
+     22.0,
+     22.0
+    ],
+    "volumetric_kg": 2.904,
+    "chargeable_kg": 6.5,
+    "admin_verified": false,
+    "is_sample": true
+   }
   },
   {
    "part_number": "SA-HL-4004",
@@ -108,8 +167,12 @@
    "year_from": 2018,
    "year_to": 2022,
    "category": "lighting",
+   "part_type": "C",
+   "brand": "",
+   "country_of_origin": "",
+   "serial_or_stamped_code": "SAMPLE-STAMP-HL4004",
    "condition": "used",
-   "grade": "excellent",
+   "grade": "A",
    "price_aed": 650.0,
    "photo_urls": [
     "/assets/img/sample-photo-7.svg",
@@ -118,20 +181,37 @@
    ],
    "notes": "SAMPLE - lens clear; mounting tabs intact (example notes)",
    "is_sample": true,
+   "trade_channels": [
+    "local_uae",
+    "export"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "used_condition_en": "Excellent",
+   "used_condition_ar": "ممتازة",
    "id": "be307ff35ce8",
+   "retail_price_aed": 650.0,
+   "stock_qty": 1,
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "4T1B11HK5JU••••••",
    "chassis_prefix": "4T1B11HK5JU",
-   "part_type": "C",
-   "part_type_en": "Used",
-   "part_type_ar": "مستعمل",
-   "brand": "",
-   "country_of_origin": "",
-   "used_condition": "excellent",
-   "used_condition_en": "Excellent",
-   "used_condition_ar": "ممتازة",
-   "retail_price_aed": 650.0
+   "local_delivery": {
+    "supplier_emirate": "abu_dhabi",
+    "supplier_emirate_en": "Abu Dhabi",
+    "supplier_emirate_ar": "أبوظبي",
+    "weight_kg": 3.2,
+    "dimensions_cm": [
+     60.0,
+     35.0,
+     30.0
+    ],
+    "volumetric_kg": 12.6,
+    "chargeable_kg": 12.6,
+    "admin_verified": false,
+    "is_sample": true
+   }
   },
   {
    "part_number": "SA-RD-5005",
@@ -142,8 +222,12 @@
    "year_from": 2008,
    "year_to": 2015,
    "category": "cooling",
+   "part_type": "C",
+   "brand": "",
+   "country_of_origin": "",
+   "serial_or_stamped_code": "",
    "condition": "used",
-   "grade": "poor",
+   "grade": "C",
    "price_aed": 300.0,
    "photo_urls": [
     "/assets/img/sample-photo-2.svg",
@@ -151,20 +235,21 @@
    ],
    "notes": "SAMPLE - minor fin damage; no leaks found when pressure tested (example notes)",
    "is_sample": true,
+   "trade_channels": [
+    "export"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "used_condition_en": "Poor",
+   "used_condition_ar": "ضعيفة",
    "id": "d3e47dbe86ac",
+   "retail_price_aed": 300.0,
+   "stock_qty": 2,
    "in_stock": true,
    "supplier_ref": "S-408582B0",
    "chassis_display": "JMYLRV97W8J••••••",
-   "chassis_prefix": "JMYLRV97W8J",
-   "part_type": "C",
-   "part_type_en": "Used",
-   "part_type_ar": "مستعمل",
-   "brand": "",
-   "country_of_origin": "",
-   "used_condition": "poor",
-   "used_condition_en": "Poor",
-   "used_condition_ar": "ضعيفة",
-   "retail_price_aed": 300.0
+   "chassis_prefix": "JMYLRV97W8J"
   },
   {
    "part_number": "SB-SH-110",
@@ -175,6 +260,10 @@
    "year_from": 2016,
    "year_to": 2023,
    "category": "suspension",
+   "part_type": "B",
+   "brand": "KYB",
+   "country_of_origin": "Japan",
+   "serial_or_stamped_code": "SAMPLE-STAMP-SH110",
    "condition": "new",
    "grade": "",
    "price_aed": 210.0,
@@ -184,19 +273,19 @@
    ],
    "notes": "SAMPLE listing - example data only",
    "is_sample": true,
+   "trade_channels": [
+    "export"
+   ],
+   "supplier_zone_type": "uae_free_zone_export_only",
+   "part_type_en": "Commercial Aftermarket",
+   "part_type_ar": "بديل تجاري قانوني",
    "id": "44c7ebb86ae0",
+   "retail_price_aed": 210.0,
+   "stock_qty": 8,
    "in_stock": true,
    "supplier_ref": "S-60DE9EAF",
    "chassis_display": "",
-   "chassis_prefix": "",
-   "part_type": "B",
-   "part_type_en": "Commercial aftermarket",
-   "part_type_ar": "بديل تجاري قانوني",
-   "brand": "KYB",
-   "country_of_origin": "Japan",
-   "retail_price_aed": 210.0,
-   "price_sample_label_en": "Sample price",
-   "price_sample_label_ar": "سعر تجريبي"
+   "chassis_prefix": ""
   },
   {
    "part_number": "SB-GB-220",
@@ -207,8 +296,12 @@
    "year_from": 2012,
    "year_to": 2018,
    "category": "transmission",
+   "part_type": "C",
+   "brand": "",
+   "country_of_origin": "",
+   "serial_or_stamped_code": "SAMPLE-SN-GB220",
    "condition": "used",
-   "grade": "fair",
+   "grade": "B",
    "price_aed": 1500.0,
    "photo_urls": [
     "/assets/img/sample-photo-1.svg",
@@ -217,20 +310,36 @@
    ],
    "notes": "SAMPLE - shifts checked on bench; external oil residue (example notes)",
    "is_sample": true,
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "used_condition_en": "Fair",
+   "used_condition_ar": "متوسطة",
    "id": "1465011c637d",
+   "retail_price_aed": 1500.0,
+   "stock_qty": 1,
    "in_stock": true,
    "supplier_ref": "S-60DE9EAF",
    "chassis_display": "3N1CN7AP5CL••••••",
    "chassis_prefix": "3N1CN7AP5CL",
-   "part_type": "C",
-   "part_type_en": "Used",
-   "part_type_ar": "مستعمل",
-   "brand": "",
-   "country_of_origin": "",
-   "used_condition": "fair",
-   "used_condition_en": "Fair",
-   "used_condition_ar": "متوسطة",
-   "retail_price_aed": 1500.0
+   "local_delivery": {
+    "supplier_emirate": "dubai",
+    "supplier_emirate_en": "Dubai",
+    "supplier_emirate_ar": "دبي",
+    "weight_kg": 65.0,
+    "dimensions_cm": [
+     80.0,
+     60.0,
+     55.0
+    ],
+    "volumetric_kg": 52.8,
+    "chargeable_kg": 65.0,
+    "admin_verified": false,
+    "is_sample": true
+   }
   },
   {
    "part_number": "SB-DR-330",
@@ -241,8 +350,12 @@
    "year_from": 1998,
    "year_to": 2007,
    "category": "body",
+   "part_type": "C",
+   "brand": "",
+   "country_of_origin": "",
+   "serial_or_stamped_code": "",
    "condition": "used",
-   "grade": "excellent",
+   "grade": "A",
    "price_aed": 900.0,
    "photo_urls": [
     "/assets/img/sample-photo-4.svg",
@@ -250,20 +363,146 @@
    ],
    "notes": "SAMPLE - older vehicle chassis format; small dent near handle (example notes)",
    "is_sample": true,
+   "trade_channels": [
+    "local_uae",
+    "export"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
+   "used_condition_en": "Excellent",
+   "used_condition_ar": "ممتازة",
    "id": "b90c572d690f",
+   "retail_price_aed": 900.0,
+   "stock_qty": 1,
    "in_stock": true,
    "supplier_ref": "S-60DE9EAF",
    "chassis_display": "HDJ100-0123••••••",
    "chassis_prefix": "HDJ100-0123",
+   "local_delivery": {
+    "supplier_emirate": "ras_al_khaimah",
+    "supplier_emirate_en": "Ras Al Khaimah",
+    "supplier_emirate_ar": "رأس الخيمة",
+    "weight_kg": 18.0,
+    "dimensions_cm": [
+     120.0,
+     90.0,
+     20.0
+    ],
+    "volumetric_kg": 43.2,
+    "chargeable_kg": 43.2,
+    "admin_verified": false,
+    "is_sample": true
+   }
+  },
+  {
+   "part_number": "SC-WP-1001",
+   "name_en": "Water pump (SAMPLE - import)",
+   "name_ar": "طرمبة ماء (عيّنة - استيراد)",
+   "make": "Toyota",
+   "model": "Land Cruiser",
+   "year_from": 2016,
+   "year_to": 2021,
+   "category": "cooling",
+   "part_type": "A",
+   "brand": "Sample OEM Brand",
+   "country_of_origin": "Japan",
+   "serial_or_stamped_code": "SAMPLE-STAMP-WP1001",
+   "condition": "new",
+   "grade": "",
+   "price_aed": 540.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-3.svg",
+    "/assets/img/sample-photo-4.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (import channel)",
+   "is_sample": true,
+   "trade_channels": [
+    "import"
+   ],
+   "supplier_zone_type": "international_import",
+   "part_type_en": "Genuine / OEM",
+   "part_type_ar": "أصلي وكالة",
+   "id": "b91a77a078c4",
+   "retail_price_aed": 540.0,
+   "stock_qty": 6,
+   "in_stock": true,
+   "supplier_ref": "S-7437997A",
+   "chassis_display": "",
+   "chassis_prefix": ""
+  },
+  {
+   "part_number": "SC-TS-1002",
+   "name_en": "Tie rod end set (SAMPLE - import)",
+   "name_ar": "طقم أذرعة دركسون (عيّنة - استيراد)",
+   "make": "Nissan",
+   "model": "Patrol",
+   "year_from": 2010,
+   "year_to": 2020,
+   "category": "suspension",
+   "part_type": "B",
+   "brand": "Sample Aftermarket Brand",
+   "country_of_origin": "Germany",
+   "serial_or_stamped_code": "",
+   "condition": "new",
+   "grade": "",
+   "price_aed": 180.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-5.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (import channel)",
+   "is_sample": true,
+   "trade_channels": [
+    "import"
+   ],
+   "supplier_zone_type": "international_import",
+   "part_type_en": "Commercial Aftermarket",
+   "part_type_ar": "بديل تجاري قانوني",
+   "id": "8c2aaf9ce2a2",
+   "retail_price_aed": 180.0,
+   "stock_qty": 15,
+   "in_stock": true,
+   "supplier_ref": "S-7437997A",
+   "chassis_display": "",
+   "chassis_prefix": ""
+  },
+  {
+   "part_number": "SC-ST-2003",
+   "name_en": "Starter motor (SAMPLE - import)",
+   "name_ar": "سلف (عيّنة - استيراد)",
+   "make": "Mitsubishi",
+   "model": "Pajero",
+   "year_from": 2008,
+   "year_to": 2015,
+   "category": "electrical",
    "part_type": "C",
-   "part_type_en": "Used",
-   "part_type_ar": "مستعمل",
    "brand": "",
    "country_of_origin": "",
-   "used_condition": "excellent",
+   "serial_or_stamped_code": "SAMPLE-SN-ST2003",
+   "condition": "used",
+   "grade": "A",
+   "price_aed": 420.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-6.svg",
+    "/assets/img/sample-photo-7.svg"
+   ],
+   "notes": "SAMPLE - bench tested; light housing wear (example notes, import channel)",
+   "is_sample": true,
+   "trade_channels": [
+    "import"
+   ],
+   "supplier_zone_type": "international_import",
+   "part_type_en": "Used",
+   "part_type_ar": "مستعمل",
    "used_condition_en": "Excellent",
    "used_condition_ar": "ممتازة",
-   "retail_price_aed": 900.0
+   "id": "5037ade0ec0d",
+   "retail_price_aed": 420.0,
+   "stock_qty": 1,
+   "in_stock": true,
+   "supplier_ref": "S-7437997A",
+   "chassis_display": "JMYLRV97W8J••••••",
+   "chassis_prefix": "JMYLRV97W8J"
   }
  ]
 }

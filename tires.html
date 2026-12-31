@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="title-en" content="Tires — Partklo (dev preview)">
+<meta name="title-ar" content="الإطارات — Partklo (نسخة تطوير)">
+<title>الإطارات — Partklo (نسخة تطوير)</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js"></script>
+<script src="assets/js/channels.js"></script>
+</head>
+<body data-page="tires">
+<main id="main">
+
+<section class="page-head" style="padding-bottom:16px"><div class="wrap">
+<span class="eyebrow"><span class="t-en" lang="en">Sample data — pre-launch</span><span class="t-ar" lang="ar">بيانات تجريبية للتوضيح فقط — قبل الإطلاق</span></span>
+<h1 id="tr-title"><span class="t-en" lang="en">New tires <em>from the UAE</em></span><span class="t-ar" lang="ar">إطارات جديدة <em>من دولة الإمارات</em></span></h1>
+<p><span class="t-en" lang="en">Partklo is preparing a separate section for <strong>new tires only</strong> from UAE suppliers, for cars (passenger), SUV / 4x4, motorcycles, trucks &amp; vans, and heavy equipment. Search by tire size (width / aspect / rim, e.g. 265/65 R17), vehicle type, brand, and DOT manufacturing date. No chassis-number (VIN) decoding is used for tires.</span><span class="t-ar" lang="ar">تجهّز Partklo قسماً مستقلاً <strong>للإطارات الجديدة فقط</strong> من مورّدين في الإمارات، للسيارات والدفع الرباعي والدراجات النارية والشاحنات والفانات والمعدات الثقيلة. ابحث بمقاس الإطار (العرض / الارتفاع / مقاس الجنط، مثال: 265/65 R17) ونوع المركبة والماركة وتاريخ الصنع DOT. لا يُستخدم فك رقم الشاصي (VIN) للإطارات.</span></p>
+<div class="notice tire-ban-notice" id="tire-ban-notice" style="margin-top:12px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div><p><span class="t-en" lang="en"><strong>New tires only:</strong> used tires are not listed in this section, for road safety and compliance reasons. Counterfeit or fake-branded tires are strictly prohibited.</span><span class="t-ar" lang="ar"><strong>إطارات جديدة فقط:</strong> لا تُعرض الإطارات المستعملة في هذا القسم، لاعتبارات السلامة المرورية والمطابقة. ويُمنع منعاً باتاً عرض الإطارات المقلّدة أو التي تحمل علامة تجارية مزيفة.</span></p></div></div>
+<p class="faint" style="font-size:14px"><span class="t-en" lang="en">All tires below are sample data to preview the design. They are not real stock, and ordering and payments are not live.</span><span class="t-ar" lang="ar">كل الإطارات المعروضة هنا بيانات تجريبية لمعاينة التصميم، وليست مخزوناً حقيقياً، والطلب والدفع غير مفعّلين.</span></p>
+</div></section>
+
+<div class="wrap"><nav class="tire-sections" id="tr-sections" role="tablist" aria-label="أقسام الإطارات / Tire subsections"></nav><p class="muted tire-section-intro" id="tr-section-intro" hidden></p></div>
+
+<div class="wrap" id="tr-detail-wrap" hidden style="padding-bottom:24px"><div id="tr-detail"></div></div>
+
+<div class="wrap channel-switch-host" id="channel-switcher"></div>
+<div class="wrap cat-layout" style="padding-bottom:40px">
+<form class="filters" id="tr-filters" role="search" aria-label="Tire filters / فلاتر الإطارات">
+<div class="field"><label for="tr-size"><span class="t-en" lang="en">Tire size</span><span class="t-ar" lang="ar">مقاس الإطار</span></label><input id="tr-size" type="text" class="mono ltr" list="tr-size-list" autocomplete="off" spellcheck="false" data-ph-en="e.g. 265/65 R17" data-ph-ar="مثال: 265/65 R17" placeholder="مثال: 265/65 R17"><datalist id="tr-size-list"></datalist><div id="tr-size-msg" style="font-size:12.5px"></div></div>
+<div class="tr-size-grid">
+<div class="field"><label for="tr-width"><span class="t-en" lang="en">Width</span><span class="t-ar" lang="ar">العرض</span></label><select id="tr-width"><option value="">—</option></select></div>
+<div class="field"><label for="tr-aspect"><span class="t-en" lang="en">Aspect</span><span class="t-ar" lang="ar">الارتفاع</span></label><select id="tr-aspect"><option value="">—</option></select></div>
+<div class="field"><label for="tr-rim"><span class="t-en" lang="en">Rim</span><span class="t-ar" lang="ar">الجنط</span></label><select id="tr-rim"><option value="">—</option></select></div>
+</div>
+<div class="field" id="tr-vtype-field"><label for="tr-vtype"><span class="t-en" lang="en">Vehicle type</span><span class="t-ar" lang="ar">نوع المركبة</span></label><select id="tr-vtype"><option value="">—</option></select></div>
+<div class="field"><label for="tr-brand"><span class="t-en" lang="en">Brand</span><span class="t-ar" lang="ar">العلامة التجارية</span></label><select id="tr-brand"><option value="">—</option></select></div>
+<div class="field"><label for="tr-dot-year"><span class="t-en" lang="en">DOT manufacturing year</span><span class="t-ar" lang="ar">سنة الصنع DOT</span></label><select id="tr-dot-year"><option value="">—</option></select></div>
+<div class="field"><label for="tr-part-type"><span class="t-en" lang="en">Tire type (A / B — new only)</span><span class="t-ar" lang="ar">نوع الإطار (A / B — جديد فقط)</span></label><select id="tr-part-type"><option value="">—</option><option value="A">A — New, global / OEM brand · جديد، ماركة عالمية / أصلية</option><option value="B">B — New, legal commercial brand · جديد، ماركة تجارية قانونية</option></select></div>
+<div class="field" id="tr-position-field" hidden><label for="tr-position"><span class="t-en" lang="en">Tire position (front / rear)</span><span class="t-ar" lang="ar">موقع الإطار (أمامي / خلفي)</span></label><select id="tr-position"><option value="">—</option><option value="front">Front · أمامي</option><option value="rear">Rear · خلفي</option></select></div>
+<div class="field" id="tr-axle-field" hidden><label for="tr-axle"><span class="t-en" lang="en">Axle position</span><span class="t-ar" lang="ar">موضع المحور</span></label><select id="tr-axle"><option value="">—</option><option value="steer">Steer · توجيه</option><option value="drive">Drive · دفع</option><option value="trailer">Trailer · مقطورة</option><option value="all_position">All position · شامل</option></select></div>
+<div class="field" id="tr-ply-field" hidden><label for="tr-ply"><span class="t-en" lang="en">Ply (PR)</span><span class="t-ar" lang="ar">تصنيف الطبقات</span></label><select id="tr-ply"><option value="">—</option></select></div>
+<button type="button" class="btn btn-ghost btn-sm" id="tr-reset" style="width:100%"><span class="t-en" lang="en">Reset filters</span><span class="t-ar" lang="ar">مسح الفلاتر</span></button>
+<p class="faint" style="font-size:12.5px;margin:14px 0 0"><span class="t-en" lang="en">Please confirm the tire size and the DOT manufacturing date with Partklo before ordering.</span><span class="t-ar" lang="ar">يرجى التأكد من مقاس الإطار وتاريخ الصنع DOT مع Partklo قبل الطلب.</span></p>
+</form>
+<div><div class="chips" id="tr-chips"></div><div class="result-bar"><span id="tr-count" role="status"></span></div><div id="tr-withheld" class="faint" style="font-size:12.5px" hidden></div><div data-wholesale-banner></div><div class="cards" id="tr-results"></div></div>
+</div>
+
+<section class="block alt"><div class="wrap grid g3">
+<div class="panel"><h3><span class="t-en" lang="en">New tires only: A / B</span><span class="t-ar" lang="ar">إطارات جديدة فقط: A / B</span></h3><p class="muted" style="margin:0"><span class="t-en" lang="en">A · New, global / OEM brand, and B · New, legal commercial brand. Used tires (C) are not accepted in the Tires section.</span><span class="t-ar" lang="ar">A · جديد بماركة عالمية / أصلية، وB · جديد بماركة تجارية قانونية. الإطارات المستعملة (C) غير مقبولة في قسم الإطارات.</span></p></div>
+<div class="panel"><h3><span class="t-en" lang="en">DOT manufacturing date</span><span class="t-ar" lang="ar">تاريخ الصنع DOT</span></h3><p class="muted" style="margin:0"><span class="t-en" lang="en">Every tire shows its DOT manufacturing date (week and year), plus the brand and country of origin, with at least 1 photo.</span><span class="t-ar" lang="ar">كل إطار يعرض تاريخ صنعه DOT (الأسبوع والسنة)، مع العلامة التجارية وبلد الصنع، وصورة واحدة على الأقل.</span></p></div>
+<div class="panel"><h3><span class="t-en" lang="en">Supplier privacy</span><span class="t-ar" lang="ar">خصوصية المورّد</span></h3><p class="muted" style="margin:0"><span class="t-en" lang="en">Supplier names are not shown to buyers; tires are shown with the label “Supplier from the UAE” or, for imports, “International supplier”.</span><span class="t-ar" lang="ar">أسماء المورّدين لا تظهر للمشترين؛ وتُعرض الإطارات بعبارة «مورّد من دولة الإمارات»، أو «مورّد دولي» للإطارات المستوردة.</span></p></div>
+</div></section>
+</main>
+<script src="assets/js/tires.js"></script>
+<script src="assets/js/preview-wholesale-note.js"></script>
+</body>
+</html>

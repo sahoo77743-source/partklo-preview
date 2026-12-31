@@ -255,56 +255,394 @@ html[dir=rtl] .toast{transform:translateX(50%)}
 @media (min-width:901px){body[data-page=cart] .wa-fab,body[data-page=checkout] .wa-fab{inset-inline-end:auto;inset-inline-start:16px}}
 @media (max-width:900px){.wa-fab-raised{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 
-/* Wave 1: audiences, search tabs, mobile filters, sticky part bar, wholesale, a11y */
+/* Phase 1 Visual Diagram & Pre-Payment Confirmation */
+.badge-suggest{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.45);color:#1d4ed8}
+.vd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+.vd-card{background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:16px;padding:16px;margin-bottom:18px}
+.vd-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.vd-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vd-title-row h3{margin:0;font-size:17px}
+.vd-sub{margin:6px 0 0;font-size:13px}
+.vd-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.vd-tab{border:1px solid var(--line,#cbd5e1);background:transparent;color:inherit;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+.vd-tab.is-active{background:var(--ink,#0f172a);color:#fff;border-color:var(--ink,#0f172a)}
+.vd-stage{background:#f8fafc;border:1px solid var(--line,#e2e8f0);border-radius:12px;padding:10px;overflow:hidden}
+.vd-svg{display:block;width:100%;height:auto;max-height:240px}
+.vd-zone{cursor:pointer;outline:none}
+.vd-hit{fill:rgba(37,99,235,.14);stroke:#2563eb;stroke-width:1.8;transition:fill .15s,stroke-width .15s}
+.vd-zone:hover .vd-hit,.vd-zone:focus .vd-hit{fill:rgba(37,99,235,.32);stroke-width:2.5}
+.vd-zone.is-active .vd-hit{fill:rgba(232,163,61,.45);stroke:#b45309;stroke-width:2.8}
+.vd-lbl{font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle;pointer-events:none}
+.vd-dir{font-size:11px;font-weight:700;fill:#64748b;letter-spacing:.06em}
+.vd-zlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.vd-zbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#cbd5e1);background:var(--surface,#fff);color:inherit;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer}
+.vd-zbtn small{background:rgba(15,23,42,.08);padding:1px 6px;border-radius:999px;font-size:11px}
+.vd-zbtn.is-active{background:#fef3c7;border-color:#d97706;color:#92400e}
+.vd-detail{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--line,#e2e8f0)}
+.vd-detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px}
+.vd-detail-head h4{margin:0 0 4px;font-size:15px}
+.vd-detail-head p{margin:0;font-size:13px}
+.vd-subparts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.vd-sp{background:#fff;border:1px solid var(--line,#cbd5e1);border-radius:8px;padding:4px 9px;font-size:12.5px}
+.vd-detail-foot{margin:0;font-size:12.5px;color:#475569}
+.vd-snippet{margin-top:12px;background:#f8fafc;border:1px solid var(--line,#e2e8f0);border-radius:12px;padding:10px}
+.vd-snippet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;margin-bottom:6px;flex-wrap:wrap}
+.vd-snippet .vd-svg{max-height:150px}
+
+.op-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.op-panel{background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);border-radius:16px;padding:18px;margin-bottom:18px}
+.op-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.op-head h2{margin:0;font-size:19px}
+.op-part-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.op-thumb{width:110px;height:110px;object-fit:cover;border-radius:12px;border:1px solid var(--line,#e2e8f0);background:#f8fafc}
+.op-fieldset{border:1px solid var(--line,#e2e8f0);border-radius:12px;padding:12px;margin:14px 0}
+.op-fieldset legend{font-weight:700;font-size:13.5px;padding:0 6px}
+.op-radio{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;font-size:13.5px}
+.op-radio span{display:flex;flex-direction:column;gap:2px}
+.op-consent{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding:10px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;font-size:13px;cursor:pointer}
+.op-summary{border-top:1px solid var(--line,#e2e8f0);padding-top:10px;margin-top:12px}
+.op-email-visual{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;margin:12px 0}
+.op-email-photo img{width:100%;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line,#e2e8f0)}
+.op-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.op-meta-grid>div{background:#f8fafc;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.op-meta-grid span{font-size:11.5px;color:#64748b}
+.op-meta-grid b{font-size:13px;overflow-wrap:anywhere}
+.op-copy{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:12px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-x:auto;margin:12px 0}
+.op-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.op-ok{border-color:#16a34a;background:#f0fdf4}
+.op-gate{border-color:#d97706;background:#fffbeb}
+@media (max-width:860px){.op-grid,.op-email-visual{grid-template-columns:1fr}}
+
+/* Item 14: part number + serial / stamped code beside the part photo */
+.part-codes{margin-top:10px;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:8px 10px;font-size:13px;display:grid;gap:4px;max-width:100%}
+.part-code-row{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:baseline}
+.part-code-row span{opacity:.75}
+.part-code-row b{overflow-wrap:anywhere}
+.part-code-note{font-size:11.5px}
+.op-thumb-col{display:flex;flex-direction:column;gap:6px;width:200px;max-width:100%}
+.op-thumb-col .op-thumb{width:100%;height:150px}
+.codes-beside-photo{margin-top:0}
+
+/* Heavy equipment section + home search tabs (decisions_log item 16). DEVELOPMENT ONLY. */
+.search-tabs{display:inline-flex;gap:4px;margin-top:var(--s6);padding:4px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:999px;max-width:100%}
+.search-tab{font:inherit;font-weight:800;font-size:14.5px;border:0;background:transparent;color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap}
+.search-tab:hover{color:var(--text)}
+.search-tab[aria-selected=true]{background:var(--accent);color:#16110a}
+.search-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#panel-cars .hero-search{margin-top:var(--s3)}
+#panel-heavy .heavy-home-form{margin-top:var(--s3)}
+#panel-heavy .field input,#panel-heavy .field select{width:100%}
+[hidden]{display:none!important}
+@media (max-width:520px){.search-tabs{display:flex;width:100%}.search-tab{flex:1;padding:9px 10px;font-size:14px}.hh-grid{grid-template-columns:1fr}}
+
+/* Tires section + 3rd home search tab (decisions_log item 17). DEVELOPMENT ONLY. */
+#panel-tires .tires-home-form{margin-top:var(--s3)}
+#panel-tires .field input,#panel-tires .field select{width:100%}
+.tr-size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.tr-size-grid .field{margin-bottom:0;min-width:0}
+.tr-size-grid select{width:100%;min-width:0}
+.tire-size{font-weight:800;font-size:18px;margin:4px 0 6px;letter-spacing:.02em}
+.tire-ban-notice p{margin:0}
+@media (max-width:520px){.search-tab{padding:9px 6px;font-size:13.5px}.th-grid{grid-template-columns:1fr}}
+
+/* Tire subsections: All tires | Motorcycle tires | Truck tires (item 17 update, 19 Dec 2026). DEVELOPMENT ONLY. */
+.tire-sections{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:4px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;max-width:100%}
+.tire-section-tab{font-weight:800;font-size:14.5px;color:var(--muted);padding:9px 16px;border-radius:10px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:4px}
+.tire-section-tab[aria-selected=true]{background:var(--accent);color:#16110a}
+.tire-section-tab[aria-selected=true] .faint{color:#16110a}
+.tire-section-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tire-section-intro{margin:0 0 16px;font-size:14.5px}
+.badge-pos{border:1px solid var(--line-2)}
+.tire-sub-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s3)}
+.tire-sub-links .chip{text-decoration:none}
+#panel-tires .field select:disabled{opacity:.6}
+@media (max-width:520px){.tire-section-tab{flex:1 1 auto;justify-content:center;padding:9px 10px;font-size:13.5px}}
+
+/* ---------- Trade channels (decisions_log item 18) ---------- */
+.channel-switch-host { margin: 14px 0 6px; }
+.channel-switch { border: 1px solid #3A4150; border-radius: 14px; padding: 12px; background: rgba(255,255,255,.02); }
+.channel-switch-title { font-weight: 700; margin-bottom: 8px; }
+.channel-switch-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.channel-opt { display: flex; flex-direction: column; gap: 4px; text-align: start; padding: 10px 12px; border: 1px solid #3A4150; border-radius: 12px; background: transparent; color: inherit; text-decoration: none; cursor: pointer; font: inherit; min-width: 0; }
+.channel-opt[aria-current="true"], .channel-opt[aria-pressed="true"] { border-color: #E8A33D; box-shadow: inset 0 0 0 1px #E8A33D; }
+.channel-name { font-weight: 700; }
+.channel-count { display: inline-block; align-self: flex-start; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(232,163,61,.18); }
+.channel-desc { font-size: 12.5px; opacity: .8; line-height: 1.45; }
+.badge-channel { border: 1px solid #E8A33D; }
+.channel-line { margin: 0 0 10px; }
+.channel-blocked { text-align: start; }
+.co-channel { margin-bottom: 16px; }
+@media (max-width: 720px) { .channel-switch-opts { grid-template-columns: 1fr; } }
+
+
+/* ---------- UX Upgrade: Search, Part Detail, Lightbox, How It Works, Supplier Portal, Mobile-First ---------- */
+/* Search UX enhancements */
+.vin-input-wrap { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; }
+.vin-input-wrap input { padding-inline-end: 68px; }
+.vin-counter { position: absolute; inset-inline-end: 34px; font-size: 11.5px; color: var(--faint); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; pointer-events: none; }
+.vin-counter.ok { color: var(--ok); }
+.vin-counter.err { color: var(--err); }
+.vin-clear { position: absolute; inset-inline-end: 6px; background: transparent; border: 0; color: var(--muted); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; font-size: 16px; line-height: 1; }
+.vin-clear:hover { background: var(--line); color: var(--text); }
+.vin-clear[hidden] { display: none; }
+.vin-older-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.vin-older-row input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.vin-preview-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: var(--used-bg); border: 1px solid var(--used-line); color: var(--used-text); }
+.vin-samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.vin-sample-lbl { font-size: 12px; color: var(--faint); }
+.vin-sample-chip { background: var(--bg-2); border: 1px solid var(--line-2); color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; min-height: 30px; transition: border-color .15s, color .15s; }
+.vin-sample-chip:hover { border-color: var(--accent); color: var(--text); }
+.vs-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.vs-match-pill { font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(232,163,61,.35); padding: 4px 12px; border-radius: 999px; }
+.sort-wrap { display: inline-flex; align-items: center; gap: 8px; }
+.sort-wrap label { font-size: 13px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.sort-wrap select { width: auto; min-width: 175px; min-height: 38px; padding: 6px 34px 6px 12px; font-size: 13.5px; }
+html[dir=rtl] .sort-wrap select { padding: 6px 12px 6px 34px; }
+
+/* Part Detail Gallery + Lightbox + Prominent Used Condition + Alternatives */
+.gallery-main { position: relative; cursor: zoom-in; }
+.gallery-counter { position: absolute; bottom: 12px; inset-inline-end: 12px; background: rgba(15,17,21,.82); border: 1px solid var(--line-2); color: var(--text); font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
+.gallery-zoom-hint { position: absolute; bottom: 12px; inset-inline-start: 12px; background: rgba(15,17,21,.82); border: 1px solid var(--line-2); color: var(--muted); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 5px; }
+.pk-lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(8,10,14,.92); backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+.pk-lightbox[hidden] { display: none; }
+.pk-lb-stage { position: relative; max-width: 960px; width: 100%; max-height: 78vh; display: grid; place-items: center; }
+.pk-lb-stage img { max-width: 100%; max-height: 76vh; border-radius: var(--r); border: 1px solid var(--line-2); background: #151820; object-fit: contain; }
+.pk-lb-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 960px; margin-bottom: 12px; gap: 12px; }
+.pk-lb-nav { display: flex; gap: 10px; margin-top: 14px; }
+.cond-box-prominent { border: 2px solid var(--used-line); background: linear-gradient(180deg,rgba(18,63,61,.7),rgba(18,63,61,.32)); border-radius: var(--r); padding: var(--s5); margin: var(--s4) 0; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.cond-box-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.cond-box-prominent h3 { color: var(--used-text); font-size: 17px; margin: 0; }
+.cond-word-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; background: var(--used-bg); border: 1px solid var(--used-line); color: #fff; }
+.cond-donor-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-radius: var(--r-sm); background: rgba(15,17,21,.45); border: 1px solid rgba(46,143,136,.45); margin: 10px 0; font-size: 13.5px; }
+.alt-section { padding: var(--s6) 0 var(--s8); border-top: 1px solid var(--line); }
+.alt-diff { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 4px; }
+.alt-diff.lower { background: rgba(127,209,161,.14); color: var(--ok); }
+.alt-diff.higher { background: rgba(232,163,61,.14); color: var(--accent); }
+.alt-diff.same { background: var(--bg-2); color: var(--muted); }
+
+/* Sticky mobile action bar on part.html */
+.part-sticky-bar { display: none; }
+@media (max-width: 768px) {
+  body[data-page="part"] { padding-bottom: 84px; }
+  body[data-page="part"] .wa-fab { bottom: 92px; }
+  .part-sticky-bar { display: flex; position: fixed; bottom: 0; inset-inline: 0; z-index: 45; background: rgba(15,17,21,.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line-2); padding: 10px 14px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 -8px 24px rgba(0,0,0,.45); }
+  .part-sticky-price { font-weight: 800; font-size: 17px; color: var(--text); white-space: nowrap; }
+  .part-sticky-actions { display: flex; gap: 8px; flex: 1; justify-content: flex-end; }
+  .part-sticky-actions .btn { min-height: 44px; padding: 8px 12px; font-size: 13px; }
+}
+
+/* How it works & Trust Pillars */
+.abc-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s5); display: flex; flex-direction: column; gap: 10px; }
+.abc-card.is-a { border-top: 3px solid var(--accent); }
+.abc-card.is-b { border-top: 3px solid var(--new-line); }
+.abc-card.is-c { border-top: 3px solid var(--used-line); }
+.abc-letter { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 19px; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--accent); }
+.abc-card.is-c .abc-letter { color: var(--used-text); border-color: var(--used-line); background: var(--used-bg); }
+.trust-pillar { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s5); }
+.trust-pillar h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+/* Supplier Portal Preview */
+.lock-banner { border: 2px solid var(--warn-line); background: linear-gradient(135deg, rgba(42,33,18,.95), rgba(28,22,13,.95)); border-radius: var(--r); padding: var(--s5); margin-bottom: var(--s5); display: flex; gap: var(--s4); align-items: flex-start; }
+.lock-banner .lock-ic { width: 44px; height: 44px; border-radius: 12px; background: rgba(232,163,61,.16); color: var(--accent); display: grid; place-items: center; flex: none; }
+.sp-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: var(--s5); border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.sp-tab { background: var(--bg-2); border: 1px solid var(--line-2); color: var(--muted); padding: 10px 16px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 44px; transition: background .15s, color .15s, border-color .15s; }
+.sp-tab[aria-selected="true"] { background: var(--accent); color: #16110a; border-color: var(--accent); }
+.sp-panel[hidden] { display: none; }
+.sp-locked-form input, .sp-locked-form select, .sp-locked-form textarea { opacity: .72; cursor: not-allowed; }
+.codematch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin: var(--s4) 0; }
+@media (max-width: 720px) { .codematch-grid { grid-template-columns: 1fr; } }
+.codematch-step { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--r); padding: var(--s4); text-align: center; }
+.codematch-step .mono { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 13.5px; }
+.dryrun-row { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; background: var(--bg-2); margin-bottom: 10px; }
+.dryrun-row.pass { border-inline-start: 4px solid var(--ok); }
+.dryrun-row.fail { border-inline-start: 4px solid var(--err); }
+.dryrun-issues { margin: 6px 0 0; padding-inline-start: 18px; color: var(--err); font-size: 13.5px; }
+
+/* Mobile Collapsible Filter Drawer & Mobile-First Polish (360px & 390px) */
+.mobile-filter-toggle { display: none; }
+@media (max-width: 960px) {
+  .mobile-filter-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; background: var(--card); border: 1px solid var(--line-2); color: var(--text); border-radius: var(--r); padding: 12px 16px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; min-height: 48px; margin-bottom: 12px; }
+  .mobile-filter-toggle .mft-lbl { display: inline-flex; align-items: center; gap: 8px; }
+  .mobile-filter-toggle .mft-badge { background: var(--accent); color: #16110a; border-radius: 999px; font-size: 12px; padding: 1px 8px; font-weight: 800; }
+  .mobile-filter-toggle .mft-chev { font-size: 16px; color: var(--accent); }
+  form.filters.is-mobile-collapsed { display: none; }
+}
+@media (max-width: 768px) {
+  .btn, .btn-sm, .chip, .search-tab, .tire-section-tab, .sp-tab, .vin-sample-chip { min-height: 44px; }
+  .search-tabs, .tire-sections, .sp-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .search-tabs::-webkit-scrollbar, .tire-sections::-webkit-scrollbar, .sp-tabs::-webkit-scrollbar { display: none; }
+  .search-tab, .sp-tab { flex: 0 0 auto; white-space: nowrap; }
+  .cards { grid-template-columns: 1fr; gap: 16px; }
+  .card-media { aspect-ratio: 16/10; }
+  .card-body { padding: 14px; }
+  .card-foot { flex-wrap: wrap; gap: 10px; }
+  .spec th { width: 44%; font-size: 13.5px; }
+  .spec td { font-size: 13.5px; word-break: break-word; }
+  .wrap { padding: 0 14px; }
+  .page-head { padding: 28px 0 16px; }
+  .lock-banner { flex-direction: column; gap: 12px; padding: 16px; }
+  .vd-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .sort-wrap { width: 100%; justify-content: space-between; }
+  .sort-wrap select { flex: 1; min-width: 0; }
+  .result-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+@media (max-width: 400px) {
+  .wrap { padding: 0 12px; }
+  .head-bar { gap: 8px; }
+  .brand svg { width: 32px; height: 32px; }
+  .brand .name { font-size: 18px; }
+  .hero-search { border-radius: 14px; flex-direction: column; padding: 8px; }
+  .hero-search .btn { width: 100%; }
+  .thumbs { gap: 8px; }
+  .part-sticky-bar { padding: 8px 10px; }
+  .part-sticky-price { font-size: 15px; }
+  .part-sticky-actions .btn { padding: 8px 10px; font-size: 12.5px; }
+}
+
+/* PW-18: audience entries, home search-mode tabs, wholesale (workshop-only), supplier sign-up, a11y */
 .audience{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
 .aud-card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--text);text-decoration:none!important;min-height:44px}
 .aud-card:hover{border-color:var(--accent)}
 .aud-card strong{font-size:16px}
-.search-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
-.search-tab{font:inherit;font-weight:700;border:1px solid var(--line-2);background:var(--bg-2);color:var(--muted);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
-.search-tab[aria-selected=true]{background:var(--accent);color:#16110a;border-color:var(--accent)}
-.mobile-filter-toggle{display:none;width:100%;margin-bottom:12px;min-height:44px}
-.result-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:8px 0 12px}
-.price-toggle{display:flex;gap:8px;flex-wrap:wrap}
-.sort-label{font-size:13px;font-weight:700;color:var(--muted)}
-.wholesale-box{margin-top:8px;font-size:13px;font-weight:400;line-height:1.6}
+.mode-tabs{margin-top:14px}
+.wholesale-box{margin-top:8px;font-size:13px}
+.wholesale-note{font-size:13px}
+.tier-table{width:100%;border-collapse:collapse;margin-top:6px}
+.tier-table th,.tier-table td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;font-weight:600}
 .sales-mode{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0 16px}
 .sales-mode legend{font-weight:700;padding:0 6px}
-.part-sticky-bar{display:none}
-.lang button,.menu-btn,.cart-link,.chip,.nav a{min-height:44px}
-.lang button{min-width:44px}
-.site-foot a{display:inline-flex;align-items:center;min-height:44px}
-.wa-fab{background:#0B6B38;color:#fff}
-.wa-fab:hover{background:#08552C;color:#fff}
-input[type=date]{background:var(--bg-2);border:1px solid var(--line-2);color:var(--text);border-radius:10px;padding:11px 14px;font:inherit;width:100%;min-height:44px}
-@media (max-width:960px){
-  .audience{grid-template-columns:1fr 1fr}
-  .mobile-filter-toggle{display:inline-flex;align-items:center;justify-content:center}
-  .filters{display:none}
-  .filters.filters-open{display:block}
-}
-@media (max-width:520px){.audience{grid-template-columns:1fr}}
-@media (max-width:900px){
-  .part-sticky-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(15,17,21,.96);border-top:1px solid var(--line)}
-  body[data-page=part]{padding-bottom:84px}
-  body[data-page=part] .wa-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-}
-@media (max-width:420px){
-  .head-bar{gap:8px}
-  .head-tools{gap:6px}
-  .brand{gap:6px}
-  .brand svg{width:32px;height:32px}
-  .brand .name{font-size:18px}
-  .cart-link{padding:7px 10px}
-  .menu-btn{padding:8px 10px}
-}
-.btn-sm{min-height:44px}
-.card-title a{display:inline-flex;align-items:center;min-height:44px}
-.brand{min-height:44px}
-main a{display:inline-flex;align-items:center;min-height:44px}
-.sales-mode .check,.older-check{min-height:44px;align-items:center}
-.sales-mode input[type=radio],.older-check input[type=checkbox],label.check input{width:22px;height:22px}
-
 .supplier-message{display:block;box-sizing:border-box;width:100%;min-height:220px;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit;resize:vertical;overflow-wrap:anywhere}
-#su-prepared[hidden]{display:none}
 #supplier-signup .btn{max-width:100%;white-space:normal;text-align:center}
+input[type=date]{background:var(--bg-2);border:1px solid var(--line-2);color:var(--text);border-radius:10px;padding:11px 14px;font:inherit;width:100%;min-height:44px}
+.wa-fab{background:#0B6B38}
+.wa-fab:hover{background:#08552C}
+.lang button,.menu-btn,.cart-link,.nav a,.site-foot a,.brand{min-height:44px}
+.lang button{min-width:44px}
+.site-foot a{display:inline-flex;align-items:center}
+.sales-mode .check,.older-check,.vin-older-row{min-height:44px;align-items:center}
+.sales-mode input[type=radio]{width:22px;height:22px}
+@media (max-width:960px){.audience{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.audience{grid-template-columns:1fr}}
+/* PW-18 review (30 Dec 2026): mobile tap targets for inline links, card titles and diagram controls */
+@media (max-width: 768px) {
+  .wholesale-note a, .sec-head a, .card-title a, main p a:not(.btn), main li a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+  .vd-zbtn, .vd-tab { min-height: 44px; }
+  #f-sort { min-height: 44px; }
+}
+
+/* Part detail: WhatsApp inquiry (pre-launch; prepares a message only) */
+.detail-actions{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:start;align-items:start;gap:12px}
+.detail-actions > :first-child{grid-column:1 / -1;grid-row:1;justify-self:start;align-self:center}
+.detail-actions #add-detail{grid-column:1;grid-row:2;min-height:50px;padding:10px 24px;line-height:1.35}
+.part-inquiry{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;max-width:100%}
+.part-inquiry .btn-inquiry{min-height:50px;max-width:100%;padding:10px 20px;line-height:1.35;white-space:normal;text-align:center;background:rgba(127,209,161,.12);color:#A8E6C0;border-color:#3E8E64}
+.part-inquiry .btn-inquiry:hover{background:rgba(127,209,161,.22);color:#D4F5E0;border-color:var(--ok)}
+.part-inquiry .btn-inquiry:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.part-inquiry .btn-inquiry svg{flex:none}
+.part-inquiry-note{margin:0;font-size:13px;line-height:1.5;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.detail-actions #btn-order-preview{grid-column:1 / -1;grid-row:3;justify-self:start;max-width:100%;white-space:normal;text-align:center}
+@media (max-width:520px){
+  .detail-actions{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+  .detail-actions #add-detail{grid-column:1;grid-row:2;width:100%}
+  .part-inquiry{grid-column:1;grid-row:3;width:100%}
+  .part-inquiry .btn-inquiry{width:100%}
+  .detail-actions #btn-order-preview{grid-column:1;grid-row:4;justify-self:stretch;width:100%}
+}
+
+/* Smart chassis lookup and parts comparison */
+.chassis-panel{margin:20px auto;padding:20px;background:var(--card);border:1px solid var(--line-2);border-inline-start:4px solid var(--accent);border-radius:var(--r);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 28px;align-items:center}
+.chassis-panel h2,.chassis-home-title{font-size:22px;line-height:1.4;margin:0 0 8px;color:var(--text)}
+.chassis-panel p{margin:0;color:var(--muted);font-size:14px}
+.chassis-panel .field{margin:0;min-width:0}
+.chassis-panel .vin-input-wrap input,#mode-panel-chassis .vin-input-wrap input{min-height:50px;border-color:var(--accent)}
+.chassis-wrap{margin:20px auto}
+.chassis-wrap .chassis-panel{margin:0}
+.cat-layout{margin-top:16px}
+.chassis-summary{margin:0 0 16px;padding:14px 16px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--card)}
+.chassis-masked{margin:0 0 6px;overflow-wrap:anywhere}
+.chassis-disclaimer{display:block;color:var(--accent);font-weight:800;margin-top:6px}
+.chassis-condition{font-size:13px;font-weight:700;color:var(--text)}
+.home-chassis-results{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-2)}
+.home-chassis-results[hidden]{display:none}
+.home-chassis-results h2{font-size:20px;margin-bottom:12px}
+.vehicle-search.has-chassis-results{max-width:100%}
+.cat-main.chassis-active{display:flex;flex-direction:column;min-width:0}
+.cat-main.chassis-active>.chassis-results{display:contents}
+.cat-main.chassis-active>#vin-decode{order:0}
+.cat-main.chassis-active>#chips{order:1}
+.cat-main.chassis-active>.result-bar{order:2}
+.cat-main.chassis-active>[data-wholesale-banner]{order:3}
+.cat-main.chassis-active>#results{order:4}
+.cat-main.chassis-active>.vd-bar{order:5;margin-top:24px}
+.cat-main.chassis-active>#vd-panel{order:6}
+.compare-pick{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;color:var(--text);background:transparent;box-sizing:border-box;max-width:100%}
+.compare-pick:hover{border-color:var(--accent)}
+.compare-pick:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.compare-pick input{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none;cursor:pointer}
+.card .compare-pick{margin-top:auto}
+.compare-detail{margin:12px 0;display:flex}
+.compare-detail .compare-pick{margin:0;min-width:150px}
+.compare-bar{position:fixed;z-index:48;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:620px;margin-inline:auto;background:var(--card);border:1px solid var(--accent);border-radius:var(--r);box-shadow:0 10px 32px rgba(0,0,0,.55);padding:10px 14px;box-sizing:border-box}
+.compare-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.compare-count{font-weight:800;white-space:nowrap}
+.compare-bar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.compare-hint{font-size:13px;color:var(--muted)}
+.compare-limit{flex:0 0 100%;order:3;font-size:13px;color:var(--err)}
+body.has-compare-bar{padding-bottom:calc(var(--compare-h,76px) + 32px)}
+body.has-compare-bar .wa-fab{bottom:calc(var(--compare-h,76px) + 28px)}
+body.has-compare-bar .toast{bottom:calc(var(--compare-h,76px) + 90px)}
+.compare-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0}
+.compare-destination{max-width:360px}
+.compare-hidden{margin-bottom:16px}
+.compare-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--line-2);border-radius:var(--r);background:var(--card);-webkit-overflow-scrolling:touch}
+.compare-table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:start}
+.compare-table th,.compare-table td{padding:16px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;overflow-wrap:anywhere;font-weight:400}
+.compare-table thead th{font-weight:700;background:var(--bg-2)}
+.compare-table tbody th{color:var(--muted);font-weight:700;background:var(--bg-2)}
+.compare-table tr>*:first-child{width:160px;position:sticky;inset-inline-start:0;z-index:1}
+.compare-table tbody tr:last-child>*{border-bottom:0}
+.compare-photo{width:100%;height:150px;object-fit:contain;border-radius:var(--r-sm);background:var(--bg);margin-bottom:12px}
+.compare-number{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.compare-scroll-hint{display:none;font-size:13px}
+@media(max-width:768px){
+ .chassis-panel{grid-template-columns:minmax(0,1fr);padding:16px;margin:0;width:auto}
+ .compare-bar{inset-inline:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:8px 10px}
+ body[data-page=part] .compare-bar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ body[data-page=part].has-compare-bar{padding-bottom:calc(var(--compare-h,76px) + 100px)}
+ body[data-page=part].has-compare-bar .wa-fab{bottom:calc(var(--compare-h,76px) + 88px)}
+ body[data-page=part].has-compare-bar .toast{bottom:calc(var(--compare-h,76px) + 150px)}
+ .compare-scroll-hint{display:block}
+ .compare-table{min-width:500px}
+ .compare-table th,.compare-table td{padding:12px 10px;font-size:14px}
+ .compare-table tr>*:first-child{width:108px}
+ .compare-photo{height:100px}
+ .compare-bar .btn{padding:8px 12px;min-height:44px}
+}
+/* Fit the shared header on narrow phones while keeping 44px touch targets */
+@media (max-width:420px){
+ .head-bar{gap:4px;min-width:0}
+ .site-head .brand{gap:5px}
+ .site-head .head-tools{gap:4px;min-width:0}
+ .site-head .lang button{padding-inline:6px;min-width:44px}
+ .site-head .cart-link{padding:6px 8px;gap:3px;min-width:44px;justify-content:center}
+ .site-head .menu-btn{padding:6px 8px;min-width:44px;white-space:nowrap}
+}
+
+/* Tyre and heavy-equipment details reuse the part inquiry styles */
+.detail-actions.listing-inquiry{grid-template-columns:minmax(0,max-content);margin:16px 0}
+.detail-actions.listing-inquiry > .part-inquiry{grid-column:1;grid-row:1;justify-self:stretch}
+#supplier-signup-section{scroll-margin-top:100px}
+@media (max-width:520px){
+ .detail-actions.listing-inquiry{grid-template-columns:minmax(0,1fr)}
+}
+/* Keep supplier portal panels within narrow screens; its table scrolls inside its own container */
+body[data-page="supplier-portal"] .sp-panel .grid.g2 > *,
+body[data-page="supplier-portal"] .sp-panel > div[style*="display:grid"] > *,
+body[data-page="supplier-portal"] .sp-panel .panel {min-width:0}
+body[data-page="supplier-portal"] #sp-panel-onboard > div > div[style*="display:grid"] {grid-template-columns:minmax(0,1fr)}
+@media (max-width:620px){
+ body[data-page="supplier-portal"] .sp-panel .grid.g2 {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Final design pass (31 Dec 2026): quantity steppers meet the 44px touch target. */
+.qty button{width:44px;height:44px}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="title-en" content="Pre-Payment Confirmation Preview — Partklo (dev)">
+<meta name="title-ar" content="معاينة التأكيد قبل الدفع — Partklo (نسخة تطوير)">
+<title>معاينة التأكيد قبل الدفع — Partklo (نسخة تطوير)</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js"></script>
+<script src="assets/js/channels.js"></script>
+<script src="assets/js/local-delivery.js"></script>
+</head>
+<body data-page="order-preview">
+<main id="main">
+<section class="page-head" style="padding-bottom:16px">
+  <div class="wrap">
+    <span class="eyebrow"><span class="t-en" lang="en">Sample data — pre-launch</span><span class="t-ar" lang="ar">بيانات تجريبية للتوضيح فقط — قبل الإطلاق</span></span>
+    <h1><span class="t-en" lang="en">Mandatory Pre-Payment Confirmation (Dev Prototype)</span><span class="t-ar" lang="ar">خطوة التأكيد الإلزامية قبل الدفع (نسخة تطوير)</span></h1>
+    <p><span class="t-en" lang="en">Before any payment step can open, the buyer reviews the part photo, vehicle diagram location, VIN, shipping, clearing choice, and itemized price, then explicitly clicks "I confirm this order". No real email is sent and no real payment is active (commerce_enabled = false).</span><span class="t-ar" lang="ar">قبل إتاحة أي خطوة دفع، يراجع المشتري صورة القطعة وموقعها على المخطط البصري ورقم الشاصي وخيارات الشحن والتخليص وتفصيل السعر، ثم يضغط صراحةً «أؤكد هذا الطلب». لا يُرسل أي إيميل خارجي والدفع الحقيقي معطّل (commerce_enabled = false).</span></p>
+  </div>
+</section>
+<div class="wrap" id="op-root" style="padding-bottom:64px"></div>
+<div class="wrap" style="padding-bottom:48px"><div class="notice" id="op-codes-review-note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div>
+<p><span class="t-en" lang="en"><strong>Part code check:</strong> the confirmation shows the part number and, where available, the serial / stamped code on the part, beside the part photo. Before dispatch, the supplier must match the order code against the code on the box and on the part; any mismatch stops the shipment before handover to the carrier.</span><span class="t-ar" lang="ar"><strong>التحقق من كود القطعة:</strong> يعرض التأكيد رقم القطعة، والرقم التسلسلي / الكود المحفور على القطعة عند توفره، بجانب صورة القطعة. قبل الشحن، يجب على المورد مطابقة كود الطلب مع الكود على العلبة وعلى القطعة، وأي اختلاف يوقف الشحنة قبل تسليمها لشركة النقل.</span></p>
+<p><span class="t-en" lang="en"><strong>Order status «Under Review»:</strong> in the pre-launch dev order model, an intermediate status «Under Review» sits between delivery/receipt and rejection, so the buyer can request a check or review within the set review window. This is a dev model only and is not active; its wording and time limits are pending UAE lawyer review and Stripe rules sign-off before any live activation.</span><span class="t-ar" lang="ar"><strong>حالة الطلب «قيد المراجعة»:</strong> في نموذج حالات الطلب التطويري قبل الإطلاق، توجد حالة وسيطة «قيد المراجعة» بين التسليم/الاستلام والرفض، ليتمكن المشتري من طلب فحص أو مراجعة خلال مهلة المراجعة المحددة. هذا نموذج تطوير فقط وغير مفعّل، وصياغته ومدده بانتظار مراجعة المحامي الإماراتي واعتماد قواعد Stripe قبل أي تفعيل حي.</span></p>
+</div></div></div>
+</main>
+<script src="assets/js/vehicle-diagram.js"></script>
+<script src="assets/js/order-preview.js"></script>
+</body>
+</html>

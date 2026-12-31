@@ -3,7 +3,7 @@
  * NO real keys, NO live calls. While config.commerce_enabled === false OR config.live_gate_signoff_g0_g6 === false
  * every function returns a "disabled" result and performs no network request.
  *
- * Wiring tomorrow:
+ * Wiring tomorrow (see payments/README.md):
  *   1. config/site_config.json -> payments.stripe_publishable_key  (pk_test_... first; pk_live_ only after G0-G6 sign-off)
  *   2. config/site_config.json -> payments.create_checkout_session_endpoint  (YOUR server endpoint; secret key lives ONLY there)
  *   3. The server endpoint creates the Stripe Checkout Session and returns { url } (hosted Checkout redirect).

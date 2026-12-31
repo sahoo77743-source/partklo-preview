@@ -1,0 +1,388 @@
+{
+ "_note": "DEVELOPMENT preview data for the heavy-equipment section. All items are SAMPLE data — pre-launch; not real stock. No supplier names (admin-only). Used (C) items show the donor machine serial / PIN masked: first 11 characters then ••••••. Separate from data/catalog.public.json so the car catalog and its tests are unchanged.",
+ "generated_at_dubai": "2026-12-18T21:30:00+04:00",
+ "items": [
+  {
+   "id": "he-smp-001",
+   "part_number": "HE-SMP-EX-1001",
+   "name_en": "Hydraulic pump (SAMPLE)",
+   "name_ar": "مضخة هيدروليك (عيّنة)",
+   "equipment_category": "excavators",
+   "equipment_brand": "Sample Machine Brand 1",
+   "equipment_model": "EX-20 (SAMPLE)",
+   "part_type": "A",
+   "brand": "Sample OEM Brand",
+   "country_of_origin": "Japan",
+   "serial_or_stamped_code": "SAMPLE-STAMP-EX1001",
+   "condition": "new",
+   "grade": "",
+   "price_aed": 4850.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-1.svg",
+    "/assets/img/sample-photo-2.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "",
+   "machine_serial_prefix": "",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "abu_dhabi",
+    "supplier_emirate_en": "Abu Dhabi",
+    "supplier_emirate_ar": "أبوظبي",
+    "weight_kg": 45.0,
+    "dimensions_cm": [
+     50.0,
+     40.0,
+     40.0
+    ],
+    "volumetric_kg": 16.0,
+    "chargeable_kg": 45.0,
+    "admin_verified": false,
+    "is_sample": true
+   }
+  },
+  {
+   "id": "he-smp-002",
+   "part_number": "HE-SMP-WL-1002",
+   "name_en": "Air filter element (SAMPLE)",
+   "name_ar": "فلتر هواء (عيّنة)",
+   "equipment_category": "loaders",
+   "equipment_brand": "Sample Machine Brand 2",
+   "equipment_model": "WL-50 (SAMPLE)",
+   "part_type": "B",
+   "brand": "Sample Aftermarket Brand",
+   "country_of_origin": "China",
+   "serial_or_stamped_code": "",
+   "condition": "new",
+   "grade": "",
+   "price_aed": 190.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-3.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "",
+   "machine_serial_prefix": "",
+   "trade_channels": [
+    "local_uae",
+    "export"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "sharjah",
+    "supplier_emirate_en": "Sharjah",
+    "supplier_emirate_ar": "الشارقة",
+    "weight_kg": 1.5,
+    "dimensions_cm": [
+     25.0,
+     20.0,
+     15.0
+    ],
+    "volumetric_kg": 1.5,
+    "chargeable_kg": 1.5,
+    "admin_verified": false,
+    "is_sample": true
+   }
+  },
+  {
+   "id": "he-smp-003",
+   "part_number": "HE-SMP-BD-2003",
+   "name_en": "Track roller (SAMPLE)",
+   "name_ar": "رولر جنزير (عيّنة)",
+   "equipment_category": "bulldozers",
+   "equipment_brand": "Sample Machine Brand 3",
+   "equipment_model": "BD-6 (SAMPLE)",
+   "part_type": "C",
+   "brand": "Sample OEM Brand",
+   "country_of_origin": "Japan",
+   "serial_or_stamped_code": "SAMPLE-SN-BD2003",
+   "condition": "used",
+   "grade": "A",
+   "price_aed": 720.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-4.svg",
+    "/assets/img/sample-photo-5.svg"
+   ],
+   "notes": "SAMPLE - removed from a machine; light wear on the running surface (example notes)",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "SMPBD6X0012••••••",
+   "machine_serial_prefix": "SMPBD6X0012",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "dubai",
+    "supplier_emirate_en": "Dubai",
+    "supplier_emirate_ar": "دبي",
+    "weight_kg": 22.0,
+    "dimensions_cm": [
+     40.0,
+     30.0,
+     25.0
+    ],
+    "volumetric_kg": 6.0,
+    "chargeable_kg": 22.0,
+    "admin_verified": false,
+    "is_sample": true
+   }
+  },
+  {
+   "id": "he-smp-004",
+   "part_number": "HE-SMP-GN-1004",
+   "name_en": "Alternator for generator set (SAMPLE)",
+   "name_ar": "مولّد كهرباء (دينمو) لمولدات الطاقة (عيّنة)",
+   "equipment_category": "generators",
+   "equipment_brand": "Sample Machine Brand 4",
+   "equipment_model": "GS-250 (SAMPLE)",
+   "part_type": "A",
+   "brand": "Sample OEM Brand",
+   "country_of_origin": "Germany",
+   "serial_or_stamped_code": "SAMPLE-STAMP-GN1004",
+   "condition": "new",
+   "grade": "",
+   "price_aed": 3100.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-6.svg",
+    "/assets/img/sample-photo-7.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "",
+   "machine_serial_prefix": "",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "fujairah",
+    "supplier_emirate_en": "Fujairah",
+    "supplier_emirate_ar": "الفجيرة",
+    "weight_kg": 38.0,
+    "dimensions_cm": [
+     70.0,
+     50.0,
+     45.0
+    ],
+    "volumetric_kg": 31.5,
+    "chargeable_kg": 38.0,
+    "admin_verified": false,
+    "is_sample": true
+   }
+  },
+  {
+   "id": "he-smp-005",
+   "part_number": "HE-SMP-HT-2005",
+   "name_en": "Brake drum (SAMPLE)",
+   "name_ar": "طنبور فرامل (عيّنة)",
+   "equipment_category": "heavy_trucks",
+   "equipment_brand": "Sample Machine Brand 5",
+   "equipment_model": "HT-400 (SAMPLE)",
+   "part_type": "C",
+   "brand": "",
+   "country_of_origin": "",
+   "serial_or_stamped_code": "",
+   "condition": "used",
+   "grade": "B",
+   "price_aed": 540.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-8.svg",
+    "/assets/img/sample-photo-1.svg",
+    "/assets/img/sample-photo-2.svg"
+   ],
+   "notes": "SAMPLE - within wear limits; no cracks found (example notes)",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "SMPHT40K077••••••",
+   "machine_serial_prefix": "SMPHT40K077",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "umm_al_quwain",
+    "supplier_emirate_en": "Umm Al Quwain",
+    "supplier_emirate_ar": "أم القيوين",
+    "weight_kg": 12.0,
+    "dimensions_cm": [
+     45.0,
+     35.0,
+     30.0
+    ],
+    "volumetric_kg": 9.45,
+    "chargeable_kg": 12.0,
+    "admin_verified": false,
+    "is_sample": true
+   }
+  },
+  {
+   "id": "he-smp-006",
+   "part_number": "HE-SMP-CR-1006",
+   "name_en": "Hydraulic cylinder seal kit (SAMPLE)",
+   "name_ar": "طقم أختام (سيل) أسطوانة هيدروليك (عيّنة)",
+   "equipment_category": "cranes",
+   "equipment_brand": "Sample Machine Brand 6",
+   "equipment_model": "CR-70 (SAMPLE)",
+   "part_type": "B",
+   "brand": "Sample Aftermarket Brand",
+   "country_of_origin": "Italy",
+   "serial_or_stamped_code": "SAMPLE-STAMP-CR1006",
+   "condition": "new",
+   "grade": "",
+   "price_aed": 430.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-3.svg",
+    "/assets/img/sample-photo-4.svg"
+   ],
+   "notes": "SAMPLE listing - example data only",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "",
+   "machine_serial_prefix": "",
+   "trade_channels": [
+    "local_uae"
+   ],
+   "supplier_zone_type": "uae_mainland",
+   "local_delivery": {
+    "supplier_emirate": "ajman",
+    "supplier_emirate_en": "Ajman",
+    "supplier_emirate_ar": "عجمان",
+    "weight_kg": 9.0,
+    "dimensions_cm": [
+     35.0,
+     30.0,
+     25.0
+    ],
+    "volumetric_kg": 5.25,
+    "chargeable_kg": 9.0,
+    "admin_verified": false,
+    "is_sample": true
+   }
+  },
+  {
+   "id": "he-smp-007",
+   "part_number": "HE-SMP-GN-1007",
+   "name_en": "Alternator for generator set (SAMPLE - export)",
+   "name_ar": "مولّد كهرباء (دينمو) لمولدات الطاقة (عيّنة - تصدير)",
+   "equipment_category": "generators",
+   "equipment_brand": "Sample Machine Brand 4",
+   "equipment_model": "GS-250 (SAMPLE)",
+   "part_type": "A",
+   "brand": "Sample OEM Brand",
+   "country_of_origin": "Germany",
+   "serial_or_stamped_code": "SAMPLE-STAMP-GN1004",
+   "condition": "new",
+   "grade": "",
+   "price_aed": 3100.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-6.svg",
+    "/assets/img/sample-photo-7.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (export channel)",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "",
+   "machine_serial_prefix": "",
+   "trade_channels": [
+    "export"
+   ],
+   "supplier_zone_type": "uae_free_zone_export_only"
+  },
+  {
+   "id": "he-smp-008",
+   "part_number": "HE-SMP-CR-1008",
+   "name_en": "Hydraulic cylinder seal kit (SAMPLE - export)",
+   "name_ar": "طقم أختام (سيل) أسطوانة هيدروليك (عيّنة - تصدير)",
+   "equipment_category": "cranes",
+   "equipment_brand": "Sample Machine Brand 6",
+   "equipment_model": "CR-70 (SAMPLE)",
+   "part_type": "B",
+   "brand": "Sample Aftermarket Brand",
+   "country_of_origin": "Italy",
+   "serial_or_stamped_code": "SAMPLE-STAMP-CR1006",
+   "condition": "new",
+   "grade": "",
+   "price_aed": 430.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-3.svg",
+    "/assets/img/sample-photo-4.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (export channel)",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "",
+   "machine_serial_prefix": "",
+   "trade_channels": [
+    "export"
+   ],
+   "supplier_zone_type": "uae_mainland"
+  },
+  {
+   "id": "he-smp-009",
+   "part_number": "HE-SMP-HT-2009",
+   "name_en": "Brake drum (SAMPLE - import)",
+   "name_ar": "طنبور فرامل (عيّنة - استيراد)",
+   "equipment_category": "heavy_trucks",
+   "equipment_brand": "Sample Machine Brand 5",
+   "equipment_model": "HT-400 (SAMPLE)",
+   "part_type": "C",
+   "brand": "",
+   "country_of_origin": "",
+   "serial_or_stamped_code": "",
+   "condition": "used",
+   "grade": "B",
+   "price_aed": 540.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-8.svg",
+    "/assets/img/sample-photo-1.svg",
+    "/assets/img/sample-photo-2.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (import channel)",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "SMPHT40K077••••••",
+   "machine_serial_prefix": "SMPHT40K077",
+   "trade_channels": [
+    "import"
+   ],
+   "supplier_zone_type": "international_import"
+  },
+  {
+   "id": "he-smp-010",
+   "part_number": "HE-SMP-EX-1010",
+   "name_en": "Hydraulic pump (SAMPLE - import)",
+   "name_ar": "مضخة هيدروليك (عيّنة - استيراد)",
+   "equipment_category": "excavators",
+   "equipment_brand": "Sample Machine Brand 1",
+   "equipment_model": "EX-20 (SAMPLE)",
+   "part_type": "A",
+   "brand": "Sample OEM Brand",
+   "country_of_origin": "Japan",
+   "serial_or_stamped_code": "SAMPLE-STAMP-EX1001",
+   "condition": "new",
+   "grade": "",
+   "price_aed": 4850.0,
+   "photo_urls": [
+    "/assets/img/sample-photo-1.svg",
+    "/assets/img/sample-photo-2.svg"
+   ],
+   "notes": "SAMPLE listing - example data only (import channel)",
+   "is_sample": true,
+   "in_stock": true,
+   "machine_serial_display": "",
+   "machine_serial_prefix": "",
+   "trade_channels": [
+    "import"
+   ],
+   "supplier_zone_type": "international_import"
+  }
+ ]
+}

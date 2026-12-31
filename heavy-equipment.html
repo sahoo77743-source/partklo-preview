@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="title-en" content="Heavy equipment parts — Partklo (dev preview)">
+<meta name="title-ar" content="قطع المعدات الثقيلة — Partklo (نسخة تطوير)">
+<title>قطع المعدات الثقيلة — Partklo (نسخة تطوير)</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/app.js"></script>
+<script src="assets/js/channels.js"></script>
+</head>
+<body data-page="heavy">
+<main id="main">
+
+<section class="page-head" style="padding-bottom:16px"><div class="wrap">
+<span class="eyebrow"><span class="t-en" lang="en">Sample data — pre-launch</span><span class="t-ar" lang="ar">بيانات تجريبية للتوضيح فقط — قبل الإطلاق</span></span>
+<h1><span class="t-en" lang="en">Heavy equipment spare parts <em>from the UAE</em></span><span class="t-ar" lang="ar">قطع غيار المعدات الثقيلة <em>من دولة الإمارات</em></span></h1>
+<p><span class="t-en" lang="en">Partklo is preparing a separate section for heavy-equipment spare parts from UAE suppliers: excavators, bulldozers, wheel loaders, cranes, generators, and heavy commercial trucks and trailers. Search by part number, part name, or machine serial / PIN.</span><span class="t-ar" lang="ar">تجهّز Partklo قسماً مستقلاً لقطع غيار المعدات الثقيلة من مورّدين في الإمارات: الحفارات والبلدوزرات والشيولات (اللوادر) والرافعات والمولدات والشاحنات والمقطورات التجارية الثقيلة. ابحث برقم القطعة أو اسمها أو الرقم التسلسلي / PIN للمعدة.</span></p>
+<p><span class="t-en" lang="en"><strong>Machine serial / PIN, not a car VIN:</strong> heavy machines are identified by their machine serial number or PIN. Car chassis-number (VIN) decoding is not applied here; the serial / PIN you enter is matched as text against the listed machines only.</span><span class="t-ar" lang="ar"><strong>الرقم التسلسلي / PIN للمعدة، وليس رقم شاصي السيارة:</strong> تُعرَّف المعدات الثقيلة برقمها التسلسلي أو PIN. لا يُطبَّق هنا فك رقم شاصي السيارة (VIN)؛ ويُطابَق الرقم التسلسلي / PIN الذي تدخله كنص فقط مع المعدات المعروضة.</span></p>
+<p class="faint" style="font-size:14px"><span class="t-en" lang="en">All listings below are sample data to preview the design. They are not real stock, and ordering and payments are not live.</span><span class="t-ar" lang="ar">كل القطع المعروضة هنا بيانات تجريبية لمعاينة التصميم، وليست مخزوناً حقيقياً، والطلب والدفع غير مفعّلين.</span></p>
+</div></section>
+
+<div class="wrap" id="he-detail-wrap" hidden style="padding-bottom:24px"><div id="he-detail"></div></div>
+
+<div class="wrap channel-switch-host" id="channel-switcher"></div>
+<div class="wrap cat-layout" style="padding-bottom:40px">
+<form class="filters" id="he-filters" role="search" aria-label="Heavy equipment filters">
+<div class="field"><label for="he-q"><span class="t-en" lang="en">Part number or name</span><span class="t-ar" lang="ar">رقم القطعة أو الاسم</span></label><input id="he-q" type="text" data-ph-en="e.g. HE-SMP-EX-1001" data-ph-ar="مثال: HE-SMP-EX-1001" placeholder="مثال: HE-SMP-EX-1001"></div>
+<div class="field"><label for="he-serial"><span class="t-en" lang="en">Machine serial / PIN</span><span class="t-ar" lang="ar">الرقم التسلسلي / PIN للمعدة</span></label><input id="he-serial" type="text" class="mono" maxlength="30" autocomplete="off" spellcheck="false" data-ph-en="Serial / PIN" data-ph-ar="الرقم التسلسلي / PIN" placeholder="الرقم التسلسلي / PIN"><div id="he-serial-msg" style="font-size:12.5px"></div></div>
+<div class="field"><label for="he-cat"><span class="t-en" lang="en">Equipment category</span><span class="t-ar" lang="ar">فئة المعدة</span></label><select id="he-cat"><option value="">—</option></select></div>
+<div class="field"><label for="he-brand"><span class="t-en" lang="en">Equipment brand</span><span class="t-ar" lang="ar">ماركة المعدة</span></label><select id="he-brand"><option value="">—</option></select></div>
+<div class="field"><label for="he-model"><span class="t-en" lang="en">Equipment model</span><span class="t-ar" lang="ar">موديل المعدة</span></label><select id="he-model"><option value="">—</option></select></div>
+<div class="field"><label for="he-part-type"><span class="t-en" lang="en">Part type (A / B / C)</span><span class="t-ar" lang="ar">نوع القطعة (A / B / C)</span></label><select id="he-part-type"><option value="">—</option><option value="A">A — Genuine / OEM · أصلي وكالة</option><option value="B">B — Commercial Aftermarket · بديل تجاري قانوني</option><option value="C">C — Used · مستعمل</option></select></div>
+<div class="field"><label for="he-cond"><span class="t-en" lang="en">Condition</span><span class="t-ar" lang="ar">الحالة</span></label><select id="he-cond"><option value="">—</option><option value="new">New / جديد</option><option value="used">Used / مستعمل</option></select></div>
+<div class="field"><label for="he-grade"><span class="t-en" lang="en">Used condition</span><span class="t-ar" lang="ar">حالة القطعة المستعملة</span></label><select id="he-grade"><option value="">—</option><option value="A">Excellent / ممتازة</option><option value="B">Fair / متوسطة</option><option value="C">Poor / ضعيفة</option></select></div>
+<button type="button" class="btn btn-ghost btn-sm" id="he-reset" style="width:100%"><span class="t-en" lang="en">Reset filters</span><span class="t-ar" lang="ar">مسح الفلاتر</span></button>
+<p class="faint" style="font-size:12.5px;margin:14px 0 0"><span class="t-en" lang="en">Please confirm compatibility with Partklo by part number and machine serial / PIN before ordering.</span><span class="t-ar" lang="ar">يرجى التأكد من التوافق مع Partklo برقم القطعة والرقم التسلسلي / PIN للمعدة قبل الطلب.</span></p>
+<p class="faint" style="font-size:12.5px;margin:8px 0 0"><span class="t-en" lang="en">Counterfeit or fake-branded parts (fake OEM or unauthorized logos) are strictly prohibited across all categories, including heavy equipment.</span><span class="t-ar" lang="ar">يُمنع منعاً باتاً عرض أي قطع مقلّدة أو تحمل شعار وكالة أو علامة تجارية مزيفة في جميع الفئات، بما فيها المعدات الثقيلة.</span></p>
+</form>
+<div><div class="chips" id="he-chips"></div><div class="result-bar"><span id="he-count" role="status"></span></div><div class="cards" id="he-results"></div></div>
+</div>
+
+<section class="block alt"><div class="wrap grid g3">
+<div class="panel"><h3><span class="t-en" lang="en">Part type A / B / C</span><span class="t-ar" lang="ar">نوع القطعة A / B / C</span></h3><p class="muted" style="margin:0"><span class="t-en" lang="en">A · Genuine / OEM and B · Commercial Aftermarket are new parts only. C · Used is used parts only, with the used condition written in words: Excellent / Fair / Poor.</span><span class="t-ar" lang="ar">A · أصلي وكالة وB · بديل تجاري قانوني للقطع الجديدة فقط. C · مستعمل للقطع المستعملة فقط، وتُكتب حالة المستعمل بالكلمات: ممتازة / متوسطة / ضعيفة.</span></p></div>
+<div class="panel"><h3><span class="t-en" lang="en">Photos of the actual part</span><span class="t-ar" lang="ar">صور للقطعة نفسها</span></h3><p class="muted" style="margin:0"><span class="t-en" lang="en">New parts need at least 1 real photo; used parts need at least 2 real photos. The images here are SAMPLE placeholders.</span><span class="t-ar" lang="ar">القطع الجديدة تحتاج صورة حقيقية واحدة على الأقل، والمستعملة صورتين حقيقيتين على الأقل. الصور هنا صور توضيحية تجريبية.</span></p></div>
+<div class="panel"><h3><span class="t-en" lang="en">Privacy</span><span class="t-ar" lang="ar">الخصوصية</span></h3><p class="muted" style="margin:0"><span class="t-en" lang="en">For used parts, the donor machine serial / PIN is shown partly hidden (first 11 characters, then ••••••). Supplier names are not shown to buyers.</span><span class="t-ar" lang="ar">في القطع المستعملة، يظهر الرقم التسلسلي / PIN للمعدة المصدر مخفياً جزئياً (أول 11 خانة ثم ••••••). أسماء المورّدين لا تظهر للمشترين.</span></p></div>
+</div></section>
+</main>
+<script src="assets/js/heavy-equipment.js"></script>
+</body>
+</html>
